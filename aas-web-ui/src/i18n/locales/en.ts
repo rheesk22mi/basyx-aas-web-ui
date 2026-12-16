@@ -81,6 +81,40 @@ export const en = {
         edit: 'Edit AAS',
       },
     },
+    input: {
+      reference: {
+        action: {
+          addKey: 'Add Key',
+          removeReference: 'Remove Reference',
+        },
+        field: {
+          keyType: 'Key Type',
+          referenceType: 'Reference Type',
+        },
+        type: {
+          external: 'External Reference',
+          model: 'Model Reference',
+        },
+      },
+      select: {
+        option: {
+          coManagedEntity: 'Co-Managed Entity',
+          constant: 'Constant',
+          input: 'Input',
+          instance: 'Instance',
+          notApplicable: 'Not Applicable',
+          off: 'Off',
+          on: 'On',
+          output: 'Output',
+          parameter: 'Parameter',
+          role: 'Role',
+          selfManagedEntity: 'Self-Managed Entity',
+          template: 'Template',
+          type: 'Type',
+          variable: 'Variable',
+        },
+      },
+    },
     jsonInsert: {
       direction: {
         input: 'Input',

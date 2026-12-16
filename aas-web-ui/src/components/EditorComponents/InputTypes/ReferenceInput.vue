@@ -25,7 +25,7 @@ SPDX-License-Identifier: MIT
       item-title="title"
       item-value="value"
       :items="referenceTypeOptions"
-      label="Reference Type"
+      :label="t('editor.input.reference.field.referenceType')"
       :model-value="referenceValue.type"
       :return-object="false"
       variant="outlined"
@@ -43,7 +43,7 @@ SPDX-License-Identifier: MIT
         item-title="title"
         item-value="value"
         :items="keyTypeOptions"
-        label="Key Type"
+        :label="t('editor.input.reference.field.keyType')"
         :model-value="key.type"
         :return-object="false"
         variant="outlined"
@@ -57,7 +57,7 @@ SPDX-License-Identifier: MIT
       append-icon="mdi-delete"
       class="mt-1"
       density="comfortable"
-      label="Value"
+      :label="t('common.field.value')"
       variant="outlined"
       @click:append="deleteReferenceKey(key)"
     />
@@ -67,7 +67,7 @@ SPDX-License-Identifier: MIT
     <v-btn
       color="primary"
       prepend-icon="mdi-plus"
-      text="Add Key"
+      :text="t('editor.input.reference.action.addKey')"
       variant="outlined"
       @click="addReferenceKey"
     />
@@ -76,7 +76,7 @@ SPDX-License-Identifier: MIT
       v-if="showRemoveButton && referenceValue !== null"
       color="error"
       prepend-icon="mdi-delete"
-      text="Remove Reference"
+      :text="t('editor.input.reference.action.removeReference')"
       variant="outlined"
       @click="clearReference"
     />
@@ -85,6 +85,7 @@ SPDX-License-Identifier: MIT
 
 <script lang="ts" setup>
   import { types as aasTypes } from '@aas-core-works/aas-core3.1-typescript'
+  import { useI18n } from 'vue-i18n'
 
   type SelectOption<T> = {
     title: string
@@ -113,6 +114,7 @@ SPDX-License-Identifier: MIT
   const emit = defineEmits<{
     (event: 'update:model-value', value: aasTypes.Reference | null): void
   }>()
+  const { t } = useI18n({ useScope: 'global' })
 
   const referenceValue = ref<aasTypes.Reference | null>(props.modelValue)
 
@@ -134,8 +136,8 @@ SPDX-License-Identifier: MIT
   // Reference Type options
   const referenceTypeOptions = computed(() =>
     sortOptionsAlphabetically([
-      { title: 'External Reference', value: aasTypes.ReferenceTypes.ExternalReference },
-      { title: 'Model Reference', value: aasTypes.ReferenceTypes.ModelReference },
+      { title: t('editor.input.reference.type.external'), value: aasTypes.ReferenceTypes.ExternalReference },
+      { title: t('editor.input.reference.type.model'), value: aasTypes.ReferenceTypes.ModelReference },
     ]),
   )
 

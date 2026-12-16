@@ -23,6 +23,7 @@ SPDX-License-Identifier: MIT
 
 <script lang="ts" setup>
   import { types as aasTypes } from '@aas-core-works/aas-core3.1-typescript'
+  import { useI18n } from 'vue-i18n'
   import { getDataTypes } from '@/composables/AAS/DataTypeHandling'
 
   // Type Map for supported types
@@ -62,6 +63,7 @@ SPDX-License-Identifier: MIT
   const emit = defineEmits<{
     (event: 'update:model-value', value: ValueType<typeof props.type> | null): void
   }>()
+  const { t } = useI18n({ useScope: 'global' })
 
   const selectedValue = ref<ComboboxValue<ValueType<typeof props.type>>>(props.modelValue)
   const lastValidValue = ref<ValueType<typeof props.type> | null>(props.modelValue)
@@ -87,25 +89,25 @@ SPDX-License-Identifier: MIT
     switch (props.type) {
       case 'category': {
         options = [
-          { title: 'Constant', value: 'Constant' },
-          { title: 'Parameter', value: 'Parameter' },
-          { title: 'Variable', value: 'Variable' },
+          { title: t('editor.input.select.option.constant'), value: 'Constant' },
+          { title: t('editor.input.select.option.parameter'), value: 'Parameter' },
+          { title: t('editor.input.select.option.variable'), value: 'Variable' },
         ]
         break
       }
       case 'assetKind': {
         options = [
-          { title: 'Instance', value: aasTypes.AssetKind.Instance },
-          { title: 'Type', value: aasTypes.AssetKind.Type },
-          { title: 'Role', value: aasTypes.AssetKind.Role },
-          { title: 'Not Applicable', value: aasTypes.AssetKind.NotApplicable },
+          { title: t('editor.input.select.option.instance'), value: aasTypes.AssetKind.Instance },
+          { title: t('editor.input.select.option.type'), value: aasTypes.AssetKind.Type },
+          { title: t('editor.input.select.option.role'), value: aasTypes.AssetKind.Role },
+          { title: t('editor.input.select.option.notApplicable'), value: aasTypes.AssetKind.NotApplicable },
         ]
         break
       }
       case 'modellingKind': {
         options = [
-          { title: 'Instance', value: aasTypes.ModellingKind.Instance },
-          { title: 'Template', value: aasTypes.ModellingKind.Template },
+          { title: t('editor.input.select.option.instance'), value: aasTypes.ModellingKind.Instance },
+          { title: t('editor.input.select.option.template'), value: aasTypes.ModellingKind.Template },
         ]
         break
       }
@@ -143,8 +145,8 @@ SPDX-License-Identifier: MIT
       }
       case 'entityType': {
         options = [
-          { title: 'Co-Managed Entity', value: aasTypes.EntityType.CoManagedEntity },
-          { title: 'Self-Managed Entity', value: aasTypes.EntityType.SelfManagedEntity },
+          { title: t('editor.input.select.option.coManagedEntity'), value: aasTypes.EntityType.CoManagedEntity },
+          { title: t('editor.input.select.option.selfManagedEntity'), value: aasTypes.EntityType.SelfManagedEntity },
         ]
         break
       }
@@ -158,15 +160,15 @@ SPDX-License-Identifier: MIT
       }
       case 'direction': {
         options = [
-          { title: 'Input', value: aasTypes.Direction.Input },
-          { title: 'Output', value: aasTypes.Direction.Output },
+          { title: t('editor.input.select.option.input'), value: aasTypes.Direction.Input },
+          { title: t('editor.input.select.option.output'), value: aasTypes.Direction.Output },
         ]
         break
       }
       case 'stateOfEvent': {
         options = [
-          { title: 'On', value: aasTypes.StateOfEvent.On },
-          { title: 'Off', value: aasTypes.StateOfEvent.Off },
+          { title: t('editor.input.select.option.on'), value: aasTypes.StateOfEvent.On },
+          { title: t('editor.input.select.option.off'), value: aasTypes.StateOfEvent.Off },
         ]
         break
       }

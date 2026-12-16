@@ -83,6 +83,40 @@ export const ko: GlobalMessageSchema = {
         edit: 'AAS 편집',
       },
     },
+    input: {
+      reference: {
+        action: {
+          addKey: 'Key 추가',
+          removeReference: '참조 제거',
+        },
+        field: {
+          keyType: 'Key 유형',
+          referenceType: '참조 유형',
+        },
+        type: {
+          external: '외부 참조',
+          model: '모델 참조',
+        },
+      },
+      select: {
+        option: {
+          coManagedEntity: '공동 관리 Entity',
+          constant: '상수',
+          input: '입력',
+          instance: '인스턴스',
+          notApplicable: '해당 없음',
+          off: '꺼짐',
+          on: '켜짐',
+          output: '출력',
+          parameter: '매개변수',
+          role: '역할',
+          selfManagedEntity: '자체 관리 Entity',
+          template: '템플릿',
+          type: '유형',
+          variable: '변수',
+        },
+      },
+    },
     jsonInsert: {
       direction: {
         input: '입력',

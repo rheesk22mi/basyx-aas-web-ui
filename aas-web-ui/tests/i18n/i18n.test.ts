@@ -107,4 +107,13 @@ describe('global i18n', () => {
     expect(i18n.global.t('editor.submodelConversion.feedback.convertedMany', { count: 3 }))
       .toBe('Submodel을 인스턴스로 변환하고 템플릿 한정자 3개를 제거했습니다.')
   })
+
+  it('provides Korean messages for shared select and reference inputs', () => {
+    setLocale('ko')
+
+    expect(i18n.global.t('editor.input.select.option.notApplicable')).toBe('해당 없음')
+    expect(i18n.global.t('editor.input.select.option.coManagedEntity')).toBe('공동 관리 Entity')
+    expect(i18n.global.t('editor.input.reference.field.referenceType')).toBe('참조 유형')
+    expect(i18n.global.t('editor.input.reference.action.removeReference')).toBe('참조 제거')
+  })
 })
