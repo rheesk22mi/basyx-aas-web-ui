@@ -5,6 +5,7 @@
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import BlobInput from '@/components/EditorComponents/InputTypes/BlobInput.vue'
+import { i18n } from '@/i18n'
 
 const png = new Uint8Array([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 0x0D])
 const svg = new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>')
@@ -15,6 +16,7 @@ function mountInput (content: Uint8Array, contentType: string) {
   return mount(BlobInput, {
     props: { content, contentType, newBlob: false },
     global: {
+      plugins: [i18n],
       stubs: {
         VSheet: { template: '<div><slot /></div>' },
         VImg: { props: ['src'], template: '<img :src="src">' },

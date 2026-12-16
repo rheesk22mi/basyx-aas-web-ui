@@ -15,11 +15,11 @@ SPDX-License-Identifier: MIT
     variant="outlined"
   >
     <v-btn value="none">
-      <span>None</span>
+      <span>{{ t('editor.input.file.mode.none') }}</span>
     </v-btn>
 
     <v-btn value="blob">
-      <span>Blob</span>
+      <span>{{ t('editor.input.blob.mode.blob') }}</span>
     </v-btn>
   </v-btn-toggle>
   <!-- Content Type Selection -->
@@ -29,8 +29,8 @@ SPDX-License-Identifier: MIT
     class="mt-2"
     density="comfortable"
     :items="contentTypeOptions"
-    label="Content Type"
-    placeholder="Select or enter Content Type"
+    :label="t('editor.input.file.field.contentType')"
+    :placeholder="t('editor.input.file.placeholder.contentType')"
     variant="outlined"
   />
   <!-- Blob File Upload -->
@@ -61,7 +61,7 @@ SPDX-License-Identifier: MIT
     <v-alert
       v-else
       density="compact"
-      text="No Blob preview available"
+      :text="t('editor.input.blob.feedback.previewUnavailable')"
       type="warning"
       variant="outlined"
     />
@@ -70,7 +70,7 @@ SPDX-License-Identifier: MIT
   <v-card v-if="toggle === 'blob' && contentValue" border class="mt-6">
     <v-card-text>
       <div class="d-flex align-center justify-space-between">
-        <div><strong>Blob Size:</strong> {{ formatFileSize(contentValue.length) }}</div>
+        <div><strong>{{ t('editor.input.blob.size') }}:</strong> {{ formatFileSize(contentValue.length) }}</div>
 
         <v-btn
           v-if="!showFullContent"
@@ -79,10 +79,12 @@ SPDX-License-Identifier: MIT
           variant="text"
           @click="showFullContent = true"
         >
-          Show Content
+          {{ t('editor.input.blob.action.showContent') }}
         </v-btn>
 
-        <v-btn v-else color="primary" variant="text" @click="showFullContent = false"> Hide Content </v-btn>
+        <v-btn v-else color="primary" variant="text" @click="showFullContent = false">
+          {{ t('editor.input.blob.action.hideContent') }}
+        </v-btn>
       </div>
 
       <v-alert
@@ -92,7 +94,7 @@ SPDX-License-Identifier: MIT
         type="warning"
         variant="tonal"
       >
-        Blob content is too large to display safely ({{ formatFileSize(contentValue.length) }}).
+        {{ t('editor.input.blob.feedback.tooLarge', { size: formatFileSize(contentValue.length) }) }}
       </v-alert>
     </v-card-text>
   </v-card>
@@ -105,7 +107,7 @@ SPDX-License-Identifier: MIT
     clearable
     density="comfortable"
     hide-details
-    label="Blob Content"
+    :label="t('editor.input.blob.content')"
     :loading="isContentLoading"
     readonly
     variant="outlined"
@@ -113,6 +115,7 @@ SPDX-License-Identifier: MIT
 </template>
 
 <script lang="ts" setup>
+  import { useI18n } from 'vue-i18n'
   import { isSvgContentType, rasterImageType, svgDataUrl } from '@/utils/FileHandling'
 
   const props = defineProps<{
@@ -126,6 +129,7 @@ SPDX-License-Identifier: MIT
     (event: 'update:content-type', value: string): void
     (event: 'update:blob', value: File | undefined): void
   }>()
+  const { t } = useI18n({ useScope: 'global' })
 
   const contentValue = ref<Uint8Array | null>(props.content)
   const contentTypeValue = ref<string>(props.contentType)
@@ -216,7 +220,7 @@ SPDX-License-Identifier: MIT
         }
       } catch (error) {
         console.error('Error rendering content:', error)
-        displayedContent.value = 'Error rendering content'
+        displayedContent.value = t('editor.input.blob.feedback.renderFailed')
       } finally {
         isContentLoading.value = false
       }

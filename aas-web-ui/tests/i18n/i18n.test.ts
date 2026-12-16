@@ -116,4 +116,17 @@ describe('global i18n', () => {
     expect(i18n.global.t('editor.input.reference.field.referenceType')).toBe('참조 유형')
     expect(i18n.global.t('editor.input.reference.action.removeReference')).toBe('참조 제거')
   })
+
+  it('provides Korean messages for the remaining shared editor inputs', () => {
+    setLocale('ko')
+
+    expect(i18n.global.t('editor.input.range.min')).toBe('최솟값')
+    expect(i18n.global.t('editor.input.qualifier.action.add')).toBe('Qualifier 추가')
+    expect(i18n.global.t('editor.input.embeddedDataSpecification.action.add')).toBe('내장 데이터 명세 추가')
+    expect(i18n.global.t('editor.input.file.placeholder.contentType')).toBe('콘텐츠 유형을 선택하거나 입력하세요')
+    expect(i18n.global.t('editor.input.blob.feedback.tooLarge', { size: '2 MB' }))
+      .toBe('Blob 내용이 너무 커서 안전하게 표시할 수 없습니다(2 MB).')
+    expect(i18n.global.t('editor.input.resource.feedback.imageNotFound'))
+      .toBe('지정한 경로에서 이미지를 찾을 수 없습니다.')
+  })
 })

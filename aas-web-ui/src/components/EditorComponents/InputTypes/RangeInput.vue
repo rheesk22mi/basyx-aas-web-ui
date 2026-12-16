@@ -11,7 +11,7 @@ SPDX-License-Identifier: MIT
       bg-color="surface"
       class="mr-1"
       density="comfortable"
-      label="min"
+      :label="t('editor.input.range.min')"
       variant="outlined"
     />
 
@@ -20,13 +20,14 @@ SPDX-License-Identifier: MIT
       bg-color="surface"
       class="ml-1"
       density="comfortable"
-      label="max"
+      :label="t('editor.input.range.max')"
       variant="outlined"
     />
   </div>
 </template>
 
 <script lang="ts" setup>
+  import { useI18n } from 'vue-i18n'
 
   const props = defineProps<{
     minValue: string | null
@@ -37,6 +38,7 @@ SPDX-License-Identifier: MIT
     'update:min-value': [value: string | null]
     'update:max-value': [value: string | null]
   }>()
+  const { t } = useI18n({ useScope: 'global' })
 
   const minValue = ref<string | null>(props.minValue)
   const maxValue = ref<string | null>(props.maxValue)

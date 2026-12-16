@@ -13,13 +13,13 @@ SPDX-License-Identifier: MIT
     rounded
   >
     <v-card-actions class="bg-cardHeader">
-      <div class="ml-2">Embedded Data Specification {{ index + 1 }}</div>
+      <div class="ml-2">{{ t('editor.input.embeddedDataSpecification.item', { index: index + 1 }) }}</div>
       <v-spacer />
 
       <v-btn
 
         prepend-icon="mdi-delete"
-        text="Remove"
+        :text="t('editor.input.embeddedDataSpecification.action.remove')"
         variant="text"
         @click="removeEmbeddedDataSpecification(index)"
       />
@@ -31,7 +31,7 @@ SPDX-License-Identifier: MIT
       <!-- Data Specification (Reference) -->
       <v-row align="center">
         <v-col class="py-0">
-          <ReferenceInput v-model="embeddedDataSpecification.dataSpecification" label="Data Specification" />
+          <ReferenceInput v-model="embeddedDataSpecification.dataSpecification" :label="t('editor.input.embeddedDataSpecification.field.dataSpecification')" />
         </v-col>
       </v-row>
       <!-- Content Type (Currently only IEC 61360 is supported) -->
@@ -44,7 +44,7 @@ SPDX-License-Identifier: MIT
             item-title="title"
             item-value="value"
             :items="contentTypeOptions"
-            label="Content Type"
+            :label="t('editor.input.file.field.contentType')"
             :model-value="getContentType(embeddedDataSpecification)"
             :return-object="false"
             variant="outlined"
@@ -59,7 +59,7 @@ SPDX-License-Identifier: MIT
           <v-col class="py-0">
             <MultiLanguageTextInput
               v-model="embeddedDataSpecification.dataSpecificationContent.preferredName"
-              label="Preferred Name"
+              :label="t('editor.input.embeddedDataSpecification.field.preferredName')"
               :show-label="true"
               type="preferredNameIec61360"
             />
@@ -70,7 +70,7 @@ SPDX-License-Identifier: MIT
           <v-col class="py-0">
             <MultiLanguageTextInput
               v-model="embeddedDataSpecification.dataSpecificationContent.shortName"
-              label="Short Name"
+              :label="t('editor.input.embeddedDataSpecification.field.shortName')"
               :show-label="true"
               type="shortNameIec61360"
             />
@@ -87,7 +87,7 @@ SPDX-License-Identifier: MIT
               item-title="title"
               item-value="value"
               :items="dataTypeIec61360Options"
-              label="Data Type"
+              :label="t('editor.input.embeddedDataSpecification.field.dataType')"
               :model-value="embeddedDataSpecification.dataSpecificationContent.dataType"
               :return-object="false"
               variant="outlined"
@@ -98,7 +98,7 @@ SPDX-License-Identifier: MIT
         <!-- Unit -->
         <v-row align="center">
           <v-col class="py-0">
-            <TextInput v-model="embeddedDataSpecification.dataSpecificationContent.unit" label="Unit" />
+            <TextInput v-model="embeddedDataSpecification.dataSpecificationContent.unit" :label="t('editor.input.embeddedDataSpecification.field.unit')" />
           </v-col>
         </v-row>
         <!-- Unit ID (Reference) -->
@@ -108,7 +108,7 @@ SPDX-License-Identifier: MIT
 
             <v-list-item class="pl-0 pt-0">
               <template #title>
-                <div class="text-title-small">Unit ID</div>
+                <div class="text-title-small">{{ t('editor.input.embeddedDataSpecification.field.unitId') }}</div>
               </template>
             </v-list-item>
 
@@ -117,7 +117,7 @@ SPDX-License-Identifier: MIT
               class="mt-1 mb-4"
               color="primary"
               prepend-icon="mdi-plus"
-              text="Add Unit ID"
+              :text="t('editor.input.embeddedDataSpecification.action.addUnitId')"
               variant="outlined"
               @click="addUnitId(index)"
             />
@@ -125,7 +125,7 @@ SPDX-License-Identifier: MIT
             <ReferenceInput
               v-else
               v-model="embeddedDataSpecification.dataSpecificationContent.unitId"
-              label="Unit ID"
+              :label="t('editor.input.embeddedDataSpecification.field.unitId')"
               :no-header="true"
             />
           </v-col>
@@ -135,14 +135,14 @@ SPDX-License-Identifier: MIT
           <v-col class="py-0">
             <TextInput
               v-model="embeddedDataSpecification.dataSpecificationContent.sourceOfDefinition"
-              label="Source Of Definition"
+              :label="t('editor.input.embeddedDataSpecification.field.sourceOfDefinition')"
             />
           </v-col>
         </v-row>
         <!-- Symbol -->
         <v-row align="center">
           <v-col class="py-0">
-            <TextInput v-model="embeddedDataSpecification.dataSpecificationContent.symbol" label="Symbol" />
+            <TextInput v-model="embeddedDataSpecification.dataSpecificationContent.symbol" :label="t('editor.input.embeddedDataSpecification.field.symbol')" />
           </v-col>
         </v-row>
         <!-- Definition -->
@@ -150,7 +150,7 @@ SPDX-License-Identifier: MIT
           <v-col class="py-0">
             <MultiLanguageTextInput
               v-model="embeddedDataSpecification.dataSpecificationContent.definition"
-              label="Definition"
+              :label="t('editor.input.embeddedDataSpecification.field.definition')"
               :show-label="true"
               type="definitionIec61360"
             />
@@ -161,14 +161,14 @@ SPDX-License-Identifier: MIT
           <v-col class="py-0">
             <TextInput
               v-model="embeddedDataSpecification.dataSpecificationContent.valueFormat"
-              label="Value Format"
+              :label="t('editor.input.embeddedDataSpecification.field.valueFormat')"
             />
           </v-col>
         </v-row>
         <!-- Value -->
         <v-row align="center">
           <v-col class="py-0">
-            <TextInput v-model="embeddedDataSpecification.dataSpecificationContent.value" label="Value" />
+            <TextInput v-model="embeddedDataSpecification.dataSpecificationContent.value" :label="t('common.field.value')" />
           </v-col>
         </v-row>
         <!-- Value List -->
@@ -178,7 +178,7 @@ SPDX-License-Identifier: MIT
 
             <v-list-item class="pl-0 pt-0">
               <template #title>
-                <div class="text-title-small">Value List</div>
+                <div class="text-title-small">{{ t('editor.input.embeddedDataSpecification.field.valueList') }}</div>
               </template>
             </v-list-item>
 
@@ -187,7 +187,7 @@ SPDX-License-Identifier: MIT
               class="mt-1 mb-4"
               color="primary"
               prepend-icon="mdi-plus"
-              text="Add Value List"
+              :text="t('editor.input.embeddedDataSpecification.action.addValueList')"
               variant="outlined"
               @click="initializeValueList(index)"
             />
@@ -204,7 +204,7 @@ SPDX-License-Identifier: MIT
                 <v-card-text class="pt-4">
                   <TextInput
                     v-model="valueReferencePair.value"
-                    label="Value"
+                    :label="t('common.field.value')"
                     :show-delete-button="true"
                     @click:delete="removeValueReferencePair(index, valueReferencePairIndex)"
                   />
@@ -216,7 +216,7 @@ SPDX-License-Identifier: MIT
                         class="mt-1 mb-4"
                         color="primary"
                         prepend-icon="mdi-plus"
-                        text="Add Value ID"
+                        :text="t('editor.input.qualifier.action.addValueId')"
                         variant="outlined"
                         @click="
                           addValueReferencePairValueId(index, valueReferencePairIndex)
@@ -226,7 +226,7 @@ SPDX-License-Identifier: MIT
                       <ReferenceInput
                         v-else
                         v-model="valueReferencePair.valueId"
-                        label="Value ID"
+                        :label="t('editor.input.qualifier.field.valueId')"
                         :no-header="true"
                       />
                     </v-col>
@@ -238,7 +238,7 @@ SPDX-License-Identifier: MIT
                 class="mt-1 mb-4"
                 color="primary"
                 prepend-icon="mdi-plus"
-                text="Add Value Pair"
+                :text="t('editor.input.embeddedDataSpecification.action.addValuePair')"
                 variant="outlined"
                 @click="addValueReferencePair(index)"
               />
@@ -252,7 +252,7 @@ SPDX-License-Identifier: MIT
 
             <v-list-item class="pl-0 pt-0">
               <template #title>
-                <div class="text-title-small">Level Type</div>
+                <div class="text-title-small">{{ t('editor.input.embeddedDataSpecification.field.levelType') }}</div>
               </template>
             </v-list-item>
 
@@ -261,7 +261,7 @@ SPDX-License-Identifier: MIT
               class="mt-1 mb-4"
               color="primary"
               prepend-icon="mdi-plus"
-              text="Add Level Type"
+              :text="t('editor.input.embeddedDataSpecification.action.addLevelType')"
               variant="outlined"
               @click="initializeLevelType(index)"
             />
@@ -272,7 +272,7 @@ SPDX-License-Identifier: MIT
                   <v-checkbox
                     v-model="embeddedDataSpecification.dataSpecificationContent.levelType.min"
                     hide-details
-                    label="Min"
+                    :label="t('editor.input.embeddedDataSpecification.level.min')"
                   />
                 </v-sheet>
               </v-col>
@@ -282,7 +282,7 @@ SPDX-License-Identifier: MIT
                   <v-checkbox
                     v-model="embeddedDataSpecification.dataSpecificationContent.levelType.nom"
                     hide-details
-                    label="Nom"
+                    :label="t('editor.input.embeddedDataSpecification.level.nom')"
                   />
                 </v-sheet>
               </v-col>
@@ -292,7 +292,7 @@ SPDX-License-Identifier: MIT
                   <v-checkbox
                     v-model="embeddedDataSpecification.dataSpecificationContent.levelType.typ"
                     hide-details
-                    label="Typ"
+                    :label="t('editor.input.embeddedDataSpecification.level.typ')"
                   />
                 </v-sheet>
               </v-col>
@@ -302,7 +302,7 @@ SPDX-License-Identifier: MIT
                   <v-checkbox
                     v-model="embeddedDataSpecification.dataSpecificationContent.levelType.max"
                     hide-details
-                    label="Max"
+                    :label="t('editor.input.embeddedDataSpecification.level.max')"
                   />
                 </v-sheet>
               </v-col>
@@ -314,7 +314,7 @@ SPDX-License-Identifier: MIT
       <v-alert
         v-else
         class="mt-2"
-        text="The existing content type is currently not editable. Select IEC 61360 to replace it."
+        :text="t('editor.input.embeddedDataSpecification.feedback.unsupportedContent')"
         type="warning"
         variant="tonal"
       />
@@ -325,7 +325,7 @@ SPDX-License-Identifier: MIT
     class="mt-1 mb-4"
     color="primary"
     prepend-icon="mdi-plus"
-    text="Add Embedded Data Specification"
+    :text="t('editor.input.embeddedDataSpecification.action.add')"
     variant="outlined"
     @click="addEmbeddedDataSpecification"
   />
@@ -333,6 +333,7 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
   import { types as aasTypes } from '@aas-core-works/aas-core3.1-typescript'
+  import { useI18n } from 'vue-i18n'
 
   const IEC_61360_DATA_SPEC_IRI = 'https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIEC61360/3/0'
 
@@ -350,6 +351,7 @@ SPDX-License-Identifier: MIT
   const emit = defineEmits<{
     (event: 'update:model-value', value: Array<aasTypes.EmbeddedDataSpecification> | null): void
   }>()
+  const { t } = useI18n({ useScope: 'global' })
 
   const embeddedDataSpecificationsValue = ref<Array<aasTypes.EmbeddedDataSpecification> | null>(props.modelValue)
 

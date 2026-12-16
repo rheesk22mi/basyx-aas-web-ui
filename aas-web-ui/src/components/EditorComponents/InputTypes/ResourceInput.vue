@@ -22,15 +22,15 @@ SPDX-License-Identifier: MIT
     variant="outlined"
   >
     <v-btn value="none">
-      <span>None</span>
+      <span>{{ t('editor.input.file.mode.none') }}</span>
     </v-btn>
 
     <v-btn value="file">
-      <span>File</span>
+      <span>{{ t('editor.input.file.mode.file') }}</span>
     </v-btn>
 
     <v-btn value="url">
-      <span>URL</span>
+      <span>{{ t('editor.input.file.mode.url') }}</span>
     </v-btn>
   </v-btn-toggle>
   <!-- URL based thumbnail -->
@@ -41,7 +41,7 @@ SPDX-License-Identifier: MIT
         class="mr-3 mt-2"
         density="comfortable"
         :items="contentTypeOptions"
-        label="Content Type"
+        :label="t('editor.input.file.field.contentType')"
         variant="outlined"
         :width="200"
       />
@@ -51,7 +51,7 @@ SPDX-License-Identifier: MIT
       v-model="resourceValue.path"
       class="mt-2"
       density="comfortable"
-      label="Path"
+      :label="t('editor.input.file.field.path')"
       variant="outlined"
       @update:model-value="
         errorLoadingImage = false;
@@ -79,7 +79,7 @@ SPDX-License-Identifier: MIT
     <v-alert
       v-else
       density="compact"
-      text="No Image found at given Path!"
+      :text="t('editor.input.resource.feedback.imageNotFound')"
       type="warning"
       variant="outlined"
     />
@@ -90,6 +90,7 @@ SPDX-License-Identifier: MIT
 
 <script lang="ts" setup>
   import { types as aasTypes } from '@aas-core-works/aas-core3.1-typescript'
+  import { useI18n } from 'vue-i18n'
   import { useUrlUtils } from '@/composables/UrlUtils'
   import { extractEndpointHref } from '@/utils/AAS/DescriptorUtils'
 
@@ -104,6 +105,7 @@ SPDX-License-Identifier: MIT
     (event: 'update:model-value', value: aasTypes.Resource | null): void
     (event: 'update:file-thumbnail', value: File | undefined): void
   }>()
+  const { t } = useI18n({ useScope: 'global' })
 
   // Composables
   const { getBlobUrl } = useUrlUtils()

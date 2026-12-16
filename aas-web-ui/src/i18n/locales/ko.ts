@@ -84,6 +84,94 @@ export const ko: GlobalMessageSchema = {
       },
     },
     input: {
+      blob: {
+        action: {
+          hideContent: '내용 숨기기',
+          showContent: '내용 보기',
+        },
+        content: 'Blob 내용',
+        feedback: {
+          previewUnavailable: 'Blob 미리보기를 사용할 수 없습니다',
+          renderFailed: '내용을 표시하지 못했습니다',
+          tooLarge: 'Blob 내용이 너무 커서 안전하게 표시할 수 없습니다({size}).',
+        },
+        mode: {
+          blob: 'Blob',
+        },
+        size: 'Blob 크기',
+      },
+      embeddedDataSpecification: {
+        action: {
+          add: '내장 데이터 명세 추가',
+          addLevelType: '레벨 유형 추가',
+          addUnitId: '단위 ID 추가',
+          addValueList: '값 목록 추가',
+          addValuePair: '값 쌍 추가',
+          remove: '제거',
+        },
+        feedback: {
+          unsupportedContent: '현재 콘텐츠 유형은 편집할 수 없습니다. IEC 61360을 선택하여 교체하세요.',
+        },
+        field: {
+          dataSpecification: '데이터 명세',
+          dataType: '데이터 유형',
+          definition: '정의',
+          levelType: '레벨 유형',
+          preferredName: '기본 이름',
+          shortName: '짧은 이름',
+          sourceOfDefinition: '정의 출처',
+          symbol: '기호',
+          unit: '단위',
+          unitId: '단위 ID',
+          valueFormat: '값 형식',
+          valueList: '값 목록',
+        },
+        item: '내장 데이터 명세 {index}',
+        level: {
+          max: '최대',
+          min: '최소',
+          nom: '공칭',
+          typ: '대표',
+        },
+      },
+      file: {
+        feedback: {
+          previewUnavailable: '파일 미리보기를 사용할 수 없습니다',
+        },
+        field: {
+          contentType: '콘텐츠 유형',
+          path: '경로',
+        },
+        mode: {
+          file: '파일',
+          none: '없음',
+          url: 'URL',
+        },
+        placeholder: {
+          contentType: '콘텐츠 유형을 선택하거나 입력하세요',
+        },
+      },
+      qualifier: {
+        action: {
+          add: 'Qualifier 추가',
+          addSemanticId: 'Semantic ID 추가',
+          addValueId: '값 ID 추가',
+          remove: 'Qualifier 제거',
+        },
+        field: {
+          kind: '종류',
+          semanticId: 'Semantic ID',
+          type: '유형',
+          valueId: '값 ID',
+          valueType: '값 유형',
+        },
+        item: 'Qualifier {index}',
+        label: 'Qualifier',
+      },
+      range: {
+        max: '최댓값',
+        min: '최솟값',
+      },
       reference: {
         action: {
           addKey: 'Key 추가',
@@ -96,6 +184,11 @@ export const ko: GlobalMessageSchema = {
         type: {
           external: '외부 참조',
           model: '모델 참조',
+        },
+      },
+      resource: {
+        feedback: {
+          imageNotFound: '지정한 경로에서 이미지를 찾을 수 없습니다.',
         },
       },
       select: {

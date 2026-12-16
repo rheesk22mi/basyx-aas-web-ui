@@ -13,13 +13,13 @@ SPDX-License-Identifier: MIT
     rounded
   >
     <v-card-actions class="bg-cardHeader">
-      <div class="ml-2">Qualifier {{ index + 1 }}</div>
+      <div class="ml-2">{{ t('editor.input.qualifier.item', { index: index + 1 }) }}</div>
       <v-spacer />
 
       <v-btn
 
         prepend-icon="mdi-delete"
-        text="Remove Qualifier"
+        :text="t('editor.input.qualifier.action.remove')"
         variant="text"
         @click="removeQualifier(index)"
       />
@@ -30,25 +30,25 @@ SPDX-License-Identifier: MIT
     <v-card-text class="pt-7">
       <v-row align="center">
         <v-col class="py-0">
-          <TextInput v-model="qualifier.type" label="Type" />
+          <TextInput v-model="qualifier.type" :label="t('editor.input.qualifier.field.type')" />
         </v-col>
       </v-row>
 
       <v-row align="center">
         <v-col class="py-0">
-          <SelectInput v-model="qualifier.valueType" :clearable="false" label="Value Type" type="dataType" />
+          <SelectInput v-model="qualifier.valueType" :clearable="false" :label="t('editor.input.qualifier.field.valueType')" type="dataType" />
         </v-col>
       </v-row>
 
       <v-row align="center">
         <v-col class="py-0">
-          <TextInput v-model="qualifier.value" label="Value" />
+          <TextInput v-model="qualifier.value" :label="t('common.field.value')" />
         </v-col>
       </v-row>
 
       <v-row align="center">
         <v-col class="py-0">
-          <SelectInput v-model="qualifier.kind" :clearable="true" label="Kind" type="qualifierKind" />
+          <SelectInput v-model="qualifier.kind" :clearable="true" :label="t('editor.input.qualifier.field.kind')" type="qualifierKind" />
         </v-col>
       </v-row>
 
@@ -58,7 +58,7 @@ SPDX-License-Identifier: MIT
 
           <v-list-item class="pl-0 pt-0">
             <template #title>
-              <div class="text-title-small">Semantic ID</div>
+              <div class="text-title-small">{{ t('editor.input.qualifier.field.semanticId') }}</div>
             </template>
           </v-list-item>
 
@@ -67,12 +67,12 @@ SPDX-License-Identifier: MIT
             class="mt-1 mb-4"
             color="primary"
             prepend-icon="mdi-plus"
-            text="Add Semantic ID"
+            :text="t('editor.input.qualifier.action.addSemanticId')"
             variant="outlined"
             @click="addSemanticId(index)"
           />
 
-          <ReferenceInput v-else v-model="qualifier.semanticId" label="Semantic ID" :no-header="true" />
+          <ReferenceInput v-else v-model="qualifier.semanticId" :label="t('editor.input.qualifier.field.semanticId')" :no-header="true" />
         </v-col>
       </v-row>
 
@@ -82,7 +82,7 @@ SPDX-License-Identifier: MIT
 
           <v-list-item class="pl-0 pt-0">
             <template #title>
-              <div class="text-title-small">Value ID</div>
+              <div class="text-title-small">{{ t('editor.input.qualifier.field.valueId') }}</div>
             </template>
           </v-list-item>
 
@@ -91,12 +91,12 @@ SPDX-License-Identifier: MIT
             class="mt-1 mb-4"
             color="primary"
             prepend-icon="mdi-plus"
-            text="Add Value ID"
+            :text="t('editor.input.qualifier.action.addValueId')"
             variant="outlined"
             @click="addValueId(index)"
           />
 
-          <ReferenceInput v-else v-model="qualifier.valueId" label="Value ID" :no-header="true" />
+          <ReferenceInput v-else v-model="qualifier.valueId" :label="t('editor.input.qualifier.field.valueId')" :no-header="true" />
         </v-col>
       </v-row>
     </v-card-text>
@@ -113,7 +113,7 @@ SPDX-License-Identifier: MIT
         item-title="title"
         item-value="id"
         :items="predefinedQualifier"
-        label="Qualifier"
+        :label="t('editor.input.qualifier.label')"
         persistent-hint
         :return-object="false"
         variant="outlined"
@@ -125,7 +125,7 @@ SPDX-License-Identifier: MIT
         class="mt-1"
         color="primary"
         prepend-icon="mdi-plus"
-        text="Add Qualifier"
+        :text="t('editor.input.qualifier.action.add')"
         variant="outlined"
         @click="addQualifier"
       />
@@ -135,6 +135,7 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
   import { types as aasTypes } from '@aas-core-works/aas-core3.1-typescript'
+  import { useI18n } from 'vue-i18n'
   import predefinedQualifierJson from '@/assets/Data/predefinedQualifier.json'
 
   type PredefinedQualifier = {
@@ -151,6 +152,7 @@ SPDX-License-Identifier: MIT
   const emit = defineEmits<{
     (event: 'update:model-value', value: Array<aasTypes.Qualifier> | null): void
   }>()
+  const { t } = useI18n({ useScope: 'global' })
 
   const qualifiersValue = ref<Array<aasTypes.Qualifier> | null>(props.modelValue)
   const predefinedQualifier: PredefinedQualifier[] = predefinedQualifierJson

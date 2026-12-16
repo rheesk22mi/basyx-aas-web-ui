@@ -82,6 +82,94 @@ export const en = {
       },
     },
     input: {
+      blob: {
+        action: {
+          hideContent: 'Hide Content',
+          showContent: 'Show Content',
+        },
+        content: 'Blob Content',
+        feedback: {
+          previewUnavailable: 'No Blob preview available',
+          renderFailed: 'Error rendering content',
+          tooLarge: 'Blob content is too large to display safely ({size}).',
+        },
+        mode: {
+          blob: 'Blob',
+        },
+        size: 'Blob Size',
+      },
+      embeddedDataSpecification: {
+        action: {
+          add: 'Add Embedded Data Specification',
+          addLevelType: 'Add Level Type',
+          addUnitId: 'Add Unit ID',
+          addValueList: 'Add Value List',
+          addValuePair: 'Add Value Pair',
+          remove: 'Remove',
+        },
+        feedback: {
+          unsupportedContent: 'The existing content type is currently not editable. Select IEC 61360 to replace it.',
+        },
+        field: {
+          dataSpecification: 'Data Specification',
+          dataType: 'Data Type',
+          definition: 'Definition',
+          levelType: 'Level Type',
+          preferredName: 'Preferred Name',
+          shortName: 'Short Name',
+          sourceOfDefinition: 'Source Of Definition',
+          symbol: 'Symbol',
+          unit: 'Unit',
+          unitId: 'Unit ID',
+          valueFormat: 'Value Format',
+          valueList: 'Value List',
+        },
+        item: 'Embedded Data Specification {index}',
+        level: {
+          max: 'Max',
+          min: 'Min',
+          nom: 'Nom',
+          typ: 'Typ',
+        },
+      },
+      file: {
+        feedback: {
+          previewUnavailable: 'No File preview available',
+        },
+        field: {
+          contentType: 'Content Type',
+          path: 'Path',
+        },
+        mode: {
+          file: 'File',
+          none: 'None',
+          url: 'URL',
+        },
+        placeholder: {
+          contentType: 'Select or enter Content Type',
+        },
+      },
+      qualifier: {
+        action: {
+          add: 'Add Qualifier',
+          addSemanticId: 'Add Semantic ID',
+          addValueId: 'Add Value ID',
+          remove: 'Remove Qualifier',
+        },
+        field: {
+          kind: 'Kind',
+          semanticId: 'Semantic ID',
+          type: 'Type',
+          valueId: 'Value ID',
+          valueType: 'Value Type',
+        },
+        item: 'Qualifier {index}',
+        label: 'Qualifier',
+      },
+      range: {
+        max: 'Max',
+        min: 'Min',
+      },
       reference: {
         action: {
           addKey: 'Add Key',
@@ -94,6 +182,11 @@ export const en = {
         type: {
           external: 'External Reference',
           model: 'Model Reference',
+        },
+      },
+      resource: {
+        feedback: {
+          imageNotFound: 'No image found at the given path.',
         },
       },
       select: {
