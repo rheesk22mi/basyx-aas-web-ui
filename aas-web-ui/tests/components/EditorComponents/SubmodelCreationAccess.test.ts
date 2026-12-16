@@ -6,6 +6,7 @@ import { flushPromises, shallowMount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import JsonInsert from '@/components/EditorComponents/JsonInsert.vue'
 import SubmodelForm from '@/components/EditorComponents/SubmodelForm.vue'
+import { i18n, setLocale } from '@/i18n'
 
 const mocks = vi.hoisted(() => ({
   capability: vi.fn(), post: vi.fn(), putAas: vi.fn(), descriptor: vi.fn(), snackbar: vi.fn(),
@@ -25,12 +26,29 @@ vi.mock('@/composables/AAS/SMHandling', () => ({ useSMHandling: () => ({}) }))
 vi.mock('@/composables/IDUtils', () => ({ useIDUtils: () => ({ generateUUID: () => 'urn:new-submodel' }) }))
 
 // Keep the dialogs' children out of these persistence-boundary tests.
-const global = { stubs: { VDialog: true } }
+const global = { plugins: [i18n], stubs: { VDialog: true } }
 
 describe('AAS editor submodel creation access', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    setLocale('en')
     mocks.post.mockResolvedValue(false)
+  })
+
+  it('renders the Submodel dialog copy in Korean', () => {
+    setLocale('ko')
+    const wrapper = shallowMount(SubmodelForm, {
+      props: { modelValue: true, newSm: true },
+      global: { plugins: [i18n], renderStubDefaultSlot: true },
+    })
+
+    expect(wrapper.text()).toContain('새 Submodel 생성')
+    expect(wrapper.text()).toContain('상세 정보')
+    expect(wrapper.text()).toContain('관리 정보')
+    expect(wrapper.text()).toContain('데이터 명세')
+    expect(wrapper.text()).toContain('취소')
+    expect(wrapper.text()).toContain('저장')
+    wrapper.unmount()
   })
 
   for (const mode of ['form', 'json']) {

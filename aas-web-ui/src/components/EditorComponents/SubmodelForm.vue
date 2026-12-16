@@ -8,7 +8,7 @@ SPDX-License-Identifier: MIT
   <v-dialog v-model="editSMDialog" persistent width="860">
     <v-card>
       <v-card-title>
-        {{ newSm ? 'Create a new Submodel' : 'Edit Submodel' }}
+        {{ newSm ? t('editor.submodel.title.create') : t('editor.submodel.title.edit') }}
       </v-card-title>
 
       <v-divider />
@@ -17,7 +17,7 @@ SPDX-License-Identifier: MIT
         <v-expansion-panels v-model="openPanels" multiple>
           <!-- Details -->
           <v-expansion-panel class="border-t-thin border-s-thin border-e-thin" :class="bordersToShow(0)">
-            <v-expansion-panel-title>Details</v-expansion-panel-title>
+            <v-expansion-panel-title>{{ t('editor.submodel.section.details') }}</v-expansion-panel-title>
 
             <v-expansion-panel-text>
               <v-row align="center">
@@ -25,7 +25,7 @@ SPDX-License-Identifier: MIT
                   <TextInput
                     v-model="submodelId"
                     :disabled="!newSm"
-                    label="ID"
+                    :label="t('editor.submodel.field.id')"
                     :show-generate-iri-button="true"
                     type="Submodel"
                   />
@@ -38,7 +38,7 @@ SPDX-License-Identifier: MIT
 
               <v-row align="center">
                 <v-col class="py-0">
-                  <TextInput v-model="submodelIdShort" label="IdShort" />
+                  <TextInput v-model="submodelIdShort" :label="t('editor.submodel.field.idShort')" />
                 </v-col>
 
                 <v-col class="px-0" cols="auto">
@@ -48,7 +48,11 @@ SPDX-License-Identifier: MIT
 
               <v-row align="center">
                 <v-col class="py-0">
-                  <SelectInput v-model="submodelKind" label="Modelling Kind" type="modellingKind" />
+                  <SelectInput
+                    v-model="submodelKind"
+                    :label="t('editor.submodel.field.modellingKind')"
+                    type="modellingKind"
+                  />
                 </v-col>
 
                 <v-col class="px-0" cols="auto">
@@ -60,7 +64,7 @@ SPDX-License-Identifier: MIT
                 <v-col class="py-0">
                   <MultiLanguageTextInput
                     v-model="displayName"
-                    label="Display Name"
+                    :label="t('editor.submodel.field.displayName')"
                     :show-label="true"
                     type="displayName"
                   />
@@ -75,7 +79,7 @@ SPDX-License-Identifier: MIT
                 <v-col class="py-0">
                   <MultiLanguageTextInput
                     v-model="description"
-                    label="Description"
+                    :label="t('editor.submodel.field.description')"
                     :show-label="true"
                     type="description"
                   />
@@ -91,7 +95,7 @@ SPDX-License-Identifier: MIT
                   <SelectInput
                     v-model="submodelCategory"
                     :clearable="true"
-                    label="Category"
+                    :label="t('editor.submodel.field.category')"
                     type="category"
                   />
                 </v-col>
@@ -104,12 +108,14 @@ SPDX-License-Identifier: MIT
           </v-expansion-panel>
           <!-- Administrative Information -->
           <v-expansion-panel class="border-s-thin border-e-thin" :class="bordersToShow(1)">
-            <v-expansion-panel-title>Administrative Information</v-expansion-panel-title>
+            <v-expansion-panel-title>
+              {{ t('editor.submodel.section.administrativeInformation') }}
+            </v-expansion-panel-title>
 
             <v-expansion-panel-text>
               <v-row align="center">
                 <v-col class="py-0">
-                  <TextInput v-model="version" label="Version" />
+                  <TextInput v-model="version" :label="t('editor.submodel.field.version')" />
                 </v-col>
 
                 <v-col class="px-0" cols="auto">
@@ -119,7 +125,7 @@ SPDX-License-Identifier: MIT
 
               <v-row align="center">
                 <v-col class="py-0">
-                  <TextInput v-model="revision" label="Revision" />
+                  <TextInput v-model="revision" :label="t('editor.submodel.field.revision')" />
                 </v-col>
 
                 <v-col class="px-0" cols="auto">
@@ -129,7 +135,7 @@ SPDX-License-Identifier: MIT
 
               <v-row align="center">
                 <v-col class="py-0">
-                  <ReferenceInput v-model="creator" label="Creator" />
+                  <ReferenceInput v-model="creator" :label="t('editor.submodel.field.creator')" />
                 </v-col>
 
                 <v-col class="px-0" cols="auto">
@@ -139,7 +145,7 @@ SPDX-License-Identifier: MIT
 
               <v-row align="center">
                 <v-col class="py-0">
-                  <TextInput v-model="templateId" label="Template ID" />
+                  <TextInput v-model="templateId" :label="t('editor.submodel.field.templateId')" />
                 </v-col>
 
                 <v-col class="px-0" cols="auto">
@@ -150,12 +156,17 @@ SPDX-License-Identifier: MIT
           </v-expansion-panel>
           <!-- Semantic ID -->
           <v-expansion-panel class="border-s-thin border-e-thin" :class="bordersToShow(2)">
-            <v-expansion-panel-title>Semantic ID</v-expansion-panel-title>
+            <v-expansion-panel-title>{{ t('editor.submodel.section.semanticId') }}</v-expansion-panel-title>
 
             <v-expansion-panel-text>
               <v-row align="center">
                 <v-col class="py-0">
-                  <ReferenceInput v-model="semanticId" label="Semantic ID" :no-header="true" :show-remove-button="true" />
+                  <ReferenceInput
+                    v-model="semanticId"
+                    :label="t('editor.submodel.field.semanticId')"
+                    :no-header="true"
+                    :show-remove-button="true"
+                  />
                 </v-col>
 
                 <v-col class="px-0" cols="auto">
@@ -166,7 +177,7 @@ SPDX-License-Identifier: MIT
           </v-expansion-panel>
           <!-- Qualifiers -->
           <v-expansion-panel class="border-s-thin border-e-thin" :class="bordersToShow(3)">
-            <v-expansion-panel-title>Qualifiers</v-expansion-panel-title>
+            <v-expansion-panel-title>{{ t('editor.submodel.section.qualifiers') }}</v-expansion-panel-title>
 
             <v-expansion-panel-text>
               <QualifierInput v-model="qualifiers" />
@@ -174,7 +185,7 @@ SPDX-License-Identifier: MIT
           </v-expansion-panel>
           <!-- Data Specification -->
           <v-expansion-panel class="border-b-thin border-s-thin border-e-thin" :class="bordersToShow(4)">
-            <v-expansion-panel-title>Data Specification</v-expansion-panel-title>
+            <v-expansion-panel-title>{{ t('editor.submodel.section.dataSpecification') }}</v-expansion-panel-title>
 
             <v-expansion-panel-text>
               <EmbeddedDataSpecificationInput v-model="embeddedDataSpecifications" />
@@ -187,8 +198,11 @@ SPDX-License-Identifier: MIT
 
       <v-card-actions>
         <v-spacer />
-        <v-btn :disabled="checkingAccess" @click="closeDialog">Cancel</v-btn>
-        <v-btn color="primary" :loading="checkingAccess" @click="saveSubmodel">Save</v-btn>
+        <v-btn :disabled="checkingAccess" @click="closeDialog">{{ t('common.action.cancel') }}</v-btn>
+
+        <v-btn color="primary" :loading="checkingAccess" @click="saveSubmodel">
+          {{ t('common.action.save') }}
+        </v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
@@ -196,6 +210,7 @@ SPDX-License-Identifier: MIT
 
 <script lang="ts" setup>
   import { types as aasTypes, jsonization } from '@aas-core-works/aas-core3.1-typescript'
+  import { useI18n } from 'vue-i18n'
   import { useRoute, useRouter } from 'vue-router'
   import { useSMHandling } from '@/composables/AAS/SMHandling'
   import { useSubmodelCreationGuard } from '@/composables/AAS/SubmodelCreationGuard'
@@ -217,6 +232,8 @@ SPDX-License-Identifier: MIT
     newSm: boolean
     submodel?: aasTypes.Submodel
   }>()
+
+  const { t } = useI18n({ useScope: 'global' })
 
   // Vue Router
   const route = useRoute()
@@ -465,7 +482,7 @@ SPDX-License-Identifier: MIT
         timeout: 10_000,
         color: 'error',
         btnColor: 'buttonText',
-        baseError: 'Submodel validation failed',
+        baseError: t('editor.submodel.feedback.validationFailed'),
         extendedError: firstError ? `${summary} ${firstError}` : summary,
       })
       return
@@ -480,7 +497,7 @@ SPDX-License-Identifier: MIT
         const failureStatus = consumeSmRequestFailureStatus()
         const failureDetails = consumeSmRequestFailureDetails()
         const baseFailure = appendHttpStatusFailureReason(
-          `Submodel '${submodelObject.value.id}' was not created in the repository.`,
+          t('editor.submodel.feedback.createRepositoryFailure', { id: submodelObject.value.id }),
           failureStatus,
         )
         navigationStore.dispatchSnackbar({
@@ -488,7 +505,7 @@ SPDX-License-Identifier: MIT
           timeout: 8000,
           color: 'error',
           btnColor: 'buttonText',
-          baseError: 'Failed to create Submodel.',
+          baseError: t('editor.submodel.feedback.createFailed'),
           extendedError: failureDetails ? `${baseFailure}\n${failureDetails}` : baseFailure,
         })
         return
@@ -511,8 +528,8 @@ SPDX-License-Identifier: MIT
           timeout: 8000,
           color: 'warning',
           btnColor: 'buttonText',
-          baseError: 'Submodel created with navigation warning.',
-          extendedError: `Could not resolve endpoint for '${submodelObject.value.id}'.`,
+          baseError: t('editor.submodel.feedback.navigationWarning'),
+          extendedError: t('editor.submodel.feedback.endpointResolutionFailed', { id: submodelObject.value.id }),
         })
       } else {
         query.path = path
@@ -526,7 +543,7 @@ SPDX-License-Identifier: MIT
         const failureStatus = consumeSmRequestFailureStatus()
         const failureDetails = consumeSmRequestFailureDetails()
         const baseFailure = appendHttpStatusFailureReason(
-          `Submodel '${submodelObject.value.id}' was not updated in the repository.`,
+          t('editor.submodel.feedback.updateRepositoryFailure', { id: submodelObject.value.id }),
           failureStatus,
         )
         navigationStore.dispatchSnackbar({
@@ -534,7 +551,7 @@ SPDX-License-Identifier: MIT
           timeout: 8000,
           color: 'error',
           btnColor: 'buttonText',
-          baseError: 'Failed to update Submodel.',
+          baseError: t('editor.submodel.feedback.updateFailed'),
           extendedError: failureDetails ? `${baseFailure}\n${failureDetails}` : baseFailure,
         })
         return
@@ -551,8 +568,8 @@ SPDX-License-Identifier: MIT
             timeout: 8000,
             color: 'warning',
             btnColor: 'buttonText',
-            baseError: 'Submodel updated with refresh warning.',
-            extendedError: `Could not resolve endpoint for '${submodelObject.value.id}'.`,
+            baseError: t('editor.submodel.feedback.refreshWarning'),
+            extendedError: t('editor.submodel.feedback.endpointResolutionFailed', { id: submodelObject.value.id }),
           })
         } else {
           fetchAndDispatchSm(path)
@@ -597,8 +614,8 @@ SPDX-License-Identifier: MIT
         timeout: 8000,
         color: 'warning',
         btnColor: 'buttonText',
-        baseError: 'Submodel saved with synchronization warning.',
-        extendedError: `Failed to synchronize Submodel descriptor for '${submodel.id}'.`,
+        baseError: t('editor.submodel.feedback.synchronizationWarning'),
+        extendedError: t('editor.submodel.feedback.descriptorSyncFailed', { id: submodel.id }),
       })
     }
 
@@ -644,7 +661,7 @@ SPDX-License-Identifier: MIT
       const failureStatus = consumeAasRequestFailureStatus()
       const failureDetails = consumeAasRequestFailureDetails()
       const baseFailure = appendHttpStatusFailureReason(
-        `Failed to update AAS Submodel references for '${submodel.id}'.`,
+        t('editor.submodel.feedback.aasReferenceUpdateFailed', { id: submodel.id }),
         failureStatus,
       )
       navigationStore.dispatchSnackbar({
@@ -652,7 +669,7 @@ SPDX-License-Identifier: MIT
         timeout: 8000,
         color: 'error',
         btnColor: 'buttonText',
-        baseError: 'Submodel created with update error.',
+        baseError: t('editor.submodel.feedback.aasUpdateError'),
         extendedError: failureDetails ? `${baseFailure}\n${failureDetails}` : baseFailure,
       })
       return false

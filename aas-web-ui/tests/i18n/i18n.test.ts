@@ -57,4 +57,13 @@ describe('global i18n', () => {
     expect(i18n.global.t('editor.aas.field.displayName')).toBe('표시 이름')
     expect(i18n.global.t('editor.help.idShort')).toContain('요소의 짧은 이름')
   })
+
+  it('provides Korean messages for the Submodel editor form', () => {
+    setLocale('ko')
+
+    expect(i18n.global.t('editor.submodel.title.create')).toBe('새 Submodel 생성')
+    expect(i18n.global.t('editor.submodel.section.administrativeInformation')).toBe('관리 정보')
+    expect(i18n.global.t('editor.submodel.field.modellingKind')).toBe('모델링 종류')
+    expect(i18n.global.t('editor.submodel.feedback.createFailed')).toBe('Submodel을 생성하지 못했습니다.')
+  })
 })
