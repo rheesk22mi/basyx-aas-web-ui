@@ -21,6 +21,7 @@ export const ko: GlobalMessageSchema = {
       add: '추가',
       cancel: '취소',
       generateIri: 'IRI 생성',
+      next: '다음',
       retry: '다시 시도',
       save: '저장',
     },
@@ -99,6 +100,14 @@ export const ko: GlobalMessageSchema = {
       title: {
         create: '새 Submodel 생성',
         edit: 'Submodel 편집',
+      },
+    },
+    submodelElement: {
+      typeSelection: {
+        field: {
+          type: 'Submodel Element 유형 선택',
+        },
+        title: '새 Submodel Element 생성',
       },
     },
     help: {

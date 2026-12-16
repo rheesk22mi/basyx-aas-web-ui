@@ -19,6 +19,7 @@ export const en = {
       add: 'Add',
       cancel: 'Cancel',
       generateIri: 'Generate IRI',
+      next: 'Next',
       retry: 'Retry',
       save: 'Save',
     },
@@ -97,6 +98,14 @@ export const en = {
       title: {
         create: 'Create a new Submodel',
         edit: 'Edit Submodel',
+      },
+    },
+    submodelElement: {
+      typeSelection: {
+        field: {
+          type: 'Select Submodel Element Type',
+        },
+        title: 'Create new Submodel Element',
       },
     },
     help: {

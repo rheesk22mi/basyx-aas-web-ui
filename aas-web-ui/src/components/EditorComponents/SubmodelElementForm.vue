@@ -8,7 +8,7 @@ SPDX-License-Identifier: MIT
   <v-dialog v-model="addSMEDialog" persistent width="860">
     <v-card>
       <v-card-title>
-        <span class="text-body-large">Create new Submodel Element</span>
+        <span class="text-body-large">{{ t('editor.submodelElement.typeSelection.title') }}</span>
       </v-card-title>
 
       <v-divider />
@@ -20,7 +20,7 @@ SPDX-License-Identifier: MIT
         density="compact"
         hide-no-data
         :items="availableSMEs"
-        label="Select Submodel Element Type"
+        :label="t('editor.submodelElement.typeSelection.field.type')"
         required
         :return-object="false"
         variant="outlined"
@@ -30,17 +30,19 @@ SPDX-License-Identifier: MIT
 
       <v-card-actions>
         <v-spacer />
-        <v-btn @click="closeDialog">Cancel</v-btn>
-        <v-btn color="primary" :disabled="selectedSME == ''" @click="openCreateSMEDialog()">Next</v-btn>
+        <v-btn @click="closeDialog">{{ t('common.action.cancel') }}</v-btn>
+
+        <v-btn color="primary" :disabled="selectedSME == ''" @click="openCreateSMEDialog()">
+          {{ t('common.action.next') }}
+        </v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import { allowedChildTypes } from '@/utils/AAS/SubmodelElementRegistry'
-
-  const addSMEDialog = ref(false)
 
   const props = defineProps<{
     modelValue: boolean
@@ -52,6 +54,10 @@ SPDX-License-Identifier: MIT
     (event: 'open-create-sme-dialog', value: string): void
     (event: 'cancelled'): void
   }>()
+
+  const { t } = useI18n({ useScope: 'global' })
+
+  const addSMEDialog = ref(false)
 
   const availableSMEs = computed<string[]>(() => {
     return allowedChildTypes(props.parentElement)

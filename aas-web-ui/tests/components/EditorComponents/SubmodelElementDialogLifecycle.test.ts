@@ -3,9 +3,10 @@
 // SPDX-License-Identifier: MIT
 
 import { flushPromises, mount } from '@vue/test-utils'
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import SubmodelElementDraftForm from '@/components/EditorComponents/SubmodelElementDraftForm.vue'
 import SubmodelElementForm from '@/components/EditorComponents/SubmodelElementForm.vue'
+import { i18n, setLocale } from '@/i18n'
 
 vi.mock('vue-router', () => ({
   useRoute: () => ({ query: {} }),
@@ -30,10 +31,15 @@ vi.mock('@/store/NavigationStore', () => ({
 const slotStub = { template: '<div><slot /></div>' }
 
 describe('SubmodelElement dialog lifecycle', () => {
+  beforeEach(() => {
+    setLocale('en')
+  })
+
   it('hands the selected type off after the type picker closes', async () => {
     const wrapper = mount(SubmodelElementForm, {
       props: { modelValue: true, parentElement: { modelType: 'Submodel' } },
       global: {
+        plugins: [i18n],
         stubs: {
           'v-dialog': slotStub,
           'v-card': slotStub,
@@ -58,6 +64,7 @@ describe('SubmodelElement dialog lifecycle', () => {
     const wrapper = mount(SubmodelElementForm, {
       props: { modelValue: true, parentElement: { modelType: 'Operation' } },
       global: {
+        plugins: [i18n],
         stubs: {
           'v-dialog': slotStub,
           'v-card': slotStub,
@@ -76,6 +83,31 @@ describe('SubmodelElement dialog lifecycle', () => {
     expect(wrapper.emitted('cancelled')).toHaveLength(1)
   })
 
+  it('renders the type picker copy in Korean', () => {
+    setLocale('ko')
+    const wrapper = mount(SubmodelElementForm, {
+      props: { modelValue: true, parentElement: { modelType: 'Submodel' } },
+      global: {
+        plugins: [i18n],
+        stubs: {
+          'v-dialog': slotStub,
+          'v-card': slotStub,
+          'v-card-title': slotStub,
+          'v-card-actions': slotStub,
+          'v-divider': true,
+          'v-spacer': true,
+          'v-combobox': { props: ['label'], template: '<div>{{ label }}</div>' },
+          'v-btn': { template: '<button><slot /></button>' },
+        },
+      },
+    })
+
+    expect(wrapper.text()).toContain('새 Submodel Element 생성')
+    expect(wrapper.text()).toContain('Submodel Element 유형 선택')
+    expect(wrapper.text()).toContain('취소')
+    expect(wrapper.text()).toContain('다음')
+  })
+
   it('initializes a detached form that mounts with modelValue already true', async () => {
     const wrapper = mount(SubmodelElementDraftForm, {
       props: {
@@ -85,6 +117,7 @@ describe('SubmodelElement dialog lifecycle', () => {
         detached: true,
       },
       global: {
+        plugins: [i18n],
         stubs: {
           'v-dialog': slotStub,
           'v-card': slotStub,
@@ -121,6 +154,7 @@ describe('SubmodelElement dialog lifecycle', () => {
         detached: true,
       },
       global: {
+        plugins: [i18n],
         stubs: {
           'v-dialog': slotStub,
           'v-card': slotStub,

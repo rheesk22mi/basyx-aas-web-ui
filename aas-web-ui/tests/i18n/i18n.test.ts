@@ -66,4 +66,12 @@ describe('global i18n', () => {
     expect(i18n.global.t('editor.submodel.field.modellingKind')).toBe('모델링 종류')
     expect(i18n.global.t('editor.submodel.feedback.createFailed')).toBe('Submodel을 생성하지 못했습니다.')
   })
+
+  it('provides Korean messages for Submodel Element type selection', () => {
+    setLocale('ko')
+
+    expect(i18n.global.t('editor.submodelElement.typeSelection.title')).toBe('새 Submodel Element 생성')
+    expect(i18n.global.t('editor.submodelElement.typeSelection.field.type')).toBe('Submodel Element 유형 선택')
+    expect(i18n.global.t('common.action.next')).toBe('다음')
+  })
 })
