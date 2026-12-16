@@ -42,7 +42,7 @@ SPDX-License-Identifier: MIT
             :href="SETUP_GUIDE_URL"
             rel="noopener noreferrer"
             target="_blank"
-          >Setup guide</a>
+          >{{ t('backend.setupGuide') }}</a>
         </p>
       </template>
 
@@ -56,14 +56,14 @@ SPDX-License-Identifier: MIT
                 :href="SETUP_GUIDE_URL"
                 rel="noopener noreferrer"
                 target="_blank"
-                text="Setup guide"
+                :text="t('backend.setupGuide')"
                 variant="outlined"
               />
 
               <v-btn
                 class="text-none text-buttonText"
                 color="primary"
-                text="Connect server"
+                :text="t('backend.connectServer')"
                 variant="flat"
                 @click="managementOpen = true"
               />
@@ -73,7 +73,7 @@ SPDX-License-Identifier: MIT
               <v-btn
                 v-if="canEditEndpoints"
                 class="text-none"
-                text="Connection settings"
+                :text="t('backend.connectionSettings')"
                 variant="outlined"
                 @click="managementOpen = true"
               />
@@ -82,7 +82,7 @@ SPDX-License-Identifier: MIT
                 class="text-none text-buttonText"
                 color="primary"
                 :loading="retrying"
-                text="Retry"
+                :text="t('common.action.retry')"
                 variant="flat"
                 @click="retryConnection"
               />
@@ -98,6 +98,7 @@ SPDX-License-Identifier: MIT
 
 <script lang="ts" setup>
   import type { BackendSetupNoticeKind } from '@/composables/Infrastructure/useBackendSetupNotice'
+  import { useI18n } from 'vue-i18n'
   import { useBackendSetupNotice } from '@/composables/Infrastructure/useBackendSetupNotice'
   import { useEnvStore } from '@/store/EnvironmentStore'
   import { useInfrastructureStore } from '@/store/InfrastructureStore'
@@ -117,6 +118,7 @@ SPDX-License-Identifier: MIT
   const navigationStore = useNavigationStore()
   const infrastructureStore = useInfrastructureStore()
   const { noticeKind, infrastructureName, hasUsableConnection } = useBackendSetupNotice()
+  const { t } = useI18n({ useScope: 'global' })
 
   const managementOpen = ref(false)
   const retrying = ref(false)
@@ -125,17 +127,17 @@ SPDX-License-Identifier: MIT
   // Rechecking makes the connection state pending; keep the banner and its Retry button in place meanwhile.
   const displayedKind = computed<BackendSetupNoticeKind | null>(() => retrying.value ? 'unreachable' : noticeKind.value)
   const title = computed(() => displayedKind.value === 'setup'
-    ? 'No data source configured'
-    : `Cannot reach ${infrastructureName.value}`)
+    ? t('backend.noDataSourceConfigured')
+    : t('backend.cannotReach', { name: infrastructureName.value }))
   const message = computed(() => {
     if (displayedKind.value === 'setup') {
       return canEditEndpoints.value
-        ? 'Connect a server that provides data for this view.'
-        : 'No server is configured for this view. Contact your administrator.'
+        ? t('backend.connectServerForView')
+        : t('backend.noServerConfigured')
     }
     return canEditEndpoints.value
-      ? 'Check that the server is running and that its URL and CORS settings are correct.'
-      : 'The server is not responding. Retry later or contact your administrator.'
+      ? t('backend.serverCheck')
+      : t('backend.retryLater')
   })
   const bannerStyle = computed(() => ({
     zIndex: BANNER_Z_INDEX,

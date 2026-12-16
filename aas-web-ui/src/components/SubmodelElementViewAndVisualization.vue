@@ -23,22 +23,22 @@ SPDX-License-Identifier: MIT
           >
             <v-btn class="ma-0" value="SMEView">
               <v-icon start>mdi-folder-edit-outline</v-icon>
-              <span class="hidden-sm-and-down">Element Details</span>
+              <span class="hidden-sm-and-down">{{ t('submodel.view.elementDetails') }}</span>
             </v-btn>
 
             <v-btn class="ma-0" value="Visualization">
               <v-icon start>mdi-folder-star-outline</v-icon>
-              <span class="hidden-sm-and-down">Visualization</span>
+              <span class="hidden-sm-and-down">{{ t('submodel.view.visualization') }}</span>
             </v-btn>
 
             <v-btn class="ma-0" value="JSONView">
               <v-icon start>mdi-code-block-braces</v-icon>
-              <span class="hidden-sm-and-down">JSON</span>
+              <span class="hidden-sm-and-down">{{ t('submodel.view.json') }}</span>
             </v-btn>
 
             <v-btn class="ma-0" value="UMLView">
               <v-icon start>mdi-sitemap-outline</v-icon>
-              <span class="hidden-sm-and-down">UML</span>
+              <span class="hidden-sm-and-down">{{ t('submodel.view.uml') }}</span>
             </v-btn>
           </v-btn-toggle>
         </div>
@@ -67,15 +67,15 @@ SPDX-License-Identifier: MIT
               (!selectedAAS || Object.keys(selectedAAS).length === 0)
           "
           class="text-divider"
-          text="Select an AAS to view its Submodels and Submodel Elements"
-          title="No selected AAS"
+          :text="t('submodel.empty.noSelectedAasDescription')"
+          :title="t('submodel.empty.noSelectedAas')"
         />
 
         <v-empty-state
           v-else-if="!selectedNode || Object.keys(selectedNode).length === 0"
           class="text-divider"
-          text="Select a Submodel / Submodel Element to view"
-          title="No selected Submodel / Submodel Element"
+          :text="t('submodel.empty.noSelectedElementDescription')"
+          :title="t('submodel.empty.noSelectedElement')"
         />
       </v-card-text>
     </v-card>
@@ -83,12 +83,14 @@ SPDX-License-Identifier: MIT
 </template>
 
 <script lang="ts" setup>
+  import { useI18n } from 'vue-i18n'
   import { useRoute, useRouter } from 'vue-router'
   import { useAASStore } from '@/store/AASDataStore'
 
   // Vue Router
   const route = useRoute()
   const router = useRouter()
+  const { t } = useI18n({ useScope: 'global' })
 
   // Stores
   const aasStore = useAASStore()

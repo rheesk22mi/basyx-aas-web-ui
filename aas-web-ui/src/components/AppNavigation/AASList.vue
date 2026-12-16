@@ -29,7 +29,7 @@ SPDX-License-Identifier: MIT
 
             </template>
 
-            <span>Reload AAS List</span>
+            <span>{{ t('navigation.aas.reload') }}</span>
           </v-tooltip>
 
           <div class="flex-grow-1">
@@ -39,7 +39,7 @@ SPDX-License-Identifier: MIT
               :advanced-dialog-open="advancedQueryDialog"
               :advanced-enabled="!isMobile"
               :infrastructure-template="selectedInfrastructureTemplate"
-              label="Search AAS"
+              :label="t('navigation.aas.search')"
               :loading="querySearch.loading.value"
               :search-scope="aasSearchScope"
               :search-scope-options="aasSearchScopeOptions"
@@ -64,7 +64,7 @@ SPDX-License-Identifier: MIT
               />
             </template>
 
-            <span>Scan QR Code</span>
+            <span>{{ t('navigation.aas.scanQr') }}</span>
           </v-tooltip>
 
           <!-- AAS Editor Menu -->
@@ -88,11 +88,11 @@ SPDX-License-Identifier: MIT
                         <template #prepend>
                           <v-icon size="small">mdi-upload</v-icon>
                         </template>
-                        Upload AAS
+                        {{ t('navigation.aas.upload') }}
                       </v-list-item>
                     </template>
 
-                    <span>Upload AAS File to Environment</span>
+                    <span>{{ t('navigation.aas.uploadTooltip') }}</span>
                   </v-tooltip>
 
                   <v-divider />
@@ -104,11 +104,11 @@ SPDX-License-Identifier: MIT
                       <template #prepend>
                         <v-icon size="small">mdi-plus</v-icon>
                       </template>
-                      Create AAS
+                      {{ t('navigation.aas.create') }}
                     </v-list-item>
                   </template>
 
-                  <span>Create a new AAS</span>
+                  <span>{{ t('navigation.aas.createTooltip') }}</span>
                 </v-tooltip>
               </v-list>
             </v-sheet>
@@ -438,6 +438,7 @@ SPDX-License-Identifier: MIT
   import type { AasSearchScope, QueryLanguageQuery, QueryTarget } from '@/types/QueryLanguage'
   import type { ResourceAccessTarget } from '@/types/ResourceAccess'
   import type { ComponentPublicInstance, Ref } from 'vue'
+  import { useI18n } from 'vue-i18n'
   import { useRoute, useRouter } from 'vue-router'
   import { useTheme } from 'vuetify'
   import { useAASHandling } from '@/composables/AAS/AASHandling'
@@ -476,6 +477,7 @@ SPDX-License-Identifier: MIT
   // Vue Router
   const route = useRoute()
   const router = useRouter()
+  const { t } = useI18n({ useScope: 'global' })
 
   // Composables
   const { fetchAasShellListPage, aasIsAvailableById, enrichAasShellListItems } = useAASHandling()

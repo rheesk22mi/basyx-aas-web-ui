@@ -2,9 +2,12 @@
 //
 // SPDX-License-Identifier: MIT
 
-import { mount } from '@vue/test-utils'
+import { config, mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import SubmodelElementViewAndVisualization from '@/components/SubmodelElementViewAndVisualization.vue'
+import { i18n } from '@/i18n'
+
+config.global.plugins = [i18n]
 
 const mocks = vi.hoisted(() => ({
   route: {

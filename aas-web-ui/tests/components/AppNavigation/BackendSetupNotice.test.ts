@@ -4,12 +4,15 @@
 
 import type { BaSyxComponentKey, ComponentConnectionState } from '@/types/BaSyx'
 import type { InfrastructureConfig } from '@/types/Infrastructure'
-import { flushPromises, mount } from '@vue/test-utils'
+import { config, flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { nextTick, reactive } from 'vue'
 import BackendSetupNotice from '@/components/AppNavigation/BackendSetupNotice.vue'
 import { useBackendSetupNotice } from '@/composables/Infrastructure/useBackendSetupNotice'
+import { i18n } from '@/i18n'
 import { BASYX_COMPONENT_KEYS } from '@/utils/InfrastructureUtils'
+
+config.global.plugins = [i18n]
 
 const mocks = vi.hoisted(() => ({
   infrastructure: null as unknown as ReturnType<typeof createInfrastructureState>,

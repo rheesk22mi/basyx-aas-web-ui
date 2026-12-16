@@ -2,11 +2,14 @@
 //
 // SPDX-License-Identifier: MIT
 
-import { flushPromises, mount } from '@vue/test-utils'
+import { config, flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, nextTick, ref } from 'vue'
 import SubmodelList from '@/components/SubmodelList.vue'
 import SubmodelTree from '@/components/SubmodelTree.vue'
+import { i18n } from '@/i18n'
+
+config.global.plugins = [i18n]
 
 const state = vi.hoisted(() => ({
   selectedAAS: null as any,

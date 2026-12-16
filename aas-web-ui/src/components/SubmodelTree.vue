@@ -42,7 +42,7 @@ SPDX-License-Identifier: MIT
               </v-btn>
             </template>
 
-            <span>Reload Submodel tree</span>
+            <span>{{ t('submodel.tree.reload') }}</span>
           </v-tooltip>
 
           <span
@@ -52,7 +52,7 @@ SPDX-License-Identifier: MIT
             "
             class="pl-4"
           >
-            Submodel tree
+            {{ t('submodel.tree.title') }}
           </span>
 
           <template v-else-if="!['SMViewer', 'SMEditor'].includes(route.name as string) && !singleAas">
@@ -77,7 +77,7 @@ SPDX-License-Identifier: MIT
                 :advanced-active="querySearch.activeMode.value === 'advanced'"
                 :advanced-dialog-open="advancedQueryDialog"
                 :advanced-enabled="!isMobile"
-                label="Search SM/SME"
+                :label="t('submodel.tree.search')"
                 :loading="querySearch.loading.value"
                 min-width="160"
                 :server-search="globalQueryAvailable"
@@ -100,7 +100,7 @@ SPDX-License-Identifier: MIT
                 />
               </template>
 
-              <span>Expand Submodel tree with selected element</span>
+              <span>{{ t('submodel.tree.expandSelected') }}</span>
             </v-tooltip>
 
             <v-tooltip :disabled="isMobile" location="bottom">
@@ -115,7 +115,7 @@ SPDX-License-Identifier: MIT
                 />
               </template>
 
-              <span>Collapse Submodel trees</span>
+              <span>{{ t('submodel.tree.collapse') }}</span>
             </v-tooltip>
 
             <v-menu v-if="editorMode">
@@ -132,11 +132,11 @@ SPDX-License-Identifier: MIT
                         <template #prepend>
                           <v-icon size="small">mdi-plus</v-icon>
                         </template>
-                        Create Submodel
+                        {{ t('submodel.tree.create') }}
                       </v-list-item>
                     </template>
 
-                    <span>Create a new Submodel</span>
+                    <span>{{ t('submodel.tree.createTooltip') }}</span>
                   </v-tooltip>
                   <!-- Open JSON insert dialog -->
                   <v-tooltip location="end">
@@ -145,11 +145,11 @@ SPDX-License-Identifier: MIT
                         <template #prepend>
                           <v-icon size="small">mdi-code-json</v-icon>
                         </template>
-                        Submodel from JSON
+                        {{ t('submodel.tree.createFromJson') }}
                       </v-list-item>
                     </template>
 
-                    <span>Create a new Submodel from JSON</span>
+                    <span>{{ t('submodel.tree.createFromJsonTooltip') }}</span>
                   </v-tooltip>
 
                   <v-divider />
@@ -288,8 +288,8 @@ SPDX-License-Identifier: MIT
           <v-empty-state
             v-else
             class="text-divider"
-            text="Select an AAS to view its Submodels and Submodel Elements"
-            title="No selected AAS"
+            :text="t('submodel.empty.noSelectedAasDescription')"
+            :title="t('submodel.empty.noSelectedAas')"
           />
         </template>
       </v-card-text>
@@ -452,6 +452,7 @@ SPDX-License-Identifier: MIT
   import type { JsonValue } from '@aas-core-works/aas-core3.1-typescript/jsonization'
   import type { Ref } from 'vue'
   import { jsonization } from '@aas-core-works/aas-core3.1-typescript'
+  import { useI18n } from 'vue-i18n'
   import { useRoute, useRouter } from 'vue-router'
   import { useAASHandling } from '@/composables/AAS/AASHandling'
   import { useOperationTreeMutation } from '@/composables/AAS/OperationTreeMutation'
@@ -493,6 +494,7 @@ SPDX-License-Identifier: MIT
   // Vue Router
   const route = useRoute()
   const router = useRouter()
+  const { t } = useI18n({ useScope: 'global' })
 
   // Composables
   const { fetchAasSmListById } = useAASHandling()

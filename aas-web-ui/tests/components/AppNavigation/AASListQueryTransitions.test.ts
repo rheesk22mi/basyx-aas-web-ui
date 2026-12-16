@@ -2,10 +2,13 @@
 //
 // SPDX-License-Identifier: MIT
 
-import { flushPromises, mount } from '@vue/test-utils'
+import { config, flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { nextTick, ref } from 'vue'
 import AASList from '@/components/AppNavigation/AASList.vue'
+import { i18n } from '@/i18n'
+
+config.global.plugins = [i18n]
 
 const state = vi.hoisted(() => ({
   routeName: null as any,

@@ -38,4 +38,14 @@ describe('global i18n', () => {
     expect(document.documentElement.lang).toBe('ko')
     expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('ko')
   })
+
+  it('provides Korean messages for the AAS editor shell', () => {
+    setLocale('ko')
+
+    expect(i18n.global.t('navigation.aas.search')).toBe('AAS 검색')
+    expect(i18n.global.t('submodel.tree.title')).toBe('Submodel 트리')
+    expect(i18n.global.t('submodel.view.elementDetails')).toBe('요소 상세')
+    expect(i18n.global.t('backend.cannotReach', { name: 'Shared Repo' }))
+      .toBe('Shared Repo에 연결할 수 없습니다')
+  })
 })
