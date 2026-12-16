@@ -61,6 +61,11 @@ export const en = {
       },
     },
     jsonInsert: {
+      direction: {
+        input: 'Input',
+        inoutput: 'In/Out',
+        output: 'Output',
+      },
       editorLabel: '{type} JSON',
       feedback: {
         aasReferenceUpdateFailed: 'Failed to update AAS Submodel references for \'{id}\'.',
@@ -69,6 +74,7 @@ export const en = {
         descriptorSyncFailed: 'Failed to synchronize Submodel descriptor for \'{id}\'.',
         elementCreateFailed: 'Failed to create Submodel Element.',
         elementRepositoryFailure: 'Submodel element \'{idShort}\' was not created.',
+        enterValidJson: 'Enter valid JSON.',
         endpointResolutionFailed: 'Could not resolve endpoint for \'{id}\'.',
         incompatibleChildType: '{type} is not compatible with this parent element.',
         invalidJson: 'Invalid JSON input',
@@ -76,6 +82,23 @@ export const en = {
         submodelNavigationWarning: 'Submodel inserted with navigation warning.',
         submodelRepositoryFailure: 'Submodel \'{id}\' was not created in the repository.',
         synchronizationWarning: 'Submodel inserted with synchronization warning.',
+      },
+      operationOwned: {
+        add: 'Add Submodel Element',
+        description: 'This child has no endpoint. Saving updates the complete owning Operation.',
+        feedback: {
+          elementExpected: 'Insert exactly one SubmodelElement object with modelType.',
+        },
+        title: 'Add Submodel Element from JSON',
+      },
+      operationVariable: {
+        add: 'Add Variable',
+        description: 'Insert exactly one AAS Core 3.1 SubmodelElement. The OperationVariable wrapper is created automatically.',
+        feedback: {
+          arrayNotAllowed: 'Insert exactly one SubmodelElement object, not an array.',
+          elementExpected: 'Expected a SubmodelElement object with modelType. OperationVariable wrappers are not accepted.',
+        },
+        title: 'Add {direction} Operation Variable from JSON',
       },
       title: 'Insert {type} from JSON',
     },

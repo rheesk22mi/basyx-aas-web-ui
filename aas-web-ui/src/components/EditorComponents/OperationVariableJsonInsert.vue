@@ -17,7 +17,10 @@ SPDX-License-Identifier: MIT
       :rounded="isMobile ? undefined : 'lg'"
       :style="isMobile ? { height: '100vh' } : undefined"
     >
-      <v-card-title class="bg-cardHeader">Add {{ directionLabel }} Operation Variable from JSON</v-card-title>
+      <v-card-title class="bg-cardHeader">
+        {{ t('editor.jsonInsert.operationVariable.title', { direction: directionLabel }) }}
+      </v-card-title>
+
       <v-divider />
 
       <v-card-text
@@ -25,14 +28,14 @@ SPDX-License-Identifier: MIT
         :style="isMobile ? { flex: '1 1 auto', minHeight: '0' } : { maxHeight: 'calc(100vh - 200px)' }"
       >
         <v-alert class="mb-3" density="compact" type="info" variant="tonal">
-          Insert exactly one AAS Core 3.1 SubmodelElement. The OperationVariable wrapper is created automatically.
+          {{ t('editor.jsonInsert.operationVariable.description') }}
         </v-alert>
 
         <AasJsonEditor
           v-if="dialog"
           v-model="jsonInput"
           :errors="errors"
-          label="SubmodelElement JSON"
+          :label="t('editor.jsonInsert.editorLabel', { type: 'Submodel Element' })"
           @update:model-value="errors = []"
         />
       </v-card-text>
@@ -41,7 +44,7 @@ SPDX-License-Identifier: MIT
 
       <v-card-actions>
         <v-spacer />
-        <v-btn rounded="lg" @click="dialog = false">Cancel</v-btn>
+        <v-btn rounded="lg" @click="dialog = false">{{ t('common.action.cancel') }}</v-btn>
 
         <v-btn
           class="text-buttonText"
@@ -50,7 +53,7 @@ SPDX-License-Identifier: MIT
           rounded="lg"
           variant="flat"
           @click="insert"
-        >Add Variable</v-btn>
+        >{{ t('editor.jsonInsert.operationVariable.add') }}</v-btn>
       </v-card-actions>
     </v-sheet>
   </v-dialog>
@@ -60,6 +63,7 @@ SPDX-License-Identifier: MIT
   import type { OperationNodeLocator, OperationPersistenceBoundary, OperationVariableDirection } from '@/types/OperationTree'
   import type { JsonValue } from '@aas-core-works/aas-core3.1-typescript/jsonization'
   import { jsonization } from '@aas-core-works/aas-core3.1-typescript'
+  import { useI18n } from 'vue-i18n'
   import { useRouter } from 'vue-router'
   import { useOperationTreeMutation } from '@/composables/AAS/OperationTreeMutation'
   import { useNavigationStore } from '@/store/NavigationStore'
@@ -79,6 +83,8 @@ SPDX-License-Identifier: MIT
     'update:model-value': [value: boolean]
   }>()
 
+  const { t } = useI18n({ useScope: 'global' })
+
   const router = useRouter()
   const navigationStore = useNavigationStore()
   const { mutateOperation } = useOperationTreeMutation()
@@ -90,9 +96,9 @@ SPDX-License-Identifier: MIT
 
   const isMobile = computed(() => navigationStore.getIsMobile)
   const directionLabel = computed(() => {
-    if (props.direction === 'inputVariables') return 'Input'
-    if (props.direction === 'inoutputVariables') return 'In/Out'
-    return 'Output'
+    if (props.direction === 'inputVariables') return t('editor.jsonInsert.direction.input')
+    if (props.direction === 'inoutputVariables') return t('editor.jsonInsert.direction.inoutput')
+    return t('editor.jsonInsert.direction.output')
   })
 
   watch(() => props.modelValue, value => {
@@ -110,16 +116,16 @@ SPDX-License-Identifier: MIT
     try {
       parsedJson = JSON.parse(jsonInput.value)
     } catch {
-      errors.value = ['Enter valid JSON.']
+      errors.value = [t('editor.jsonInsert.feedback.enterValidJson')]
       return
     }
 
     if (Array.isArray(parsedJson)) {
-      errors.value = ['Insert exactly one SubmodelElement object, not an array.']
+      errors.value = [t('editor.jsonInsert.operationVariable.feedback.arrayNotAllowed')]
       return
     }
     if (!parsedJson || typeof parsedJson !== 'object' || !('modelType' in parsedJson)) {
-      errors.value = ['Expected a SubmodelElement object with modelType. OperationVariable wrappers are not accepted.']
+      errors.value = [t('editor.jsonInsert.operationVariable.feedback.elementExpected')]
       return
     }
 

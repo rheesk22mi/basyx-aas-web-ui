@@ -122,6 +122,26 @@ describe('JSON insertion with shared editor', () => {
     wrapper.unmount()
   })
 
+  it('renders the Operation variable JSON dialog in Korean', async () => {
+    setLocale('ko')
+    const wrapper = mount(OperationVariableJsonInsert, { props: {
+      modelValue: false,
+      operation: { modelType: 'Operation', path: '/operations/test' },
+      direction: 'inputVariables',
+    }, global })
+    await wrapper.setProps({ modelValue: true })
+
+    expect(wrapper.text()).toContain('JSON으로 입력 Operation 변수 추가')
+    expect(wrapper.text()).toContain('OperationVariable 래퍼는 자동으로 생성됩니다')
+    expect(wrapper.text()).toContain('Submodel Element JSON')
+    expect(wrapper.text()).toContain('취소')
+    expect(wrapper.text()).toContain('변수 추가')
+
+    await wrapper.get('textarea').setValue('{bad')
+    await wrapper.findAll('button').find(button => button.text() === '변수 추가')!.trigger('click')
+    expect(wrapper.getComponent(editor).props('errors')).toEqual(['올바른 JSON을 입력하세요.'])
+  })
+
   it('adds an Operation-owned collection child through the persistence boundary', async () => {
     const target = { modelType: 'SubmodelElementCollection', value: [] as unknown[] }
     const persistence = { operationPath: '/operations/test', locator: ['inputVariables', 0, 'value'] }
@@ -134,12 +154,30 @@ describe('JSON insertion with shared editor', () => {
     }, global })
     await wrapper.setProps({ modelValue: true })
     await wrapper.get('textarea').setValue(JSON.stringify(property))
-    await wrapper.findAll('button').find(button => button.text() === 'Add SubmodelElement')!.trigger('click')
+    await wrapper.findAll('button').find(button => button.text() === 'Add Submodel Element')!.trigger('click')
     await flushPromises()
     expect(target.value).toEqual([property])
     expect(mocks.mutate.mock.calls[0][0]).toEqual(persistence)
     expect(mocks.push).toHaveBeenCalledWith({ query: { path: '/operations/test', fragment: '/inputVariables/0/value/value/0' } })
     expect(wrapper.findComponent(editor).exists()).toBe(false)
     wrapper.unmount()
+  })
+
+  it('renders the Operation-owned JSON dialog in Korean', async () => {
+    setLocale('ko')
+    const wrapper = mount(OperationOwnedJsonInsert, { props: {
+      modelValue: false,
+      parentElement: {
+        modelType: 'SubmodelElementCollection',
+        persistence: { operationPath: '/operations/test', locator: ['inputVariables', 0, 'value'] },
+      },
+    }, global })
+    await wrapper.setProps({ modelValue: true })
+
+    expect(wrapper.text()).toContain('JSON으로 Submodel Element 추가')
+    expect(wrapper.text()).toContain('소유한 Operation 전체가 갱신됩니다')
+    expect(wrapper.text()).toContain('Submodel Element JSON')
+    expect(wrapper.text()).toContain('취소')
+    expect(wrapper.text()).toContain('Submodel Element 추가')
   })
 })

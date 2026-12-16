@@ -93,5 +93,8 @@ describe('global i18n', () => {
     expect(i18n.global.t('editor.jsonInsert.feedback.elementCreateFailed')).toBe('Submodel Element를 생성하지 못했습니다.')
     expect(i18n.global.t('editor.jsonInsert.feedback.incompatibleChildType', { type: 'Operation' }))
       .toBe('Operation 유형은 이 상위 요소에 추가할 수 없습니다.')
+    expect(i18n.global.t('editor.jsonInsert.operationVariable.title', { direction: '입력' }))
+      .toBe('JSON으로 입력 Operation 변수 추가')
+    expect(i18n.global.t('editor.jsonInsert.operationOwned.add')).toBe('Submodel Element 추가')
   })
 })

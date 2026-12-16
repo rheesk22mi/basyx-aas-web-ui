@@ -63,6 +63,11 @@ export const ko: GlobalMessageSchema = {
       },
     },
     jsonInsert: {
+      direction: {
+        input: '입력',
+        inoutput: '입출력',
+        output: '출력',
+      },
       editorLabel: '{type} JSON',
       feedback: {
         aasReferenceUpdateFailed: 'AAS의 Submodel 참조를 갱신하지 못했습니다: \'{id}\'.',
@@ -71,6 +76,7 @@ export const ko: GlobalMessageSchema = {
         descriptorSyncFailed: 'Submodel \'{id}\'의 Descriptor를 동기화하지 못했습니다.',
         elementCreateFailed: 'Submodel Element를 생성하지 못했습니다.',
         elementRepositoryFailure: 'Submodel Element \'{idShort}\'을(를) 생성하지 못했습니다.',
+        enterValidJson: '올바른 JSON을 입력하세요.',
         endpointResolutionFailed: '\'{id}\'의 엔드포인트를 확인할 수 없습니다.',
         incompatibleChildType: '{type} 유형은 이 상위 요소에 추가할 수 없습니다.',
         invalidJson: '올바른 JSON을 입력하세요',
@@ -78,6 +84,23 @@ export const ko: GlobalMessageSchema = {
         submodelNavigationWarning: 'Submodel은 생성했지만 화면 이동 정보를 확인하지 못했습니다.',
         submodelRepositoryFailure: '저장소에 Submodel \'{id}\'을(를) 생성하지 못했습니다.',
         synchronizationWarning: 'Submodel은 생성했지만 동기화하지 못했습니다.',
+      },
+      operationOwned: {
+        add: 'Submodel Element 추가',
+        description: '이 하위 요소에는 개별 엔드포인트가 없습니다. 저장하면 소유한 Operation 전체가 갱신됩니다.',
+        feedback: {
+          elementExpected: 'modelType을 포함한 SubmodelElement 객체 하나만 입력하세요.',
+        },
+        title: 'JSON으로 Submodel Element 추가',
+      },
+      operationVariable: {
+        add: '변수 추가',
+        description: 'AAS Core 3.1 SubmodelElement 하나만 입력하세요. OperationVariable 래퍼는 자동으로 생성됩니다.',
+        feedback: {
+          arrayNotAllowed: '배열이 아닌 SubmodelElement 객체 하나만 입력하세요.',
+          elementExpected: 'modelType을 포함한 SubmodelElement 객체를 입력하세요. OperationVariable 래퍼는 입력할 수 없습니다.',
+        },
+        title: 'JSON으로 {direction} Operation 변수 추가',
       },
       title: 'JSON으로 {type} 생성',
     },

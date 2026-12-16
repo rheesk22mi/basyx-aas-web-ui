@@ -17,7 +17,7 @@ SPDX-License-Identifier: MIT
       :rounded="isMobile ? undefined : 'lg'"
       :style="isMobile ? { height: '100vh' } : undefined"
     >
-      <v-card-title class="bg-cardHeader">Add SubmodelElement from JSON</v-card-title>
+      <v-card-title class="bg-cardHeader">{{ t('editor.jsonInsert.operationOwned.title') }}</v-card-title>
       <v-divider />
 
       <v-card-text
@@ -25,14 +25,14 @@ SPDX-License-Identifier: MIT
         :style="isMobile ? { flex: '1 1 auto', minHeight: '0' } : { maxHeight: 'calc(100vh - 200px)' }"
       >
         <v-alert class="mb-3" density="compact" type="info" variant="tonal">
-          This child has no endpoint. Saving updates the complete owning Operation.
+          {{ t('editor.jsonInsert.operationOwned.description') }}
         </v-alert>
 
         <AasJsonEditor
           v-if="dialog"
           v-model="jsonInput"
           :errors="errors"
-          label="SubmodelElement JSON"
+          :label="t('editor.jsonInsert.editorLabel', { type: 'Submodel Element' })"
           @update:model-value="errors = []"
         />
       </v-card-text>
@@ -41,7 +41,7 @@ SPDX-License-Identifier: MIT
 
       <v-card-actions>
         <v-spacer />
-        <v-btn rounded="lg" @click="dialog = false">Cancel</v-btn>
+        <v-btn rounded="lg" @click="dialog = false">{{ t('common.action.cancel') }}</v-btn>
 
         <v-btn
           class="text-buttonText"
@@ -50,7 +50,7 @@ SPDX-License-Identifier: MIT
           rounded="lg"
           variant="flat"
           @click="insert"
-        >Add SubmodelElement</v-btn>
+        >{{ t('editor.jsonInsert.operationOwned.add') }}</v-btn>
       </v-card-actions>
     </v-sheet>
   </v-dialog>
@@ -60,6 +60,7 @@ SPDX-License-Identifier: MIT
   import type { OperationNodeLocator } from '@/types/OperationTree'
   import type { JsonValue } from '@aas-core-works/aas-core3.1-typescript/jsonization'
   import { jsonization } from '@aas-core-works/aas-core3.1-typescript'
+  import { useI18n } from 'vue-i18n'
   import { useRouter } from 'vue-router'
   import { useOperationTreeMutation } from '@/composables/AAS/OperationTreeMutation'
   import { useNavigationStore } from '@/store/NavigationStore'
@@ -72,6 +73,7 @@ SPDX-License-Identifier: MIT
 
   const props = defineProps<{ modelValue: boolean, parentElement: any }>()
   const emit = defineEmits<{ 'update:model-value': [value: boolean] }>()
+  const { t } = useI18n({ useScope: 'global' })
   const router = useRouter()
   const navigationStore = useNavigationStore()
   const { mutateOperation } = useOperationTreeMutation()
@@ -97,11 +99,11 @@ SPDX-License-Identifier: MIT
     try {
       value = JSON.parse(jsonInput.value)
     } catch {
-      errors.value = ['Enter valid JSON.']
+      errors.value = [t('editor.jsonInsert.feedback.enterValidJson')]
       return
     }
     if (Array.isArray(value) || !value || typeof value !== 'object' || !('modelType' in value)) {
-      errors.value = ['Insert exactly one SubmodelElement object with modelType.']
+      errors.value = [t('editor.jsonInsert.operationOwned.feedback.elementExpected')]
       return
     }
     const parsed = jsonization.submodelElementFromJsonable(value as JsonValue)
@@ -111,7 +113,7 @@ SPDX-License-Identifier: MIT
     }
     const modelType = (value as { modelType?: string }).modelType
     if (!isChildTypeAllowed(props.parentElement, modelType || '')) {
-      errors.value = [`${modelType} is not compatible with this parent element.`]
+      errors.value = [t('editor.jsonInsert.feedback.incompatibleChildType', { type: modelType })]
       return
     }
     const childKey = getOperationChildCollectionKey(props.parentElement)
