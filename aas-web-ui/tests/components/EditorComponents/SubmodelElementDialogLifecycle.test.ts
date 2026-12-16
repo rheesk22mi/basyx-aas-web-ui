@@ -29,6 +29,7 @@ vi.mock('@/store/NavigationStore', () => ({
 }))
 
 const slotStub = { template: '<div><slot /></div>' }
+const labelStub = { props: ['label'], template: '<div>{{ label }}</div>' }
 
 describe('SubmodelElement dialog lifecycle', () => {
   beforeEach(() => {
@@ -143,6 +144,54 @@ describe('SubmodelElement dialog lifecycle', () => {
     await flushPromises()
 
     expect(wrapper.text()).toContain('Create Property')
+  })
+
+  it('renders the Submodel Element detail form in Korean', async () => {
+    setLocale('ko')
+    const wrapper = mount(SubmodelElementDraftForm, {
+      props: {
+        modelValue: true,
+        modelType: 'File',
+        isNew: true,
+        detached: true,
+      },
+      global: {
+        plugins: [i18n],
+        stubs: {
+          'v-dialog': slotStub,
+          'v-card': slotStub,
+          'v-card-title': slotStub,
+          'v-card-text': slotStub,
+          'v-card-actions': slotStub,
+          'v-alert': slotStub,
+          'v-divider': true,
+          'v-spacer': true,
+          'v-btn': { template: '<button><slot /></button>' },
+          'v-expansion-panels': slotStub,
+          'v-expansion-panel': slotStub,
+          'v-expansion-panel-title': slotStub,
+          'v-expansion-panel-text': slotStub,
+          'TextInput': labelStub,
+          'MultiLanguageTextInput': labelStub,
+          'SelectInput': labelStub,
+          'ReferenceInput': labelStub,
+          'QualifierInput': true,
+          'EmbeddedDataSpecificationInput': true,
+        },
+      },
+    })
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('File 생성')
+    expect(wrapper.text()).toContain('상세 정보')
+    expect(wrapper.text()).toContain('표시 이름')
+    expect(wrapper.text()).toContain('값')
+    expect(wrapper.text()).toContain('첨부 파일 엔드포인트가 없습니다')
+    expect(wrapper.text()).toContain('콘텐츠 유형')
+    expect(wrapper.text()).toContain('경로 또는 URL')
+    expect(wrapper.text()).toContain('데이터 명세')
+    expect(wrapper.text()).toContain('취소')
+    expect(wrapper.text()).toContain('저장')
   })
 
   it('keeps a detached draft open until the parent confirms persistence', async () => {

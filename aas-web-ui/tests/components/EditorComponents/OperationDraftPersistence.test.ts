@@ -6,6 +6,7 @@ import { jsonization, types } from '@aas-core-works/aas-core3.1-typescript'
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import SubmodelElementDraftForm from '@/components/EditorComponents/SubmodelElementDraftForm.vue'
+import { i18n, setLocale } from '@/i18n'
 
 const mocks = vi.hoisted(() => ({
   fetchSme: vi.fn(),
@@ -57,6 +58,7 @@ const slotStub = { template: '<div><slot /></div>' }
 describe('repository Operation draft persistence', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    setLocale('en')
     mocks.fetchSme
       .mockResolvedValueOnce(operationJson('opened'))
       .mockResolvedValueOnce(operationJson('changed-while-open'))
@@ -74,6 +76,7 @@ describe('repository Operation draft persistence', () => {
         element: operationJson('opened'),
       },
       global: {
+        plugins: [i18n],
         stubs: {
           'v-dialog': slotStub,
           'v-card': slotStub,
@@ -125,6 +128,7 @@ describe('repository Operation draft persistence', () => {
         element: operationJsonWithCategory('opened', 'opened-category'),
       },
       global: {
+        plugins: [i18n],
         stubs: {
           'v-dialog': slotStub,
           'v-card': slotStub,

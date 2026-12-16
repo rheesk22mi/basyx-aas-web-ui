@@ -74,4 +74,14 @@ describe('global i18n', () => {
     expect(i18n.global.t('editor.submodelElement.typeSelection.field.type')).toBe('Submodel Element 유형 선택')
     expect(i18n.global.t('common.action.next')).toBe('다음')
   })
+
+  it('provides Korean messages for the Submodel Element detail form', () => {
+    setLocale('ko')
+
+    expect(i18n.global.t('editor.submodelElement.form.title.create', { type: 'Property' })).toBe('Property 생성')
+    expect(i18n.global.t('editor.submodelElement.form.section.details')).toBe('상세 정보')
+    expect(i18n.global.t('editor.submodelElement.form.field.contentType')).toBe('콘텐츠 유형')
+    expect(i18n.global.t('editor.submodelElement.form.operationCount.inoutput')).toBe('입출력')
+    expect(i18n.global.t('editor.submodelElement.form.feedback.idShortRequired')).toBe('IdShort는 필수입니다.')
+  })
 })

@@ -7,7 +7,12 @@ SPDX-License-Identifier: MIT
 <template>
   <v-dialog v-model="dialog" persistent width="900">
     <v-card v-if="draft">
-      <v-card-title>{{ isNew ? `Create ${modelType}` : `Edit ${modelType}` }}</v-card-title>
+      <v-card-title>
+        {{ isNew
+          ? t('editor.submodelElement.form.title.create', { type: modelType })
+          : t('editor.submodelElement.form.title.edit', { type: modelType }) }}
+      </v-card-title>
+
       <v-divider />
 
       <v-card-text class="bg-card pa-3" style="overflow-y: auto">
@@ -23,38 +28,79 @@ SPDX-License-Identifier: MIT
 
         <v-expansion-panels v-model="openPanels" multiple>
           <v-expansion-panel value="details">
-            <v-expansion-panel-title>Details</v-expansion-panel-title>
+            <v-expansion-panel-title>{{ t('editor.submodelElement.form.section.details') }}</v-expansion-panel-title>
 
             <v-expansion-panel-text>
-              <TextInput v-model="draft.idShort" :error-messages="fieldError('idShort')" label="IdShort" />
-              <MultiLanguageTextInput v-model="draft.displayName" label="Display Name" :show-label="true" type="displayName" />
-              <MultiLanguageTextInput v-model="draft.description" label="Description" :show-label="true" type="description" />
+              <TextInput
+                v-model="draft.idShort"
+                :error-messages="fieldError('idShort')"
+                :label="t('editor.submodelElement.form.field.idShort')"
+              />
+
+              <MultiLanguageTextInput
+                v-model="draft.displayName"
+                :label="t('editor.submodelElement.form.field.displayName')"
+                :show-label="true"
+                type="displayName"
+              />
+
+              <MultiLanguageTextInput
+                v-model="draft.description"
+                :label="t('editor.submodelElement.form.field.description')"
+                :show-label="true"
+                type="description"
+              />
 
               <SelectInput
                 v-model="draft.category"
                 :clearable="true"
                 :error-messages="fieldError('category')"
-                label="Category"
+                :label="t('editor.submodelElement.form.field.category')"
                 type="category"
               />
             </v-expansion-panel-text>
           </v-expansion-panel>
 
           <v-expansion-panel v-if="hasValuePanel" value="value">
-            <v-expansion-panel-title>{{ modelType === 'BasicEventElement' ? 'Event' : 'Value' }}</v-expansion-panel-title>
+            <v-expansion-panel-title>
+              {{ modelType === 'BasicEventElement'
+                ? t('editor.submodelElement.form.section.event')
+                : t('editor.submodelElement.form.section.value') }}
+            </v-expansion-panel-title>
 
             <v-expansion-panel-text>
               <template v-if="modelType === 'Property'">
-                <SelectInput v-model="draft.valueType" :error-messages="fieldError('valueType')" label="Data Type" type="dataType" />
-                <TextInput v-model="draft.value" :error-messages="fieldError('value')" label="Value" />
+                <SelectInput
+                  v-model="draft.valueType"
+                  :error-messages="fieldError('valueType')"
+                  :label="t('editor.submodelElement.form.field.dataType')"
+                  type="dataType"
+                />
+
+                <TextInput
+                  v-model="draft.value"
+                  :error-messages="fieldError('value')"
+                  :label="t('editor.submodelElement.form.field.value')"
+                />
               </template>
 
               <template v-else-if="modelType === 'MultiLanguageProperty'">
-                <MultiLanguageTextInput v-model="draft.value" label="Value" :show-label="true" type="description" />
+                <MultiLanguageTextInput
+                  v-model="draft.value"
+                  :label="t('editor.submodelElement.form.field.value')"
+                  :show-label="true"
+                  type="description"
+                />
               </template>
 
               <template v-else-if="modelType === 'Range'">
-                <SelectInput v-model="draft.valueType" :error-messages="fieldError('valueType')" label="Data Type" type="dataType" />
+                <SelectInput
+                  v-model="draft.valueType"
+                  :error-messages="fieldError('valueType')"
+                  :label="t('editor.submodelElement.form.field.dataType')"
+                  type="dataType"
+                />
+
                 <RangeInput v-model:max-value="draft.max" v-model:min-value="draft.min" />
                 <v-messages v-if="fieldError('min') || fieldError('max')" active color="error" :messages="fieldErrors('min', 'max')" />
               </template>
@@ -67,11 +113,20 @@ SPDX-License-Identifier: MIT
                   type="info"
                   variant="tonal"
                 >
-                  Operation variables have no attachment endpoint. File metadata and path can still be edited.
+                  {{ t('editor.submodelElement.form.alert.detachedFile') }}
                 </v-alert>
 
-                <TextInput v-model="draft.contentType" :error-messages="fieldError('contentType')" label="Content Type" />
-                <TextInput v-model="draft.value" :error-messages="fieldError('value')" label="Path or URL" />
+                <TextInput
+                  v-model="draft.contentType"
+                  :error-messages="fieldError('contentType')"
+                  :label="t('editor.submodelElement.form.field.contentType')"
+                />
+
+                <TextInput
+                  v-model="draft.value"
+                  :error-messages="fieldError('value')"
+                  :label="t('editor.submodelElement.form.field.pathOrUrl')"
+                />
               </template>
 
               <template v-else-if="modelType === 'Blob'">
@@ -85,41 +140,81 @@ SPDX-License-Identifier: MIT
               </template>
 
               <template v-else-if="modelType === 'ReferenceElement'">
-                <ReferenceInput v-model="draft.value" :error-messages="fieldError('value')" label="Value" :show-remove-button="true" />
+                <ReferenceInput
+                  v-model="draft.value"
+                  :error-messages="fieldError('value')"
+                  :label="t('editor.submodelElement.form.field.value')"
+                  :show-remove-button="true"
+                />
               </template>
 
               <template v-else-if="['RelationshipElement', 'AnnotatedRelationshipElement'].includes(modelType)">
-                <ReferenceInput v-model="draft.first" :error-messages="fieldError('first')" label="First" />
-                <ReferenceInput v-model="draft.second" :error-messages="fieldError('second')" label="Second" />
+                <ReferenceInput
+                  v-model="draft.first"
+                  :error-messages="fieldError('first')"
+                  :label="t('editor.submodelElement.form.field.first')"
+                />
+
+                <ReferenceInput
+                  v-model="draft.second"
+                  :error-messages="fieldError('second')"
+                  :label="t('editor.submodelElement.form.field.second')"
+                />
 
                 <v-alert v-if="modelType === 'AnnotatedRelationshipElement'" density="compact" type="info" variant="tonal">
-                  Annotations are managed as child elements in the tree.
+                  {{ t('editor.submodelElement.form.alert.annotations') }}
                 </v-alert>
               </template>
 
               <template v-else-if="modelType === 'Entity'">
-                <SelectInput v-model="draft.entityType" :error-messages="fieldError('entityType')" label="Entity Type" type="entityType" />
-                <TextInput v-model="draft.globalAssetId" :error-messages="fieldError('globalAssetId')" label="Global Asset ID" />
-                <v-alert density="compact" type="info" variant="tonal">Statements are managed as child elements in the tree.</v-alert>
+                <SelectInput
+                  v-model="draft.entityType"
+                  :error-messages="fieldError('entityType')"
+                  :label="t('editor.submodelElement.form.field.entityType')"
+                  type="entityType"
+                />
+
+                <TextInput
+                  v-model="draft.globalAssetId"
+                  :error-messages="fieldError('globalAssetId')"
+                  :label="t('editor.submodelElement.form.field.globalAssetId')"
+                />
+
+                <v-alert density="compact" type="info" variant="tonal">
+                  {{ t('editor.submodelElement.form.alert.statements') }}
+                </v-alert>
               </template>
 
               <template v-else-if="modelType === 'SubmodelElementList'">
-                <SelectInput v-model="draft.typeValueListElement" :error-messages="fieldError('typeValueListElement')" label="Element Type" type="elementType" />
+                <SelectInput
+                  v-model="draft.typeValueListElement"
+                  :error-messages="fieldError('typeValueListElement')"
+                  :label="t('editor.submodelElement.form.field.elementType')"
+                  type="elementType"
+                />
 
                 <SelectInput
                   v-model="draft.valueTypeListElement"
                   :clearable="true"
                   :error-messages="fieldError('valueTypeListElement')"
-                  label="Value Type"
+                  :label="t('editor.submodelElement.form.field.valueType')"
                   type="dataType"
                 />
 
-                <BooleanInput v-model="draft.orderRelevant" label="Order Relevant" />
-                <v-alert density="compact" type="info" variant="tonal">List values are managed as child elements in the tree.</v-alert>
+                <BooleanInput
+                  v-model="draft.orderRelevant"
+                  :label="t('editor.submodelElement.form.field.orderRelevant')"
+                />
+
+                <v-alert density="compact" type="info" variant="tonal">
+                  {{ t('editor.submodelElement.form.alert.listValues') }}
+                </v-alert>
               </template>
 
               <template v-else-if="modelType === 'SubmodelElementCollection'">
-                <v-alert density="compact" type="info" variant="tonal">Collection values are managed as child elements in the tree.</v-alert>
+                <v-alert density="compact" type="info" variant="tonal">
+                  {{ t('editor.submodelElement.form.alert.collectionValues') }}
+                </v-alert>
               </template>
 
               <template v-else-if="modelType === 'Operation'">
@@ -132,42 +227,90 @@ SPDX-License-Identifier: MIT
                 </v-row>
 
                 <v-alert class="mt-3" density="compact" type="info" variant="tonal">
-                  Operation variables are managed beneath this Operation in the tree.
+                  {{ t('editor.submodelElement.form.alert.operationVariables') }}
                 </v-alert>
               </template>
 
               <template v-else-if="modelType === 'BasicEventElement'">
                 <v-alert class="mb-3" density="compact" type="warning" variant="tonal">
-                  BasicEventElement is experimental in AAS Core 3.1.
+                  {{ t('editor.submodelElement.form.alert.basicEventExperimental') }}
                 </v-alert>
 
-                <ReferenceInput v-model="draft.observed" :error-messages="fieldError('observed')" label="Observed" />
-                <SelectInput v-model="draft.direction" :error-messages="fieldError('direction')" label="Direction" type="direction" />
-                <SelectInput v-model="draft.state" :error-messages="fieldError('state')" label="State" type="stateOfEvent" />
-                <TextInput v-model="draft.messageTopic" :error-messages="fieldError('messageTopic')" label="Message Topic" />
-                <ReferenceInput v-model="draft.messageBroker" :error-messages="fieldError('messageBroker')" label="Message Broker" :show-remove-button="true" />
-                <TextInput v-model="draft.lastUpdate" :error-messages="fieldError('lastUpdate')" label="Last Update (xs:dateTime)" />
-                <TextInput v-model="draft.minInterval" :error-messages="fieldError('minInterval')" label="Minimum Interval (xs:duration)" />
-                <TextInput v-if="draft.direction === outputDirection" v-model="draft.maxInterval" :error-messages="fieldError('maxInterval')" label="Maximum Interval (xs:duration)" />
+                <ReferenceInput
+                  v-model="draft.observed"
+                  :error-messages="fieldError('observed')"
+                  :label="t('editor.submodelElement.form.field.observed')"
+                />
+
+                <SelectInput
+                  v-model="draft.direction"
+                  :error-messages="fieldError('direction')"
+                  :label="t('editor.submodelElement.form.field.direction')"
+                  type="direction"
+                />
+
+                <SelectInput
+                  v-model="draft.state"
+                  :error-messages="fieldError('state')"
+                  :label="t('editor.submodelElement.form.field.state')"
+                  type="stateOfEvent"
+                />
+
+                <TextInput
+                  v-model="draft.messageTopic"
+                  :error-messages="fieldError('messageTopic')"
+                  :label="t('editor.submodelElement.form.field.messageTopic')"
+                />
+
+                <ReferenceInput
+                  v-model="draft.messageBroker"
+                  :error-messages="fieldError('messageBroker')"
+                  :label="t('editor.submodelElement.form.field.messageBroker')"
+                  :show-remove-button="true"
+                />
+
+                <TextInput
+                  v-model="draft.lastUpdate"
+                  :error-messages="fieldError('lastUpdate')"
+                  :label="t('editor.submodelElement.form.field.lastUpdate')"
+                />
+
+                <TextInput
+                  v-model="draft.minInterval"
+                  :error-messages="fieldError('minInterval')"
+                  :label="t('editor.submodelElement.form.field.minInterval')"
+                />
+
+                <TextInput
+                  v-if="draft.direction === outputDirection"
+                  v-model="draft.maxInterval"
+                  :error-messages="fieldError('maxInterval')"
+                  :label="t('editor.submodelElement.form.field.maxInterval')"
+                />
               </template>
             </v-expansion-panel-text>
           </v-expansion-panel>
 
           <v-expansion-panel value="semantic">
-            <v-expansion-panel-title>Semantic ID</v-expansion-panel-title>
+            <v-expansion-panel-title>{{ t('editor.submodelElement.form.section.semanticId') }}</v-expansion-panel-title>
 
             <v-expansion-panel-text>
-              <ReferenceInput v-model="draft.semanticId" :error-messages="fieldError('semanticId')" label="Semantic ID" :show-remove-button="true" />
+              <ReferenceInput
+                v-model="draft.semanticId"
+                :error-messages="fieldError('semanticId')"
+                :label="t('editor.submodelElement.form.field.semanticId')"
+                :show-remove-button="true"
+              />
             </v-expansion-panel-text>
           </v-expansion-panel>
 
           <v-expansion-panel value="qualifiers">
-            <v-expansion-panel-title>Qualifiers</v-expansion-panel-title>
+            <v-expansion-panel-title>{{ t('editor.submodelElement.form.section.qualifiers') }}</v-expansion-panel-title>
             <v-expansion-panel-text><QualifierInput v-model="draft.qualifiers" /></v-expansion-panel-text>
           </v-expansion-panel>
 
           <v-expansion-panel value="dataSpecification">
-            <v-expansion-panel-title>Data Specification</v-expansion-panel-title>
+            <v-expansion-panel-title>{{ t('editor.submodelElement.form.section.dataSpecification') }}</v-expansion-panel-title>
             <v-expansion-panel-text><EmbeddedDataSpecificationInput v-model="draft.embeddedDataSpecifications" /></v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
@@ -177,8 +320,8 @@ SPDX-License-Identifier: MIT
 
       <v-card-actions>
         <v-spacer />
-        <v-btn @click="dialog = false">Cancel</v-btn>
-        <v-btn color="primary" :loading="saving" @click="save">Save</v-btn>
+        <v-btn @click="dialog = false">{{ t('common.action.cancel') }}</v-btn>
+        <v-btn color="primary" :loading="saving" @click="save">{{ t('common.action.save') }}</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
@@ -188,6 +331,7 @@ SPDX-License-Identifier: MIT
   import type { types as aasTypes } from '@aas-core-works/aas-core3.1-typescript'
   import type { JsonValue } from '@aas-core-works/aas-core3.1-typescript/jsonization'
   import { jsonization, types } from '@aas-core-works/aas-core3.1-typescript'
+  import { useI18n } from 'vue-i18n'
   import { useRoute, useRouter } from 'vue-router'
   import { useOperationTreeMutation } from '@/composables/AAS/OperationTreeMutation'
   import { useSMRepositoryClient } from '@/composables/Client/SMRepositoryClient'
@@ -225,6 +369,8 @@ SPDX-License-Identifier: MIT
     'saved': [value: JsonValue, complete: DetachedSaveCompletion]
   }>()
 
+  const { t } = useI18n({ useScope: 'global' })
+
   const route = useRoute()
   const router = useRouter()
   const navigationStore = useNavigationStore()
@@ -243,9 +389,9 @@ SPDX-License-Identifier: MIT
   const modelType = computed(() => props.modelType || getModelType(draft.value))
   const hasValuePanel = computed(() => modelType.value !== 'Capability')
   const operationCounts = computed(() => [
-    { label: 'Input', value: draft.value?.inputVariables?.length ?? 0 },
-    { label: 'In/Out', value: draft.value?.inoutputVariables?.length ?? 0 },
-    { label: 'Output', value: draft.value?.outputVariables?.length ?? 0 },
+    { label: t('editor.submodelElement.form.operationCount.input'), value: draft.value?.inputVariables?.length ?? 0 },
+    { label: t('editor.submodelElement.form.operationCount.inoutput'), value: draft.value?.inoutputVariables?.length ?? 0 },
+    { label: t('editor.submodelElement.form.operationCount.output'), value: draft.value?.outputVariables?.length ?? 0 },
   ])
 
   watch(
@@ -269,7 +415,7 @@ SPDX-License-Identifier: MIT
     const source = props.detached ? stripTreeMetadata(props.element) : await fetchSme(props.path || props.element?.path)
     const parsed = jsonization.submodelElementFromJsonable(source as JsonValue)
     if (parsed.error !== null) {
-      showError('Unable to open SubmodelElement.', parsed.error.message || String(parsed.error))
+      showError(t('editor.submodelElement.form.feedback.openFailed'), parsed.error.message || String(parsed.error))
       dialog.value = false
       return
     }
@@ -285,7 +431,7 @@ SPDX-License-Identifier: MIT
       || props.parentElement?.modelType === 'SubmodelElementList'
       || props.element?.isDirectOperationVariable
     if (!draft.value.idShort && !optionalIdShort) {
-      errors.value.set('idShort', 'IdShort is required.')
+      errors.value.set('idShort', t('editor.submodelElement.form.feedback.idShortRequired'))
       return
     }
     if (modelType.value === 'BasicEventElement' && draft.value.direction === types.Direction.Input) {
@@ -298,7 +444,7 @@ SPDX-License-Identifier: MIT
       validationMessages.value = verificationResult.issues.map(issue => issue.path ? `${issue.path}: ${issue.message}` : issue.message)
       if (validationMessages.value.length === 0) validationMessages.value = [buildVerificationSummary(verificationResult)]
       revealFirstValidationError(verificationResult.issues[0]?.path || '')
-      showError('SubmodelElement validation failed.', validationMessages.value[0])
+      showError(t('editor.submodelElement.form.feedback.validationFailed'), validationMessages.value[0])
       return
     }
 
@@ -361,12 +507,12 @@ SPDX-License-Identifier: MIT
       }
     }, {
       expectedTargetJson: expectedMetadataJson,
-      failureTitle: 'Failed to update Operation.',
+      failureTitle: t('editor.submodelElement.form.feedback.operationUpdateFailed'),
       targetSnapshot: operationMetadataSnapshot,
     })
     if (!result.success) {
       validationMessages.value = result.issues?.map(issue => issue.path ? `${issue.path}: ${issue.message}` : issue.message)
-        ?? ['The Operation could not be updated.']
+        ?? [t('editor.submodelElement.form.feedback.operationCouldNotUpdate')]
     }
     return result.success
   }
