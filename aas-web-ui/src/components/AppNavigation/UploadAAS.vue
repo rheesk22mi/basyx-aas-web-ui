@@ -7,20 +7,23 @@ SPDX-License-Identifier: MIT
 <template>
   <v-dialog v-model="uploadAASDialog" :width="800">
     <v-sheet border :loading="loadingUpload" rounded="lg">
-      <v-card-title class="bg-cardHeader">Upload Shells</v-card-title>
+      <v-card-title class="bg-cardHeader">{{ t('uploadShells.title') }}</v-card-title>
       <v-divider />
 
       <v-card-text class="overflow-y-auto" style="max-height: calc(100vh - 296px)">
         <v-file-upload
           v-model="aasFiles"
           :accept="['.aasx', '.json', '.xml']"
+          :browse-text="t('uploadShells.dropzone.browse')"
           class="my-1"
           clearable
           density="default"
+          :divider-text="t('uploadShells.dropzone.divider')"
           :multiple="true"
+          :title="t('uploadShells.dropzone.title')"
         />
         <!-- Options -->
-        <v-label class="mt-5">Options</v-label>
+        <v-label class="mt-5">{{ t('uploadShells.options.title') }}</v-label>
 
         <v-radio-group
           class="mt-4"
@@ -44,7 +47,7 @@ SPDX-License-Identifier: MIT
           v-model="ignoreDuplicates"
           class="mt-3"
           hide-details
-          label="Ignore Duplicates"
+          :label="t('uploadShells.options.ignoreDuplicates')"
         />
 
         <v-alert
@@ -53,8 +56,7 @@ SPDX-License-Identifier: MIT
           density="compact"
           type="warning"
         >
-          Manual descriptor sync is required by infrastructure settings, but AAS and Submodel registries are
-          not connected.
+          {{ t('uploadShells.warning.descriptorConnections') }}
         </v-alert>
 
         <v-alert
@@ -63,7 +65,7 @@ SPDX-License-Identifier: MIT
           density="compact"
           type="warning"
         >
-          Manual discovery sync is required by infrastructure settings, but AAS discovery is not connected.
+          {{ t('uploadShells.warning.discoveryConnection') }}
         </v-alert>
 
         <v-progress-linear
@@ -80,7 +82,7 @@ SPDX-License-Identifier: MIT
         </v-progress-linear>
 
         <div v-if="loadingUpload && currentFileLabel.trim() !== ''" class="text-body-small mt-2">
-          Processing: {{ currentFileLabel }}
+          {{ t('uploadShells.processing', { file: currentFileLabel }) }}
         </div>
       </v-card-text>
 
@@ -88,7 +90,13 @@ SPDX-License-Identifier: MIT
 
       <v-card-actions>
         <v-spacer />
-        <v-btn :disabled="loadingUpload" rounded="lg" text="Cancel" @click="uploadAASDialog = false" />
+
+        <v-btn
+          :disabled="loadingUpload"
+          rounded="lg"
+          :text="t('common.action.cancel')"
+          @click="uploadAASDialog = false"
+        />
 
         <v-btn
           class="text-buttonText"
@@ -96,7 +104,7 @@ SPDX-License-Identifier: MIT
           :disabled="loadingUpload || aasFiles.length === 0"
           :loading="loadingUpload"
           rounded="lg"
-          text="Upload"
+          :text="t('uploadShells.action.upload')"
           variant="flat"
           @click="uploadAASFiles"
         />
@@ -105,7 +113,7 @@ SPDX-License-Identifier: MIT
   </v-dialog>
 
   <v-dialog v-model="showUploadReport" :max-width="800" scrollable>
-    <v-card rounded="lg" title="Upload report">
+    <v-card rounded="lg" :title="t('uploadShells.report.title')">
       <v-card-text>
         <v-alert class="mb-4" :type="uploadReport.color">{{ uploadReport.summary }}</v-alert>
         <pre class="text-body-small text-pre-wrap">{{ uploadReport.details }}</pre>
@@ -113,7 +121,7 @@ SPDX-License-Identifier: MIT
 
       <v-card-actions>
         <v-spacer />
-        <v-btn text="Close" @click="showUploadReport = false" />
+        <v-btn :text="t('uploadShells.action.close')" @click="showUploadReport = false" />
       </v-card-actions>
     </v-card>
   </v-dialog>
@@ -123,6 +131,7 @@ SPDX-License-Identifier: MIT
   import type { ClientImportOutcome } from '@/composables/AAS/AASXImport'
   import type { SubmodelDescriptor } from '@/types/Descriptors'
   import type { jsonization } from '@aas-core-works/aas-core3.1-typescript'
+  import { useI18n } from 'vue-i18n'
   import { detectImportFileKind } from '@/composables/AAS/SerializationFormats'
   import { useSMHandling } from '@/composables/AAS/SMHandling'
   import { useAASDiscoveryClient } from '@/composables/Client/AASDiscoveryClient'
@@ -145,6 +154,7 @@ SPDX-License-Identifier: MIT
   // Stores
   const navigationStore = useNavigationStore()
   const infrastructureStore = useInfrastructureStore()
+  const { t } = useI18n({ useScope: 'global' })
 
   // Composables
   const {
@@ -181,10 +191,10 @@ SPDX-License-Identifier: MIT
   const currentFileLabel = ref('')
   const preferredUploadMode = ref<InfrastructureAasUploadMode | null>(null)
 
-  const uploadModes = [
-    { title: 'Client-side Import', value: 'client' },
-    { title: 'Server Upload Endpoint', value: 'server' },
-  ]
+  const uploadModes = computed(() => [
+    { title: t('uploadShells.mode.client'), value: 'client' },
+    { title: t('uploadShells.mode.server'), value: 'server' },
+  ])
 
   const descriptorsAvailable = computed(() => {
     const components = infrastructureStore.getBasyxComponents as Record<string, { connected?: unknown }>
@@ -292,11 +302,11 @@ SPDX-License-Identifier: MIT
       const sections: string[] = []
 
       if (summary.failed.length > 0) {
-        sections.push(['Failed files:', ...summary.failed.map(entry => `- ${entry}`)].join('\n'))
+        sections.push([t('uploadShells.report.failedFiles'), ...summary.failed.map(entry => `- ${entry}`)].join('\n'))
       }
 
       if (summary.warnings.length > 0) {
-        sections.push(['Warnings:', ...summary.warnings.map(entry => `- ${entry}`)].join('\n'))
+        sections.push([t('uploadShells.report.warnings'), ...summary.warnings.map(entry => `- ${entry}`)].join('\n'))
       }
 
       sections.push(...summary.details)
@@ -305,10 +315,10 @@ SPDX-License-Identifier: MIT
 
     try {
       if (manualDescriptorSyncRequired.value && !descriptorsAvailable.value) {
-        summary.warnings.push('Manual descriptor sync skipped because registries are not connected.')
+        summary.warnings.push(t('uploadShells.report.manualDescriptorSkipped'))
       }
       if (manualDiscoverySyncRequired.value && !discoveryAvailable.value) {
-        summary.warnings.push('Manual discovery sync skipped because AAS discovery is not connected.')
+        summary.warnings.push(t('uploadShells.report.manualDiscoverySkipped'))
       }
 
       const shouldSyncAasDescriptor = !aasRepoHasRegistryIntegration.value && descriptorsAvailable.value
@@ -341,7 +351,7 @@ SPDX-License-Identifier: MIT
             const failureStatus = consumeLastRequestFailureStatus()
             const failureDetails = consumeLastRequestFailureDetails()
             summary.failed.push([
-              `${aasFile.name}: ${appendHttpStatusFailureReason('upload failed.', failureStatus)}`,
+              `${aasFile.name}: ${appendHttpStatusFailureReason(t('uploadShells.report.uploadFailedReason'), failureStatus)}`,
               failureDetails,
             ].filter(Boolean).join('\n'))
           }
@@ -349,7 +359,7 @@ SPDX-License-Identifier: MIT
           try {
             const fileKind = detectImportFileKind(aasFile.name)
             if (fileKind === 'unknown') {
-              summary.failed.push(`${aasFile.name}: unsupported file type.`)
+              summary.failed.push(t('uploadShells.report.unsupportedFileType', { file: aasFile.name }))
               continue
             }
 
@@ -364,15 +374,18 @@ SPDX-License-Identifier: MIT
             summary.details.push([
               aasFile.name,
               ...result.outcomes.map(outcome => {
-                const action = outcome.action === 'written' ? 'CREATED OR UPDATED' : outcome.action.toUpperCase()
+                const action = t(`uploadShells.report.action.${outcome.action === 'written' ? 'createdOrUpdated' : outcome.action}`)
                 const details = outcome.details ? ` ${outcome.details}` : ''
                 return `${action}: ${outcome.kind} '${outcome.id}'.${details}`
               }),
             ].join('\n'))
             if (failures.length > 0) {
-              summary.failed.push(`${aasFile.name}: ${failures.length} object(s) failed to import.`)
+              summary.failed.push(t('uploadShells.report.fileImportFailures', {
+                count: failures.length,
+                file: aasFile.name,
+              }))
             } else if (result.importedAasIds.length === 0) {
-              summary.failed.push(`${aasFile.name}: no AAS imported.`)
+              summary.failed.push(t('uploadShells.report.noAasImported', { file: aasFile.name }))
             } else {
               summary.succeeded++
             }
@@ -410,17 +423,27 @@ SPDX-License-Identifier: MIT
       const counts = (['created', 'updated', 'skipped', 'written', 'failed'] as const)
         .map(action => ({ action, count: summary.outcomes.filter(outcome => outcome.action === action).length }))
         .filter(entry => entry.count > 0)
-        .map(entry => `${entry.count} ${entry.action === 'written' ? 'created or updated' : entry.action}`)
+        .map(entry => t(`uploadShells.report.count.${entry.action === 'written' ? 'createdOrUpdated' : entry.action}`, {
+          count: entry.count,
+        }))
         .join(', ')
       const hasDuplicates = summary.outcomes.some(outcome => outcome.action === 'updated' || outcome.action === 'skipped')
       const color = summary.failed.length > 0 ? 'error' : (summary.warnings.length > 0 || hasDuplicates ? 'warning' : 'success')
       const message = summary.failed.length > 0
-        ? `Uploaded ${summary.succeeded}/${summary.total} file(s). ${summary.failed.length} failed.`
-        : `Uploaded ${summary.succeeded}/${summary.total} file(s)${color === 'warning' ? ' with warnings' : ' successfully'}.`
-      displayUploadReport(color, `${message}${counts ? ` Objects: ${counts}.` : ''}`, buildUploadReportDetails(summary))
+        ? t('uploadShells.report.summaryFailed', {
+          failed: summary.failed.length,
+          succeeded: summary.succeeded,
+          total: summary.total,
+        })
+        : t(color === 'warning' ? 'uploadShells.report.summaryWarnings' : 'uploadShells.report.summarySuccess', {
+          succeeded: summary.succeeded,
+          total: summary.total,
+        })
+      const objectSummary = counts ? ` ${t('uploadShells.report.objects', { counts })}` : ''
+      displayUploadReport(color, `${message}${objectSummary}`, buildUploadReportDetails(summary))
     } catch (error) {
       console.error('Error uploading AAS:', error)
-      displayUploadReport('error', 'AAS upload failed.', stringifyUnknown(error))
+      displayUploadReport('error', t('uploadShells.report.uploadFailed'), stringifyUnknown(error))
     } finally {
       resetUploadState()
     }
@@ -441,7 +464,7 @@ SPDX-License-Identifier: MIT
       color,
       btnColor: 'buttonText',
       text: summary,
-      actionText: 'View report',
+      actionText: t('uploadShells.action.viewReport'),
       actionCallback: () => {
         showUploadReport.value = true
       },
@@ -488,7 +511,7 @@ SPDX-License-Identifier: MIT
         const fetchedShell = await fetchAas(href)
 
         if (!fetchedShell || !fetchedShell.id) {
-          warnings.push(`Skipping descriptor creation, AAS '${aasId}' could not be fetched.`)
+          warnings.push(t('uploadShells.report.descriptorAasFetchSkipped', { id: aasId }))
           continue
         }
 
@@ -506,7 +529,7 @@ SPDX-License-Identifier: MIT
               () => putSubmodelDescriptor(submodelDescriptor),
             )
             if (!smSuccess) {
-              warnings.push(`Failed to create Submodel Descriptor '${submodelId}'.`)
+              warnings.push(t('uploadShells.report.submodelDescriptorFailed', { id: submodelId }))
               submodelDescriptorSyncFailed = true
               break
             }
@@ -525,7 +548,7 @@ SPDX-License-Identifier: MIT
             () => putAasDescriptor(aasDescriptor),
           )
           if (!aasSuccess) {
-            warnings.push(`Failed to create AAS Descriptor '${aasId}'.`)
+            warnings.push(t('uploadShells.report.aasDescriptorFailed', { id: aasId }))
             continue
           }
         }
@@ -538,13 +561,16 @@ SPDX-License-Identifier: MIT
           if (links.length > 0) {
             const discoverySuccess = await upsertAssetLinksForAas(aasId, links)
             if (!discoverySuccess) {
-              warnings.push(`Failed to synchronize discovery asset links for '${aasId}'.`)
+              warnings.push(t('uploadShells.report.discoverySyncFailed', { id: aasId }))
               continue
             }
           }
         }
       } catch (error) {
-        warnings.push(`Error while creating descriptors for AAS '${aasId}': ${stringifyUnknown(error)}`)
+        warnings.push(t('uploadShells.report.descriptorForAasError', {
+          error: stringifyUnknown(error),
+          id: aasId,
+        }))
       }
     }
 
@@ -580,7 +606,7 @@ SPDX-License-Identifier: MIT
 
             const submodel = submodelById.get(submodelId)
             if (!submodel) {
-              warnings.push(`Submodel '${submodelId}' not found for descriptor creation.`)
+              warnings.push(t('uploadShells.report.submodelNotFound', { id: submodelId }))
               continue
             }
 
@@ -595,7 +621,7 @@ SPDX-License-Identifier: MIT
               () => putSubmodelDescriptor(submodelDescriptor),
             )
             if (!smSuccess) {
-              warnings.push(`Failed to create Submodel Descriptor '${submodelId}'.`)
+              warnings.push(t('uploadShells.report.submodelDescriptorFailed', { id: submodelId }))
               submodelDescriptorSyncFailed = true
               break
             }
@@ -616,7 +642,7 @@ SPDX-License-Identifier: MIT
             () => putAasDescriptor(aasDescriptor),
           )
           if (!aasSuccess) {
-            warnings.push(`Failed to create AAS Descriptor '${aasId}'.`)
+            warnings.push(t('uploadShells.report.aasDescriptorFailed', { id: aasId }))
             continue
           }
         }
@@ -632,13 +658,13 @@ SPDX-License-Identifier: MIT
           if (links.length > 0) {
             const discoverySuccess = await upsertAssetLinksForAas(aasId, links)
             if (!discoverySuccess) {
-              warnings.push(`Failed to synchronize discovery asset links for '${aasId}'.`)
+              warnings.push(t('uploadShells.report.discoverySyncFailed', { id: aasId }))
               continue
             }
           }
         }
       } catch (error) {
-        warnings.push(`Error while creating descriptors from imported payload: ${stringifyUnknown(error)}`)
+        warnings.push(t('uploadShells.report.descriptorPayloadError', { error: stringifyUnknown(error) }))
       }
     }
 

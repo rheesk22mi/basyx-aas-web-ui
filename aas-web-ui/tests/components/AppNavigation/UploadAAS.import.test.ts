@@ -2,13 +2,16 @@
 //
 // SPDX-License-Identifier: MIT
 
-import { flushPromises, mount } from '@vue/test-utils'
+import { config, flushPromises, mount } from '@vue/test-utils'
 import { NewPackaging } from 'aas-package3-typescript'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent } from 'vue'
 import UploadAAS from '@/components/AppNavigation/UploadAAS.vue'
 import { useAASXImport } from '@/composables/AAS/AASXImport'
 import { useCDRepositoryClient } from '@/composables/Client/CDRepositoryClient'
+import { DEFAULT_LOCALE, i18n, setLocale } from '@/i18n'
+
+config.global.plugins = [i18n]
 
 const state = vi.hoisted(() => ({
   template: 'full',
@@ -119,15 +122,21 @@ const Dialog = defineComponent({
   props: ['modelValue'],
   template: '<section v-if="modelValue" role="dialog"><slot /></section>',
 })
-const FileInput = defineComponent({ name: 'FileInput', props: ['modelValue'], emits: ['update:modelValue'], template: '<div />' })
+const FileInput = defineComponent({
+  name: 'FileInput',
+  props: ['modelValue', 'browseText', 'dividerText', 'title'],
+  emits: ['update:modelValue'],
+  template: '<div>{{ title }} {{ dividerText }} {{ browseText }}</div>',
+})
 const Button = defineComponent({
   props: ['text', 'disabled'],
   template: '<button :disabled="disabled">{{ text }}<slot /></button>',
 })
 const Slot = defineComponent({ props: ['title'], template: '<div>{{ title }}<slot /></div>' })
+const LabelControl = defineComponent({ props: ['label'], template: '<div>{{ label }}</div>' })
 const wrappers: ReturnType<typeof mount>[] = []
 
-async function uploadFiles (files = [environmentFile()]) {
+function mountUploadDialog () {
   const wrapper = mount(UploadAAS, {
     props: { modelValue: false },
     global: {
@@ -143,8 +152,8 @@ async function uploadFiles (files = [environmentFile()]) {
         VAlert: Slot,
         VLabel: Slot,
         VRadioGroup: Slot,
-        VRadio: true,
-        VCheckbox: true,
+        VRadio: LabelControl,
+        VCheckbox: LabelControl,
         VProgressLinear: true,
         VDivider: true,
         VSpacer: true,
@@ -152,6 +161,11 @@ async function uploadFiles (files = [environmentFile()]) {
     },
   })
   wrappers.push(wrapper)
+  return wrapper
+}
+
+async function uploadFiles (files = [environmentFile()]) {
+  const wrapper = mountUploadDialog()
   await wrapper.setProps({ modelValue: true })
   wrapper.findComponent(FileInput).vm.$emit('update:modelValue', files)
   await flushPromises()
@@ -162,6 +176,7 @@ async function uploadFiles (files = [environmentFile()]) {
 
 beforeEach(() => {
   vi.clearAllMocks()
+  setLocale(DEFAULT_LOCALE)
   state.template = 'full'
   state.aasRepoUrl = 'https://import.test/shells'
 })
@@ -170,6 +185,25 @@ afterEach(() => {
     wrapper.unmount()
   }
   vi.unstubAllGlobals()
+  window.localStorage.clear()
+})
+
+describe('upload dialog localization', () => {
+  it('renders the complete upload popup in Korean', async () => {
+    setLocale('ko')
+    const wrapper = mountUploadDialog()
+
+    await wrapper.setProps({ modelValue: true })
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Shell 업로드')
+    expect(wrapper.text()).toContain('파일을 여기로 끌어다 놓으세요')
+    expect(wrapper.text()).toContain('파일 찾아보기')
+    expect(wrapper.text()).toContain('옵션')
+    expect(wrapper.text()).toContain('클라이언트 측 가져오기')
+    expect(wrapper.text()).toContain('서버 업로드 엔드포인트')
+    expect(wrapper.findAll('button').some(button => button.text() === '업로드')).toBe(true)
+  })
 })
 
 describe('client import outcomes through repository HTTP responses', () => {
