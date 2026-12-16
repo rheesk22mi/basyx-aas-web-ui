@@ -23,7 +23,7 @@ SPDX-License-Identifier: MIT
         color="primary"
         size="small"
         slim
-        text="Generate IRI"
+        :text="t('common.action.generateIri')"
         variant="text"
         @click.stop="textValue = generateIri(type!)"
       />
@@ -32,10 +32,12 @@ SPDX-License-Identifier: MIT
 </template>
 
 <script lang="ts" setup>
+  import { useI18n } from 'vue-i18n'
   import { useIDUtils } from '@/composables/IDUtils'
 
   // Composables
   const { generateIri } = useIDUtils()
+  const { t } = useI18n({ useScope: 'global' })
 
   type Props = {
     label: string

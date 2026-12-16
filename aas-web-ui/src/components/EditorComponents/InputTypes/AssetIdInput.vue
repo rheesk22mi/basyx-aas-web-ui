@@ -14,7 +14,7 @@ SPDX-License-Identifier: MIT
           bg-color="surface"
           clearable
           density="comfortable"
-          label="Global Asset Id"
+          :label="t('editor.aas.field.globalAssetId')"
           variant="outlined"
         >
           <template v-if="showGenerateIriForGlobal" #append-inner>
@@ -24,7 +24,7 @@ SPDX-License-Identifier: MIT
               color="primary"
               size="small"
               slim
-              text="Generate IRI"
+              :text="t('common.action.generateIri')"
               variant="text"
               @click.stop="globalAssetIdValue = generateIri('GlobalAssetId')"
             />
@@ -43,7 +43,7 @@ SPDX-License-Identifier: MIT
 
       <v-list-item v-if="showGlobalAssetId" class="pl-0 pt-0">
         <template #title>
-          <div class="text-title-small">{{ 'Specific Asset Ids' }}</div>
+          <div class="text-title-small">{{ t('editor.aas.field.specificAssetIds') }}</div>
         </template>
       </v-list-item>
 
@@ -56,7 +56,7 @@ SPDX-License-Identifier: MIT
                 class="mr-3 mt-2"
                 clearable
                 density="comfortable"
-                label="Name"
+                :label="t('common.field.name')"
                 variant="outlined"
                 :width="300"
               />
@@ -67,7 +67,7 @@ SPDX-License-Identifier: MIT
               append-icon="mdi-delete"
               class="mt-2"
               density="comfortable"
-              label="Value"
+              :label="t('common.field.value')"
               variant="outlined"
               @click:append="deleteSpecificAssetId(assetId)"
             >
@@ -78,7 +78,7 @@ SPDX-License-Identifier: MIT
                   color="primary"
                   size="small"
                   slim
-                  text="Generate IRI"
+                  :text="t('common.action.generateIri')"
                   variant="text"
                   @click.stop="assetId.value = generateIri('SpecificAssetId')"
                 />
@@ -90,7 +90,7 @@ SPDX-License-Identifier: MIT
             class="mt-2"
             color="primary"
             prepend-icon="mdi-plus"
-            text="Add"
+            :text="t('common.action.add')"
             variant="outlined"
             @click="addSpecificAssetId"
           />
@@ -106,10 +106,12 @@ SPDX-License-Identifier: MIT
 
 <script lang="ts" setup>
   import { types as aasTypes } from '@aas-core-works/aas-core3.1-typescript'
+  import { useI18n } from 'vue-i18n'
   import { useIDUtils } from '@/composables/IDUtils'
 
   // Composables
   const { generateIri } = useIDUtils()
+  const { t } = useI18n({ useScope: 'global' })
 
   const props = withDefaults(
     defineProps<{

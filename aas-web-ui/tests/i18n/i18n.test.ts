@@ -48,4 +48,13 @@ describe('global i18n', () => {
     expect(i18n.global.t('backend.cannotReach', { name: 'Shared Repo' }))
       .toBe('Shared Repo에 연결할 수 없습니다')
   })
+
+  it('provides Korean messages for the AAS editor form', () => {
+    setLocale('ko')
+
+    expect(i18n.global.t('editor.aas.title.create')).toBe('새 AAS 생성')
+    expect(i18n.global.t('editor.aas.section.details')).toBe('상세 정보')
+    expect(i18n.global.t('editor.aas.field.displayName')).toBe('표시 이름')
+    expect(i18n.global.t('editor.help.idShort')).toContain('요소의 짧은 이름')
+  })
 })

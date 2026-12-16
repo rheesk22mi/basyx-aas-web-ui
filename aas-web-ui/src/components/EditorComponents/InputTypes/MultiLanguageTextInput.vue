@@ -24,7 +24,7 @@ SPDX-License-Identifier: MIT
         item-title="name"
         item-value="code"
         :items="languageOptions"
-        label="Language"
+        :label="t('common.field.language')"
         :return-object="false"
         single-line
         variant="outlined"
@@ -57,7 +57,7 @@ SPDX-License-Identifier: MIT
     class="mt-1 mb-4"
     color="primary"
     prepend-icon="mdi-plus"
-    text="Add"
+    :text="t('common.action.add')"
     variant="outlined"
     @click="addLangStringName"
   />
@@ -66,6 +66,9 @@ SPDX-License-Identifier: MIT
 <script lang="ts" setup>
   import { types as aasTypes } from '@aas-core-works/aas-core3.1-typescript'
   import ISO6391 from 'iso-639-1'
+  import { useI18n } from 'vue-i18n'
+
+  const { t } = useI18n({ useScope: 'global' })
 
   // Type Map for supported types
   type ValueMap = {

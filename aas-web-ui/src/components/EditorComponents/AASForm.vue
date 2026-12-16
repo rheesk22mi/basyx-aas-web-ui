@@ -8,7 +8,7 @@ SPDX-License-Identifier: MIT
   <v-dialog v-model="editAASDialog" persistent width="860">
     <v-card>
       <v-card-title class="bg-cardHeader">
-        {{ newShell ? 'Create a new AAS' : 'Edit AAS' }}
+        {{ newShell ? t('editor.aas.title.create') : t('editor.aas.title.edit') }}
       </v-card-title>
 
       <v-divider />
@@ -17,7 +17,7 @@ SPDX-License-Identifier: MIT
         <v-expansion-panels v-model="openPanels" multiple>
           <!-- Details -->
           <v-expansion-panel class="border-t-thin border-s-thin border-e-thin" :class="bordersToShow(0)">
-            <v-expansion-panel-title>Details</v-expansion-panel-title>
+            <v-expansion-panel-title>{{ t('editor.aas.section.details') }}</v-expansion-panel-title>
 
             <v-expansion-panel-text>
               <v-row align="center">
@@ -25,7 +25,7 @@ SPDX-License-Identifier: MIT
                   <TextInput
                     v-model="AASId"
                     :disabled="!newShell"
-                    label="ID"
+                    :label="t('editor.aas.field.id')"
                     :show-generate-iri-button="true"
                     type="AssetAdministrationShell"
                   />
@@ -38,7 +38,7 @@ SPDX-License-Identifier: MIT
 
               <v-row align="center">
                 <v-col class="py-0">
-                  <TextInput v-model="AASIdShort" label="IdShort" />
+                  <TextInput v-model="AASIdShort" :label="t('editor.aas.field.idShort')" />
                 </v-col>
 
                 <v-col class="px-0" cols="auto">
@@ -50,7 +50,7 @@ SPDX-License-Identifier: MIT
                 <v-col class="py-0">
                   <MultiLanguageTextInput
                     v-model="displayName"
-                    label="Display Name"
+                    :label="t('editor.aas.field.displayName')"
                     :show-label="true"
                     type="displayName"
                   />
@@ -65,7 +65,7 @@ SPDX-License-Identifier: MIT
                 <v-col class="py-0">
                   <MultiLanguageTextInput
                     v-model="description"
-                    label="Description"
+                    :label="t('editor.aas.field.description')"
                     :show-label="true"
                     type="description"
                   />
@@ -81,7 +81,7 @@ SPDX-License-Identifier: MIT
                   <SelectInput
                     v-model="AASCategory"
                     :clearable="true"
-                    label="Category"
+                    :label="t('editor.aas.field.category')"
                     type="category"
                   />
                 </v-col>
@@ -94,12 +94,12 @@ SPDX-License-Identifier: MIT
           </v-expansion-panel>
           <!-- Administrative Information -->
           <v-expansion-panel class="border-s-thin border-e-thin" :class="bordersToShow(1)">
-            <v-expansion-panel-title>Administrative Information</v-expansion-panel-title>
+            <v-expansion-panel-title>{{ t('editor.aas.section.administrativeInformation') }}</v-expansion-panel-title>
 
             <v-expansion-panel-text>
               <v-row align="center">
                 <v-col class="py-0">
-                  <TextInput v-model="version" label="Version" />
+                  <TextInput v-model="version" :label="t('editor.aas.field.version')" />
                 </v-col>
 
                 <v-col class="px-0" cols="auto">
@@ -109,7 +109,7 @@ SPDX-License-Identifier: MIT
 
               <v-row align="center">
                 <v-col class="py-0">
-                  <TextInput v-model="revision" label="Revision" />
+                  <TextInput v-model="revision" :label="t('editor.aas.field.revision')" />
                 </v-col>
 
                 <v-col class="px-0" cols="auto">
@@ -119,7 +119,7 @@ SPDX-License-Identifier: MIT
 
               <v-row align="center">
                 <v-col class="py-0">
-                  <ReferenceInput v-model="creator" label="Creator" />
+                  <ReferenceInput v-model="creator" :label="t('editor.aas.field.creator')" />
                 </v-col>
 
                 <v-col class="px-0" cols="auto">
@@ -129,7 +129,7 @@ SPDX-License-Identifier: MIT
 
               <v-row align="center">
                 <v-col class="py-0">
-                  <TextInput v-model="templateId" label="Template ID" />
+                  <TextInput v-model="templateId" :label="t('editor.aas.field.templateId')" />
                 </v-col>
 
                 <v-col class="px-0" cols="auto">
@@ -140,7 +140,7 @@ SPDX-License-Identifier: MIT
           </v-expansion-panel>
           <!-- Derivation -->
           <v-expansion-panel class="border-s-thin border-e-thin" :class="bordersToShow(2)">
-            <v-expansion-panel-title>Derivation</v-expansion-panel-title>
+            <v-expansion-panel-title>{{ t('editor.aas.section.derivation') }}</v-expansion-panel-title>
 
             <v-expansion-panel-text>
               <v-row align="center">
@@ -148,7 +148,7 @@ SPDX-License-Identifier: MIT
                   <ReferenceInput
                     v-model="derivedFrom"
                     :default-key-type="aasTypes.KeyTypes.AssetAdministrationShell"
-                    label="Derived From"
+                    :label="t('editor.aas.field.derivedFrom')"
                   />
                 </v-col>
 
@@ -160,12 +160,12 @@ SPDX-License-Identifier: MIT
           </v-expansion-panel>
           <!-- Asset -->
           <v-expansion-panel class="border-s-thin border-e-thin" :class="bordersToShow(3)">
-            <v-expansion-panel-title>Asset</v-expansion-panel-title>
+            <v-expansion-panel-title>{{ t('editor.aas.section.asset') }}</v-expansion-panel-title>
 
             <v-expansion-panel-text>
               <v-row align="center" class="mb-3">
                 <v-col class="py-0">
-                  <SelectInput v-model="assetKind" label="Asset Kind" type="assetKind" />
+                  <SelectInput v-model="assetKind" :label="t('editor.aas.field.assetKind')" type="assetKind" />
                 </v-col>
 
                 <v-col class="px-0" cols="auto">
@@ -183,7 +183,7 @@ SPDX-License-Identifier: MIT
 
               <v-row align="center" class="mt-0">
                 <v-col class="py-0">
-                  <TextInput v-model="assetType" label="Asset Type" />
+                  <TextInput v-model="assetType" :label="t('editor.aas.field.assetType')" />
                 </v-col>
 
                 <v-col class="px-0" cols="auto">
@@ -196,7 +196,7 @@ SPDX-License-Identifier: MIT
                   <ResourceInput
                     v-model="defaultThumbnail"
                     :aas="aas"
-                    label="Default Thumbnail"
+                    :label="t('editor.aas.field.defaultThumbnail')"
                     :new-shell="newShell"
                     @update:file-thumbnail="handleFileThumbnail"
                   />
@@ -210,7 +210,7 @@ SPDX-License-Identifier: MIT
           </v-expansion-panel>
           <!-- Data Specification -->
           <v-expansion-panel class="border-b-thin border-s-thin border-e-thin" :class="bordersToShow(4)">
-            <v-expansion-panel-title>Data Specification</v-expansion-panel-title>
+            <v-expansion-panel-title>{{ t('editor.aas.section.dataSpecification') }}</v-expansion-panel-title>
 
             <v-expansion-panel-text>
               <EmbeddedDataSpecificationInput v-model="embeddedDataSpecifications" />
@@ -223,8 +223,8 @@ SPDX-License-Identifier: MIT
 
       <v-card-actions>
         <v-spacer />
-        <v-btn @click="closeDialog">Cancel</v-btn>
-        <v-btn color="primary" @click="saveAAS">Save</v-btn>
+        <v-btn @click="closeDialog">{{ t('common.action.cancel') }}</v-btn>
+        <v-btn color="primary" @click="saveAAS">{{ t('common.action.save') }}</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
@@ -232,6 +232,7 @@ SPDX-License-Identifier: MIT
 
 <script lang="ts" setup>
   import { types as aasTypes, jsonization } from '@aas-core-works/aas-core3.1-typescript'
+  import { useI18n } from 'vue-i18n'
   import { useRoute, useRouter } from 'vue-router'
   import { useAASHandling } from '@/composables/AAS/AASHandling'
   import { useAASDiscoveryClient } from '@/composables/Client/AASDiscoveryClient'
@@ -256,6 +257,7 @@ SPDX-License-Identifier: MIT
   // Vue Router
   const route = useRoute()
   const router = useRouter()
+  const { t } = useI18n({ useScope: 'global' })
 
   // Composables
   const { generateUUID } = useIDUtils()
