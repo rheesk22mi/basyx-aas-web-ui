@@ -349,6 +349,7 @@ export const en = {
           observed: 'Observed',
           orderRelevant: 'Order Relevant',
           pathOrUrl: 'Path or URL',
+          reference: 'Reference',
           second: 'Second',
           semanticId: 'Semantic ID',
           state: 'State',
@@ -360,10 +361,14 @@ export const en = {
           inoutput: 'In/Out',
           output: 'Output',
         },
+        placeholder: {
+          enterValue: 'Enter value',
+        },
         section: {
           dataSpecification: 'Data Specification',
           details: 'Details',
           event: 'Event',
+          options: 'Options',
           qualifiers: 'Qualifiers',
           semanticId: 'Semantic ID',
           value: 'Value',

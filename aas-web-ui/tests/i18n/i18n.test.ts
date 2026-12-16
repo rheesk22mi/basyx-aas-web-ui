@@ -83,6 +83,9 @@ describe('global i18n', () => {
     expect(i18n.global.t('editor.submodelElement.form.field.contentType')).toBe('콘텐츠 유형')
     expect(i18n.global.t('editor.submodelElement.form.operationCount.inoutput')).toBe('입출력')
     expect(i18n.global.t('editor.submodelElement.form.feedback.idShortRequired')).toBe('IdShort는 필수입니다.')
+    expect(i18n.global.t('editor.submodelElement.form.section.options')).toBe('옵션')
+    expect(i18n.global.t('editor.submodelElement.form.field.reference')).toBe('참조')
+    expect(i18n.global.t('editor.submodelElement.form.placeholder.enterValue')).toBe('값을 입력하세요')
   })
 
   it('provides Korean messages for JSON insertion', () => {

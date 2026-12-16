@@ -14,11 +14,12 @@ SPDX-License-Identifier: MIT
   >
     <v-card>
       <v-card-title>
-        {{
+        {{ t(
           props.newAnnotatedRelationshipElement
-            ? 'Create a new Annotated Relationship Element'
-            : 'Edit Annotated Relationship Element'
-        }}
+            ? 'editor.submodelElement.form.title.create'
+            : 'editor.submodelElement.form.title.edit',
+          { type: 'AnnotatedRelationshipElement' },
+        ) }}
       </v-card-title>
 
       <v-divider />
@@ -27,7 +28,7 @@ SPDX-License-Identifier: MIT
         <v-expansion-panels v-model="openPanels" multiple>
           <!-- Details -->
           <v-expansion-panel class="border-t-thin border-s-thin border-e-thin" :class="bordersToShow(0)">
-            <v-expansion-panel-title>Details</v-expansion-panel-title>
+            <v-expansion-panel-title>{{ t('editor.submodelElement.form.section.details') }}</v-expansion-panel-title>
 
             <v-expansion-panel-text>
               <v-row align="center">
@@ -36,7 +37,7 @@ SPDX-License-Identifier: MIT
                     v-model="annotatedRelationshipElementIdShort"
                     :error="hasError('idShort')"
                     :error-messages="getError('idShort')"
-                    label="IdShort"
+                    :label="t('editor.submodelElement.form.field.idShort')"
                     :rules="isParentSubmodelElementList ? [] : [rules.required]"
                   />
                 </v-col>
@@ -50,7 +51,7 @@ SPDX-License-Identifier: MIT
                 <v-col class="py-0">
                   <MultiLanguageTextInput
                     v-model="displayName"
-                    label="Display Name"
+                    :label="t('editor.submodelElement.form.field.displayName')"
                     :show-label="true"
                     type="displayName"
                   />
@@ -65,7 +66,7 @@ SPDX-License-Identifier: MIT
                 <v-col class="py-0">
                   <MultiLanguageTextInput
                     v-model="description"
-                    label="Description"
+                    :label="t('editor.submodelElement.form.field.description')"
                     :show-label="true"
                     type="description"
                   />
@@ -81,7 +82,7 @@ SPDX-License-Identifier: MIT
                   <SelectInput
                     v-model="annotatedRelationshipElementCategory"
                     :clearable="true"
-                    label="Category"
+                    :label="t('editor.submodelElement.form.field.category')"
                     type="category"
                   />
                 </v-col>
@@ -94,12 +95,12 @@ SPDX-License-Identifier: MIT
           </v-expansion-panel>
           <!-- Value -->
           <v-expansion-panel class="border-s-thin border-e-thin" :class="bordersToShow(1)">
-            <v-expansion-panel-title>Value</v-expansion-panel-title>
+            <v-expansion-panel-title>{{ t('editor.submodelElement.form.section.value') }}</v-expansion-panel-title>
 
             <v-expansion-panel-text>
               <v-row align="center">
                 <v-col class="py-0">
-                  <ReferenceInput v-model="firstReference" label="First" :no-header="false" />
+                  <ReferenceInput v-model="firstReference" :label="t('editor.submodelElement.form.field.first')" :no-header="false" />
                 </v-col>
 
                 <v-col class="px-0" cols="auto">
@@ -109,7 +110,7 @@ SPDX-License-Identifier: MIT
 
               <v-row align="center">
                 <v-col class="py-0">
-                  <ReferenceInput v-model="secondReference" label="Second" :no-header="false" />
+                  <ReferenceInput v-model="secondReference" :label="t('editor.submodelElement.form.field.second')" :no-header="false" />
                 </v-col>
 
                 <v-col class="px-0" cols="auto">
@@ -120,12 +121,12 @@ SPDX-License-Identifier: MIT
           </v-expansion-panel>
           <!-- Semantic ID -->
           <v-expansion-panel class="border-s-thin border-e-thin" :class="bordersToShow(2)">
-            <v-expansion-panel-title>Semantic ID</v-expansion-panel-title>
+            <v-expansion-panel-title>{{ t('editor.submodelElement.form.section.semanticId') }}</v-expansion-panel-title>
 
             <v-expansion-panel-text>
               <v-row align="center">
                 <v-col class="py-0">
-                  <ReferenceInput v-model="semanticId" label="Semantic ID" :no-header="true" :show-remove-button="true" />
+                  <ReferenceInput v-model="semanticId" :label="t('editor.submodelElement.form.field.semanticId')" :no-header="true" :show-remove-button="true" />
                 </v-col>
 
                 <v-col class="px-0" cols="auto">
@@ -136,7 +137,7 @@ SPDX-License-Identifier: MIT
           </v-expansion-panel>
           <!-- Qualifiers -->
           <v-expansion-panel class="border-s-thin border-e-thin" :class="bordersToShow(3)">
-            <v-expansion-panel-title>Qualifiers</v-expansion-panel-title>
+            <v-expansion-panel-title>{{ t('editor.submodelElement.form.section.qualifiers') }}</v-expansion-panel-title>
 
             <v-expansion-panel-text>
               <QualifierInput v-model="qualifiers" />
@@ -144,7 +145,7 @@ SPDX-License-Identifier: MIT
           </v-expansion-panel>
           <!-- Data Specification -->
           <v-expansion-panel class="border-b-thin border-s-thin border-e-thin" :class="bordersToShow(4)">
-            <v-expansion-panel-title>Data Specification</v-expansion-panel-title>
+            <v-expansion-panel-title>{{ t('editor.submodelElement.form.section.dataSpecification') }}</v-expansion-panel-title>
 
             <v-expansion-panel-text>
               <EmbeddedDataSpecificationInput v-model="embeddedDataSpecifications" />
@@ -157,8 +158,8 @@ SPDX-License-Identifier: MIT
 
       <v-card-actions>
         <v-spacer />
-        <v-btn @click="closeDialog">Cancel</v-btn>
-        <v-btn color="primary" @click="saveAnnotatedRelationshipElement">Save</v-btn>
+        <v-btn @click="closeDialog">{{ t('common.action.cancel') }}</v-btn>
+        <v-btn color="primary" @click="saveAnnotatedRelationshipElement">{{ t('common.action.save') }}</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
@@ -166,6 +167,7 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
   import { types as aasTypes, jsonization } from '@aas-core-works/aas-core3.1-typescript'
+  import { useI18n } from 'vue-i18n'
   import { useRoute, useRouter } from 'vue-router'
   import { useSMEHandling } from '@/composables/AAS/SMEHandling'
   import { useSMRepositoryClient } from '@/composables/Client/SMRepositoryClient'
@@ -183,6 +185,7 @@ SPDX-License-Identifier: MIT
     path?: string
     annotatedRelationshipElement?: any
   }>()
+  const { t } = useI18n({ useScope: 'global' })
 
   // Stores
   const navigationStore = useNavigationStore()
@@ -341,7 +344,7 @@ SPDX-License-Identifier: MIT
         timeout: 10_000,
         color: 'error',
         btnColor: 'buttonText',
-        baseError: 'Annotated relationship validation failed',
+        baseError: t('editor.submodelElement.form.feedback.validationFailed'),
         extendedError: firstError ? `${summary} ${firstError}` : summary,
       })
       return

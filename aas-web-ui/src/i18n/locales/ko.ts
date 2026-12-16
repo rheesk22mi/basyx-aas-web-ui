@@ -351,6 +351,7 @@ export const ko: GlobalMessageSchema = {
           observed: '관찰 대상',
           orderRelevant: '순서 고려',
           pathOrUrl: '경로 또는 URL',
+          reference: '참조',
           second: '두 번째 참조',
           semanticId: 'Semantic ID',
           state: '상태',
@@ -362,10 +363,14 @@ export const ko: GlobalMessageSchema = {
           inoutput: '입출력',
           output: '출력',
         },
+        placeholder: {
+          enterValue: '값을 입력하세요',
+        },
         section: {
           dataSpecification: '데이터 명세',
           details: '상세 정보',
           event: '이벤트',
+          options: '옵션',
           qualifiers: '한정자',
           semanticId: 'Semantic ID',
           value: '값',
