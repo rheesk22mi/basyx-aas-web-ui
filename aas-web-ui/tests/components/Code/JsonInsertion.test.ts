@@ -8,6 +8,7 @@ import { defineComponent } from 'vue'
 import JsonInsert from '@/components/EditorComponents/JsonInsert.vue'
 import OperationOwnedJsonInsert from '@/components/EditorComponents/OperationOwnedJsonInsert.vue'
 import OperationVariableJsonInsert from '@/components/EditorComponents/OperationVariableJsonInsert.vue'
+import { i18n, setLocale } from '@/i18n'
 
 const mocks = vi.hoisted(() => ({
   postElement: vi.fn(), push: vi.fn(), snackbar: vi.fn(), reload: vi.fn(), mutate: vi.fn(),
@@ -24,21 +25,45 @@ vi.mock('@/composables/Client/AASRepositoryClient', () => ({ useAASRepositoryCli
 vi.mock('@/composables/AAS/OperationTreeMutation', () => ({ useOperationTreeMutation: () => ({ mutateOperation: mocks.mutate }) }))
 
 const editor = defineComponent({
-  props: { modelValue: String, root: { type: String, default: 'SubmodelElement' }, errors: Array },
+  props: { modelValue: String, root: { type: String, default: 'SubmodelElement' }, errors: Array, label: String },
   emits: ['update:modelValue'],
-  template: '<div><textarea :value="modelValue" @input="$emit(\'update:modelValue\', $event.target.value)" /><div>{{ errors }}</div></div>',
+  template: '<div><div>{{ label }}</div><textarea :value="modelValue" @input="$emit(\'update:modelValue\', $event.target.value)" /><div>{{ errors }}</div></div>',
 })
 const slot = { template: '<div><slot /></div>' }
-const global = { stubs: {
-  AasJsonEditor: editor, VDialog: slot, VSheet: slot, VCardTitle: slot, VCardText: slot, VCardActions: slot,
-  VDivider: true, VSpacer: true, VAlert: slot, VBtn: { template: '<button><slot /></button>' },
-} }
+const global = {
+  plugins: [i18n],
+  stubs: {
+    AasJsonEditor: editor, VDialog: slot, VSheet: slot, VCardTitle: slot, VCardText: slot, VCardActions: slot,
+    VDivider: true, VSpacer: true, VAlert: slot, VBtn: { template: '<button><slot /></button>' },
+  },
+}
 const property = { modelType: 'Property', idShort: 'Temperature', valueType: 'xs:double', value: '21' }
 
 describe('JSON insertion with shared editor', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    setLocale('en')
     mocks.postElement.mockResolvedValue(true)
+  })
+
+  it('renders the JSON insertion dialog in Korean', async () => {
+    setLocale('ko')
+    const wrapper = mount(JsonInsert, { props: {
+      modelValue: false,
+      type: 'SubmodelElement',
+      parentElement: { modelType: 'Submodel', id: 'urn:sm', path: '/submodels/sm' },
+    }, global })
+    await wrapper.setProps({ modelValue: true })
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('JSON으로 Submodel Element 생성')
+    expect(wrapper.text()).toContain('Submodel Element JSON')
+    expect(wrapper.text()).toContain('취소')
+    expect(wrapper.text()).toContain('저장')
+
+    await wrapper.get('textarea').setValue('{bad')
+    await wrapper.findAll('button').find(button => button.text() === '저장')!.trigger('click')
+    expect(wrapper.getComponent(editor).props('errors')).toEqual(['올바른 JSON을 입력하세요'])
   })
 
   it('selects the schema root, validates syntax/Core structure, and preserves repository saving', async () => {

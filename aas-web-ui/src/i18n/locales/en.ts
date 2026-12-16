@@ -60,6 +60,25 @@ export const en = {
         edit: 'Edit AAS',
       },
     },
+    jsonInsert: {
+      editorLabel: '{type} JSON',
+      feedback: {
+        aasReferenceUpdateFailed: 'Failed to update AAS Submodel references for \'{id}\'.',
+        aasUpdateError: 'Submodel inserted with AAS update error.',
+        annotatedRelationshipChildRestriction: 'Only DataElement types are allowed as AnnotatedRelationshipElement annotations.',
+        descriptorSyncFailed: 'Failed to synchronize Submodel descriptor for \'{id}\'.',
+        elementCreateFailed: 'Failed to create Submodel Element.',
+        elementRepositoryFailure: 'Submodel element \'{idShort}\' was not created.',
+        endpointResolutionFailed: 'Could not resolve endpoint for \'{id}\'.',
+        incompatibleChildType: '{type} is not compatible with this parent element.',
+        invalidJson: 'Invalid JSON input',
+        submodelCreateFailed: 'Failed to create Submodel.',
+        submodelNavigationWarning: 'Submodel inserted with navigation warning.',
+        submodelRepositoryFailure: 'Submodel \'{id}\' was not created in the repository.',
+        synchronizationWarning: 'Submodel inserted with synchronization warning.',
+      },
+      title: 'Insert {type} from JSON',
+    },
     submodel: {
       feedback: {
         aasReferenceUpdateFailed: 'Failed to update AAS Submodel references for \'{id}\'.',

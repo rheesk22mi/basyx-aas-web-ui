@@ -17,7 +17,10 @@ SPDX-License-Identifier: MIT
       :rounded="isMobile ? undefined : 'lg'"
       :style="isMobile ? { height: '100vh' } : undefined"
     >
-      <v-card-title class="bg-cardHeader">Insert {{ type }} from JSON</v-card-title>
+      <v-card-title class="bg-cardHeader">
+        {{ t('editor.jsonInsert.title', { type: typeLabel }) }}
+      </v-card-title>
+
       <v-divider />
 
       <v-card-text
@@ -28,7 +31,7 @@ SPDX-License-Identifier: MIT
           v-if="jsonInsertDialog"
           v-model="jsonInput"
           :errors="jsonInputErrors"
-          :label="`${type} JSON`"
+          :label="t('editor.jsonInsert.editorLabel', { type: typeLabel })"
           :root="type"
           @update:model-value="clearErrorMessages"
         />
@@ -38,7 +41,10 @@ SPDX-License-Identifier: MIT
 
       <v-card-actions>
         <v-spacer />
-        <v-btn :disabled="checkingAccess" rounded="lg" @click="closeDialog">Cancel</v-btn>
+
+        <v-btn :disabled="checkingAccess" rounded="lg" @click="closeDialog">
+          {{ t('common.action.cancel') }}
+        </v-btn>
 
         <v-btn
           class="text-buttonText"
@@ -47,7 +53,7 @@ SPDX-License-Identifier: MIT
           rounded="lg"
           variant="flat"
           @click="insertJson"
-        >Save</v-btn>
+        >{{ t('common.action.save') }}</v-btn>
       </v-card-actions>
     </v-sheet>
   </v-dialog>
@@ -56,6 +62,7 @@ SPDX-License-Identifier: MIT
 <script lang="ts" setup>
   import type { JsonValue } from '@aas-core-works/aas-core3.1-typescript/jsonization'
   import { types as aasTypes, jsonization } from '@aas-core-works/aas-core3.1-typescript'
+  import { useI18n } from 'vue-i18n'
   import { useRoute, useRouter } from 'vue-router'
   import { useSubmodelCreationGuard } from '@/composables/AAS/SubmodelCreationGuard'
   import { useAASRepositoryClient } from '@/composables/Client/AASRepositoryClient'
@@ -81,6 +88,8 @@ SPDX-License-Identifier: MIT
   const emit = defineEmits<{
     (event: 'update:model-value', value: boolean): void
   }>()
+
+  const { t } = useI18n({ useScope: 'global' })
 
   // Vue Router
   const route = useRoute()
@@ -114,6 +123,7 @@ SPDX-License-Identifier: MIT
 
   // Computed Properties
   const isMobile = computed(() => navigationStore.getIsMobile)
+  const typeLabel = computed(() => props.type === 'SubmodelElement' ? 'Submodel Element' : props.type)
   const selectedAAS = computed(() => aasStore.getSelectedAAS) // Get the selected AAS from Store
   const selectedInfrastructure = computed(() => infrastructureStore.getSelectedInfrastructure)
   const submodelRegistryActive = computed(() =>
@@ -141,7 +151,7 @@ SPDX-License-Identifier: MIT
 
   function insertJson (): void {
     if (!jsonInput.value || !isValidJson(jsonInput.value)) {
-      jsonInputErrors.value = ['Invalid JSON input']
+      jsonInputErrors.value = [t('editor.jsonInsert.feedback.invalidJson')]
       return
     }
 
@@ -177,7 +187,7 @@ SPDX-License-Identifier: MIT
       const failureStatus = consumeSmRequestFailureStatus()
       const failureDetails = consumeSmRequestFailureDetails()
       const baseFailure = appendHttpStatusFailureReason(
-        `Submodel '${submodel.id}' was not created in the repository.`,
+        t('editor.jsonInsert.feedback.submodelRepositoryFailure', { id: submodel.id }),
         failureStatus,
       )
       navigationStore.dispatchSnackbar({
@@ -185,7 +195,7 @@ SPDX-License-Identifier: MIT
         timeout: 8000,
         color: 'error',
         btnColor: 'buttonText',
-        baseError: 'Failed to create Submodel.',
+        baseError: t('editor.jsonInsert.feedback.submodelCreateFailed'),
         extendedError: failureDetails ? `${baseFailure}\n${failureDetails}` : baseFailure,
       })
       return
@@ -208,8 +218,8 @@ SPDX-License-Identifier: MIT
         timeout: 8000,
         color: 'warning',
         btnColor: 'buttonText',
-        baseError: 'Submodel inserted with navigation warning.',
-        extendedError: `Could not resolve endpoint for '${submodel.id}'.`,
+        baseError: t('editor.jsonInsert.feedback.submodelNavigationWarning'),
+        extendedError: t('editor.jsonInsert.feedback.endpointResolutionFailed', { id: submodel.id }),
       })
     } else {
       query.path = path
@@ -243,8 +253,8 @@ SPDX-License-Identifier: MIT
         color: 'error',
         btnColor: 'buttonText',
         text: props.parentElement.modelType === 'AnnotatedRelationshipElement'
-          ? 'Only DataElement types are allowed as AnnotatedRelationshipElement annotations.'
-          : `${childModelType} is not compatible with this parent element.`,
+          ? t('editor.jsonInsert.feedback.annotatedRelationshipChildRestriction')
+          : t('editor.jsonInsert.feedback.incompatibleChildType', { type: childModelType }),
       })
       return
     }
@@ -256,7 +266,7 @@ SPDX-License-Identifier: MIT
         const failureStatus = consumeSmRequestFailureStatus()
         const failureDetails = consumeSmRequestFailureDetails()
         const baseFailure = appendHttpStatusFailureReason(
-          `Submodel element '${submodelElement.idShort}' was not created.`,
+          t('editor.jsonInsert.feedback.elementRepositoryFailure', { idShort: submodelElement.idShort }),
           failureStatus,
         )
         navigationStore.dispatchSnackbar({
@@ -264,7 +274,7 @@ SPDX-License-Identifier: MIT
           timeout: 8000,
           color: 'error',
           btnColor: 'buttonText',
-          baseError: 'Failed to create Submodel Element.',
+          baseError: t('editor.jsonInsert.feedback.elementCreateFailed'),
           extendedError: failureDetails ? `${baseFailure}\n${failureDetails}` : baseFailure,
         })
         return
@@ -289,7 +299,7 @@ SPDX-License-Identifier: MIT
         const failureStatus = consumeSmRequestFailureStatus()
         const failureDetails = consumeSmRequestFailureDetails()
         const baseFailure = appendHttpStatusFailureReason(
-          `Submodel element '${submodelElement.idShort}' was not created.`,
+          t('editor.jsonInsert.feedback.elementRepositoryFailure', { idShort: submodelElement.idShort }),
           failureStatus,
         )
         navigationStore.dispatchSnackbar({
@@ -297,7 +307,7 @@ SPDX-License-Identifier: MIT
           timeout: 8000,
           color: 'error',
           btnColor: 'buttonText',
-          baseError: 'Failed to create Submodel Element.',
+          baseError: t('editor.jsonInsert.feedback.elementCreateFailed'),
           extendedError: failureDetails ? `${baseFailure}\n${failureDetails}` : baseFailure,
         })
         return
@@ -344,7 +354,7 @@ SPDX-License-Identifier: MIT
       const failureStatus = consumeAasRequestFailureStatus()
       const failureDetails = consumeAasRequestFailureDetails()
       const baseFailure = appendHttpStatusFailureReason(
-        `Failed to update AAS Submodel references for '${submodel.id}'.`,
+        t('editor.jsonInsert.feedback.aasReferenceUpdateFailed', { id: submodel.id }),
         failureStatus,
       )
       navigationStore.dispatchSnackbar({
@@ -352,7 +362,7 @@ SPDX-License-Identifier: MIT
         timeout: 8000,
         color: 'error',
         btnColor: 'buttonText',
-        baseError: 'Submodel inserted with update error.',
+        baseError: t('editor.jsonInsert.feedback.aasUpdateError'),
         extendedError: failureDetails ? `${baseFailure}\n${failureDetails}` : baseFailure,
       })
       return false
@@ -385,8 +395,8 @@ SPDX-License-Identifier: MIT
         timeout: 8000,
         color: 'warning',
         btnColor: 'buttonText',
-        baseError: 'Submodel inserted with synchronization warning.',
-        extendedError: `Failed to synchronize Submodel descriptor for '${submodel.id}'.`,
+        baseError: t('editor.jsonInsert.feedback.synchronizationWarning'),
+        extendedError: t('editor.jsonInsert.feedback.descriptorSyncFailed', { id: submodel.id }),
       })
     }
 

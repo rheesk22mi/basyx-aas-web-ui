@@ -84,4 +84,14 @@ describe('global i18n', () => {
     expect(i18n.global.t('editor.submodelElement.form.operationCount.inoutput')).toBe('입출력')
     expect(i18n.global.t('editor.submodelElement.form.feedback.idShortRequired')).toBe('IdShort는 필수입니다.')
   })
+
+  it('provides Korean messages for JSON insertion', () => {
+    setLocale('ko')
+
+    expect(i18n.global.t('editor.jsonInsert.title', { type: 'Submodel' })).toBe('JSON으로 Submodel 생성')
+    expect(i18n.global.t('editor.jsonInsert.feedback.invalidJson')).toBe('올바른 JSON을 입력하세요')
+    expect(i18n.global.t('editor.jsonInsert.feedback.elementCreateFailed')).toBe('Submodel Element를 생성하지 못했습니다.')
+    expect(i18n.global.t('editor.jsonInsert.feedback.incompatibleChildType', { type: 'Operation' }))
+      .toBe('Operation 유형은 이 상위 요소에 추가할 수 없습니다.')
+  })
 })

@@ -62,6 +62,25 @@ export const ko: GlobalMessageSchema = {
         edit: 'AAS 편집',
       },
     },
+    jsonInsert: {
+      editorLabel: '{type} JSON',
+      feedback: {
+        aasReferenceUpdateFailed: 'AAS의 Submodel 참조를 갱신하지 못했습니다: \'{id}\'.',
+        aasUpdateError: 'Submodel은 생성했지만 AAS 갱신에 실패했습니다.',
+        annotatedRelationshipChildRestriction: 'AnnotatedRelationshipElement의 Annotation에는 DataElement 유형만 추가할 수 있습니다.',
+        descriptorSyncFailed: 'Submodel \'{id}\'의 Descriptor를 동기화하지 못했습니다.',
+        elementCreateFailed: 'Submodel Element를 생성하지 못했습니다.',
+        elementRepositoryFailure: 'Submodel Element \'{idShort}\'을(를) 생성하지 못했습니다.',
+        endpointResolutionFailed: '\'{id}\'의 엔드포인트를 확인할 수 없습니다.',
+        incompatibleChildType: '{type} 유형은 이 상위 요소에 추가할 수 없습니다.',
+        invalidJson: '올바른 JSON을 입력하세요',
+        submodelCreateFailed: 'Submodel을 생성하지 못했습니다.',
+        submodelNavigationWarning: 'Submodel은 생성했지만 화면 이동 정보를 확인하지 못했습니다.',
+        submodelRepositoryFailure: '저장소에 Submodel \'{id}\'을(를) 생성하지 못했습니다.',
+        synchronizationWarning: 'Submodel은 생성했지만 동기화하지 못했습니다.',
+      },
+      title: 'JSON으로 {type} 생성',
+    },
     submodel: {
       feedback: {
         aasReferenceUpdateFailed: 'AAS의 Submodel 참조를 갱신하지 못했습니다: \'{id}\'.',
