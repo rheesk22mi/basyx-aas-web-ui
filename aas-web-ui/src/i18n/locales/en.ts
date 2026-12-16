@@ -18,6 +18,7 @@ export const en = {
     action: {
       add: 'Add',
       cancel: 'Cancel',
+      delete: 'Delete',
       generateIri: 'Generate IRI',
       next: 'Next',
       retry: 'Retry',
@@ -30,6 +31,26 @@ export const en = {
     },
   },
   editor: {
+    delete: {
+      action: {
+        removingSubmodel: 'removing Submodel',
+        removingSubmodelElement: 'removing Submodel Element',
+      },
+      confirmation: 'Are you sure you want to delete the {modelType} with the {identifierLabel} {identifier}?',
+      feedback: {
+        descriptorDeleteFailed: 'Failed to delete Submodel descriptor \'{id}\'.',
+        endpointResolutionFailed: 'Unable to resolve Submodel endpoint for deletion.',
+        synchronizationWarning: 'Submodel deleted with synchronization warning.',
+      },
+      identifier: {
+        directionIndex: 'direction/index',
+        id: 'ID',
+        idShort: 'IdShort',
+        listIndex: 'list index',
+        treeLocation: 'tree location',
+      },
+      title: 'Confirm Delete',
+    },
     aas: {
       field: {
         assetKind: 'Asset Kind',
@@ -141,6 +162,27 @@ export const en = {
         create: 'Create a new Submodel',
         edit: 'Edit Submodel',
       },
+    },
+    submodelConversion: {
+      action: {
+        convert: 'Convert to Instance',
+      },
+      confirmation: 'Convert {name} to an instance?',
+      description: 'This permanently removes all template qualifiers from the Submodel and every nested Submodel Element. Other qualifiers, identifiers, and content are preserved.',
+      feedback: {
+        conversionFailed: 'Failed to convert Submodel to an instance.',
+        convertedMany: 'Submodel converted to an instance. Removed {count} template qualifiers.',
+        convertedOne: 'Submodel converted to an instance. Removed {count} template qualifier.',
+        endpointUnavailable: 'The Submodel endpoint is unavailable. Reload the tree and try again.',
+        fetchFailed: 'The latest Submodel could not be fetched from the repository.',
+        invalidFetched: 'The fetched Submodel is invalid: {error}',
+        noLongerTemplate: 'Submodel \'{id}\' is no longer a template. No changes were written.',
+        refreshFailed: 'The Submodel was updated, but the selected node could not be refreshed. Reload the tree to display the latest data.',
+        refreshWarning: 'Submodel converted with refresh warning.',
+        updateFailed: 'Submodel \'{id}\' was not updated in the repository.',
+      },
+      selectedSubmodel: 'the selected Submodel',
+      title: 'Convert Submodel to Instance',
     },
     submodelElement: {
       form: {

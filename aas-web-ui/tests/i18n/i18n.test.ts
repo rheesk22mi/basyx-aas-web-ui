@@ -97,4 +97,14 @@ describe('global i18n', () => {
       .toBe('JSON으로 입력 Operation 변수 추가')
     expect(i18n.global.t('editor.jsonInsert.operationOwned.add')).toBe('Submodel Element 추가')
   })
+
+  it('provides Korean messages for common editor dialogs', () => {
+    setLocale('ko')
+
+    expect(i18n.global.t('editor.delete.title')).toBe('삭제 확인')
+    expect(i18n.global.t('editor.delete.identifier.listIndex')).toBe('목록 인덱스')
+    expect(i18n.global.t('editor.submodelConversion.title')).toBe('Submodel을 인스턴스로 변환')
+    expect(i18n.global.t('editor.submodelConversion.feedback.convertedMany', { count: 3 }))
+      .toBe('Submodel을 인스턴스로 변환하고 템플릿 한정자 3개를 제거했습니다.')
+  })
 })

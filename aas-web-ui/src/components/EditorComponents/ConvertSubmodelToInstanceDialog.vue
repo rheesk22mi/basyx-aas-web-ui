@@ -7,19 +7,18 @@ SPDX-License-Identifier: MIT
 <template>
   <v-dialog v-model="conversionDialog" max-width="560px" :persistent="conversionLoading">
     <v-sheet border rounded="lg">
-      <v-card-title class="bg-cardHeader">Convert Submodel to Instance</v-card-title>
+      <v-card-title class="bg-cardHeader">{{ t('editor.submodelConversion.title') }}</v-card-title>
       <v-divider />
 
       <v-card-text v-if="submodel" class="pb-0">
-        <p>
-          Convert
-          <span class="text-primary font-weight-bold">{{ submodelName }}</span>
-          to an instance?
-        </p>
+        <i18n-t keypath="editor.submodelConversion.confirmation" tag="p">
+          <template #name>
+            <span class="text-primary font-weight-bold">{{ submodelName }}</span>
+          </template>
+        </i18n-t>
 
         <p class="mt-3">
-          This permanently removes all template qualifiers from the Submodel and every nested
-          Submodel Element. Other qualifiers, identifiers, and content are preserved.
+          {{ t('editor.submodelConversion.description') }}
         </p>
       </v-card-text>
 
@@ -31,7 +30,7 @@ SPDX-License-Identifier: MIT
         <v-btn
           :disabled="conversionLoading"
           rounded="lg"
-          text="Cancel"
+          :text="t('common.action.cancel')"
           @click="conversionDialog = false"
         />
 
@@ -41,7 +40,7 @@ SPDX-License-Identifier: MIT
           :loading="conversionLoading"
           prepend-icon="mdi-swap-horizontal"
           rounded="lg"
-          text="Convert to Instance"
+          :text="t('editor.submodelConversion.action.convert')"
           variant="flat"
           @click="confirmConversion"
         />
@@ -52,6 +51,7 @@ SPDX-License-Identifier: MIT
 
 <script lang="ts" setup>
   import { types as aasTypes, jsonization } from '@aas-core-works/aas-core3.1-typescript'
+  import { useI18n } from 'vue-i18n'
   import { useRoute } from 'vue-router'
   import { useSMEHandling } from '@/composables/AAS/SMEHandling'
   import { useSMRepositoryClient } from '@/composables/Client/SMRepositoryClient'
@@ -69,6 +69,7 @@ SPDX-License-Identifier: MIT
   }>()
 
   const route = useRoute()
+  const { t } = useI18n({ useScope: 'global' })
 
   const {
     fetchSm,
@@ -83,7 +84,7 @@ SPDX-License-Identifier: MIT
   const conversionDialog = ref(props.modelValue)
   const conversionLoading = ref(false)
 
-  const submodelName = computed(() => props.submodel?.idShort || props.submodel?.id || 'the selected Submodel')
+  const submodelName = computed(() => props.submodel?.idShort || props.submodel?.id || t('editor.submodelConversion.selectedSubmodel'))
 
   watch(
     () => props.modelValue,
@@ -109,7 +110,7 @@ SPDX-License-Identifier: MIT
       path: typeof props.submodel?.path === 'string' ? props.submodel.path : '',
     }
     if (!target.id || !target.path) {
-      showConversionError('The Submodel endpoint is unavailable. Reload the tree and try again.')
+      showConversionError(t('editor.submodelConversion.feedback.endpointUnavailable'))
       return
     }
 
@@ -117,19 +118,19 @@ SPDX-License-Identifier: MIT
     try {
       const fetchedSubmodel = await fetchSm(target.path)
       if (!fetchedSubmodel || Object.keys(fetchedSubmodel).length === 0) {
-        showConversionError(requestFailureDetails('The latest Submodel could not be fetched from the repository.'))
+        showConversionError(requestFailureDetails(t('editor.submodelConversion.feedback.fetchFailed')))
         return
       }
 
       const submodelOrError = jsonization.submodelFromJsonable(fetchedSubmodel)
       if (submodelOrError.error !== null) {
-        showConversionError(`The fetched Submodel is invalid: ${submodelOrError.error.message}`)
+        showConversionError(t('editor.submodelConversion.feedback.invalidFetched', { error: submodelOrError.error.message }))
         return
       }
 
       const submodel = submodelOrError.mustValue()
       if (submodel.id !== target.id) {
-        showConversionError(requestFailureDetails('The latest Submodel could not be fetched from the repository.'))
+        showConversionError(requestFailureDetails(t('editor.submodelConversion.feedback.fetchFailed')))
         return
       }
       if (submodel.kind !== aasTypes.ModellingKind.Template) {
@@ -140,7 +141,7 @@ SPDX-License-Identifier: MIT
           timeout: 5000,
           color: 'info',
           btnColor: 'buttonText',
-          text: `Submodel '${submodel.id}' is no longer a template. No changes were written.`,
+          text: t('editor.submodelConversion.feedback.noLongerTemplate', { id: submodel.id }),
         })
         return
       }
@@ -148,7 +149,7 @@ SPDX-License-Identifier: MIT
       const removedQualifierCount = convertSubmodelTemplateToInstance(submodel)
       const updated = await putSubmodelAtPath(submodel, target.path, true)
       if (!updated) {
-        showConversionError(requestFailureDetails(`Submodel '${submodel.id}' was not updated in the repository.`))
+        showConversionError(requestFailureDetails(t('editor.submodelConversion.feedback.updateFailed', { id: submodel.id })))
         return
       }
 
@@ -161,8 +162,8 @@ SPDX-License-Identifier: MIT
           timeout: 8000,
           color: 'warning',
           btnColor: 'buttonText',
-          baseError: 'Submodel converted with refresh warning.',
-          extendedError: 'The Submodel was updated, but the selected node could not be refreshed. Reload the tree to display the latest data.',
+          baseError: t('editor.submodelConversion.feedback.refreshWarning'),
+          extendedError: t('editor.submodelConversion.feedback.refreshFailed'),
         })
         return
       }
@@ -172,7 +173,12 @@ SPDX-License-Identifier: MIT
         timeout: 5000,
         color: 'success',
         btnColor: 'buttonText',
-        text: `Submodel converted to an instance. Removed ${removedQualifierCount} template qualifier${removedQualifierCount === 1 ? '' : 's'}.`,
+        text: t(
+          removedQualifierCount === 1
+            ? 'editor.submodelConversion.feedback.convertedOne'
+            : 'editor.submodelConversion.feedback.convertedMany',
+          { count: removedQualifierCount },
+        ),
       })
     } catch (error) {
       showConversionError(error instanceof Error ? error.message : String(error))
@@ -222,7 +228,7 @@ SPDX-License-Identifier: MIT
       timeout: 8000,
       color: 'error',
       btnColor: 'buttonText',
-      baseError: 'Failed to convert Submodel to an instance.',
+      baseError: t('editor.submodelConversion.feedback.conversionFailed'),
       extendedError,
     })
   }

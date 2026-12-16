@@ -20,6 +20,7 @@ export const ko: GlobalMessageSchema = {
     action: {
       add: '추가',
       cancel: '취소',
+      delete: '삭제',
       generateIri: 'IRI 생성',
       next: '다음',
       retry: '다시 시도',
@@ -32,6 +33,26 @@ export const ko: GlobalMessageSchema = {
     },
   },
   editor: {
+    delete: {
+      action: {
+        removingSubmodel: 'Submodel 삭제',
+        removingSubmodelElement: 'Submodel Element 삭제',
+      },
+      confirmation: '{modelType}의 {identifierLabel} {identifier}을(를) 삭제하시겠습니까?',
+      feedback: {
+        descriptorDeleteFailed: 'Submodel Descriptor \'{id}\'을(를) 삭제하지 못했습니다.',
+        endpointResolutionFailed: '삭제할 Submodel의 엔드포인트를 확인할 수 없습니다.',
+        synchronizationWarning: 'Submodel은 삭제했지만 동기화 중 경고가 발생했습니다.',
+      },
+      identifier: {
+        directionIndex: '방향/인덱스',
+        id: 'ID',
+        idShort: 'IdShort',
+        listIndex: '목록 인덱스',
+        treeLocation: '트리 위치',
+      },
+      title: '삭제 확인',
+    },
     aas: {
       field: {
         assetKind: 'Asset 종류',
@@ -143,6 +164,27 @@ export const ko: GlobalMessageSchema = {
         create: '새 Submodel 생성',
         edit: 'Submodel 편집',
       },
+    },
+    submodelConversion: {
+      action: {
+        convert: '인스턴스로 변환',
+      },
+      confirmation: '{name}을(를) 인스턴스로 변환하시겠습니까?',
+      description: 'Submodel과 모든 하위 Submodel Element에서 템플릿 한정자를 영구적으로 제거합니다. 다른 한정자와 식별자 및 콘텐츠는 유지됩니다.',
+      feedback: {
+        conversionFailed: 'Submodel을 인스턴스로 변환하지 못했습니다.',
+        convertedMany: 'Submodel을 인스턴스로 변환하고 템플릿 한정자 {count}개를 제거했습니다.',
+        convertedOne: 'Submodel을 인스턴스로 변환하고 템플릿 한정자 {count}개를 제거했습니다.',
+        endpointUnavailable: 'Submodel 엔드포인트를 사용할 수 없습니다. 트리를 새로고침한 후 다시 시도하세요.',
+        fetchFailed: '저장소에서 최신 Submodel을 가져오지 못했습니다.',
+        invalidFetched: '가져온 Submodel이 올바르지 않습니다: {error}',
+        noLongerTemplate: 'Submodel \'{id}\'은(는) 더 이상 템플릿이 아닙니다. 변경 사항을 저장하지 않았습니다.',
+        refreshFailed: 'Submodel은 갱신했지만 선택한 노드를 새로고침하지 못했습니다. 최신 데이터를 표시하려면 트리를 새로고침하세요.',
+        refreshWarning: 'Submodel은 인스턴스로 변환했지만 새로고침 중 경고가 발생했습니다.',
+        updateFailed: '저장소의 Submodel \'{id}\'을(를) 갱신하지 못했습니다.',
+      },
+      selectedSubmodel: '선택한 Submodel',
+      title: 'Submodel을 인스턴스로 변환',
     },
     submodelElement: {
       form: {

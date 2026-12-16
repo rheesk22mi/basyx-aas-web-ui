@@ -4,8 +4,9 @@
 
 import { types as aasTypes, jsonization } from '@aas-core-works/aas-core3.1-typescript'
 import { flushPromises, mount } from '@vue/test-utils'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import ConvertSubmodelToInstanceDialog from '@/components/EditorComponents/ConvertSubmodelToInstanceDialog.vue'
+import { DEFAULT_LOCALE, i18n, setLocale } from '@/i18n'
 
 const mocks = vi.hoisted(() => ({
   fetchSm: vi.fn(),
@@ -111,6 +112,7 @@ function mountDialog () {
       },
     },
     global: {
+      plugins: [i18n],
       stubs: {
         'v-dialog': dialogStub,
         'v-sheet': sheetStub,
@@ -137,6 +139,10 @@ describe('ConvertSubmodelToInstanceDialog', () => {
     mocks.consumeFailureDetails.mockReturnValue(undefined)
   })
 
+  afterEach(() => {
+    setLocale(DEFAULT_LOCALE)
+  })
+
   it('uses the standard dialog surface, title, and button styling', () => {
     const wrapper = mountDialog()
     const sheet = wrapper.findComponent({ name: 'VSheet' })
@@ -156,6 +162,17 @@ describe('ConvertSubmodelToInstanceDialog', () => {
       rounded: 'lg',
       variant: 'flat',
     }))
+  })
+
+  it('renders the conversion dialog in Korean', () => {
+    setLocale('ko')
+    const wrapper = mountDialog()
+
+    expect(wrapper.text()).toContain('Submodel을 인스턴스로 변환')
+    expect(wrapper.text()).toContain('TemplateSubmodel을(를) 인스턴스로 변환하시겠습니까?')
+    expect(wrapper.text()).toContain('템플릿 한정자를 영구적으로 제거합니다')
+    expect(wrapper.text()).toContain('취소')
+    expect(wrapper.text()).toContain('인스턴스로 변환')
   })
 
   it('updates the complete converted Submodel with one PUT', async () => {

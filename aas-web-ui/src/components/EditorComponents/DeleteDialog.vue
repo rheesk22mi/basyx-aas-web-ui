@@ -7,24 +7,28 @@ SPDX-License-Identifier: MIT
 <template>
   <v-dialog v-model="deleteDialog" max-width="500px">
     <v-card>
-      <v-card-title> Confirm Delete </v-card-title>
+      <v-card-title>{{ t('editor.delete.title') }}</v-card-title>
       <v-divider />
 
       <v-card-text v-if="element" class="pb-0">
-        <span>Are you sure you want to delete the </span>
-        <span class="font-weight-bold">{{ element.modelType }}</span>
-        <span> with the</span>
-        {{ deleteIdentifierLabel }}
-        <span class="text-primary font-weight-bold">
-          {{ deleteIdentifier }}
-        </span>
+        <i18n-t keypath="editor.delete.confirmation" tag="span">
+          <template #modelType>
+            <span class="font-weight-bold">{{ element.modelType }}</span>
+          </template>
 
-        <span> ?</span>
+          <template #identifierLabel>
+            {{ deleteIdentifierLabel }}
+          </template>
+
+          <template #identifier>
+            <span class="text-primary font-weight-bold">{{ deleteIdentifier }}</span>
+          </template>
+        </i18n-t>
       </v-card-text>
 
       <v-card-actions>
         <v-spacer />
-        <v-btn @click="deleteDialog = false">Cancel</v-btn>
+        <v-btn @click="deleteDialog = false">{{ t('common.action.cancel') }}</v-btn>
 
         <v-btn
           color="error"
@@ -32,13 +36,14 @@ SPDX-License-Identifier: MIT
           prepend-icon="mdi-delete"
           variant="tonal"
           @click="confirmDelete"
-        >Delete</v-btn>
+        >{{ t('common.action.delete') }}</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
 </template>
 
 <script lang="ts" setup>
+  import { useI18n } from 'vue-i18n'
   import { useRoute, useRouter } from 'vue-router'
   import { useOperationTreeMutation } from '@/composables/AAS/OperationTreeMutation'
   import { useSMHandling } from '@/composables/AAS/SMHandling'
@@ -60,6 +65,7 @@ SPDX-License-Identifier: MIT
   const aasStore = useAASStore()
   const infrastructureStore = useInfrastructureStore()
   const navigationStore = useNavigationStore()
+  const { t } = useI18n({ useScope: 'global' })
 
   const router = useRouter()
   const route = useRoute()
@@ -98,19 +104,19 @@ SPDX-License-Identifier: MIT
     () => submodelRegistryActive.value && !submodelRepoHasRegistryIntegration.value,
   )
   const deleteIdentifierLabel = computed(() => {
-    if (props.element?.modelType === 'Submodel') return 'id'
-    if (props.element?.idShort) return 'idShort'
-    if (props.element?.isDirectOperationVariable) return 'direction/index'
-    if (props.element?.listIndex !== undefined) return 'list index'
-    return 'tree location'
+    if (props.element?.modelType === 'Submodel') return t('editor.delete.identifier.id')
+    if (props.element?.idShort) return t('editor.delete.identifier.idShort')
+    if (props.element?.isDirectOperationVariable) return t('editor.delete.identifier.directionIndex')
+    if (props.element?.listIndex !== undefined) return t('editor.delete.identifier.listIndex')
+    return t('editor.delete.identifier.treeLocation')
   })
   const deleteIdentifier = computed(() => {
     if (props.element?.modelType === 'Submodel') return props.element.id
     if (props.element?.idShort) return props.element.idShort
     if (props.element?.isDirectOperationVariable) {
-      let direction = 'Input'
-      if (props.element.operationVariableDirection === 'inoutputVariables') direction = 'In/Out'
-      if (props.element.operationVariableDirection === 'outputVariables') direction = 'Output'
+      let direction = t('editor.jsonInsert.direction.input')
+      if (props.element.operationVariableDirection === 'inoutputVariables') direction = t('editor.jsonInsert.direction.inoutput')
+      if (props.element.operationVariableDirection === 'outputVariables') direction = t('editor.jsonInsert.direction.output')
       return `${direction} [${props.element.operationVariableIndex}]`
     }
     if (props.element?.listIndex !== undefined) return `[${props.element.listIndex}]`
@@ -156,7 +162,7 @@ SPDX-License-Identifier: MIT
           timeout: 6000,
           color: 'error',
           btnColor: 'buttonText',
-          text: 'Unable to resolve Submodel endpoint for deletion.',
+          text: t('editor.delete.feedback.endpointResolutionFailed'),
         })
         deleteLoading.value = false
         return
@@ -164,7 +170,7 @@ SPDX-License-Identifier: MIT
 
       try {
         // delete the submodel
-        const submodelDeleteResponse = await deleteRequest(smEndpoint, new Headers(), 'removing Submodel', false)
+        const submodelDeleteResponse = await deleteRequest(smEndpoint, new Headers(), t('editor.delete.action.removingSubmodel'), false)
         if (!submodelDeleteResponse?.success) {
           deleteLoading.value = false
           return
@@ -189,8 +195,8 @@ SPDX-License-Identifier: MIT
               timeout: 6000,
               color: 'warning',
               btnColor: 'buttonText',
-              baseError: 'Submodel deleted with synchronization warning.',
-              extendedError: `Failed to delete Submodel descriptor '${props.element.id}'.`,
+              baseError: t('editor.delete.feedback.synchronizationWarning'),
+              extendedError: t('editor.delete.feedback.descriptorDeleteFailed', { id: props.element.id }),
             })
           }
         }
@@ -225,7 +231,7 @@ SPDX-License-Identifier: MIT
     } else {
       // delete Submodel Element
       try {
-        const submodelElementDeleteResponse = await deleteRequest(props.element.path, new Headers(), 'removing Submodel Element', false)
+        const submodelElementDeleteResponse = await deleteRequest(props.element.path, new Headers(), t('editor.delete.action.removingSubmodelElement'), false)
         if (!submodelElementDeleteResponse?.success) {
           deleteLoading.value = false
           return
