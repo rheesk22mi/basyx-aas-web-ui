@@ -6,7 +6,7 @@ SPDX-License-Identifier: MIT
 
 <template>
   <v-container class="px-2 pt-2 pb-0">
-    <v-list-subheader>Theme</v-list-subheader>
+    <v-list-subheader>{{ t('navigation.theme.title') }}</v-list-subheader>
 
     <v-list-item class="px-0">
       <!-- Button toggle to switch theme -->
@@ -18,17 +18,17 @@ SPDX-License-Identifier: MIT
         variant="outlined"
       >
         <v-btn value="system" @click="toggleTheme">
-          <span>System</span>
+          <span>{{ t('navigation.theme.system') }}</span>
           <v-icon class="ml-2">mdi-desktop-tower-monitor</v-icon>
         </v-btn>
 
         <v-btn value="light" @click="toggleTheme">
-          <span>Light</span>
+          <span>{{ t('navigation.theme.light') }}</span>
           <v-icon class="ml-2">mdi-white-balance-sunny</v-icon>
         </v-btn>
 
         <v-btn value="dark" @click="toggleTheme">
-          <span>Dark</span>
+          <span>{{ t('navigation.theme.dark') }}</span>
           <v-icon class="ml-2">mdi-weather-night</v-icon>
         </v-btn>
       </v-btn-toggle>
@@ -37,9 +37,11 @@ SPDX-License-Identifier: MIT
 </template>
 
 <script lang="ts" setup>
+  import { useI18n } from 'vue-i18n'
   import { useTheme } from 'vuetify'
 
   const theme = useTheme()
+  const { t } = useI18n({ useScope: 'global' })
 
   const themeOption = ref('system') // Variable to store the current Theme option: 'system', 'light' or 'dark
   const dark = ref(false) // Variable reflecting the current Theme

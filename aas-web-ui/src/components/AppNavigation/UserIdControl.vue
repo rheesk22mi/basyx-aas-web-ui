@@ -10,25 +10,25 @@ SPDX-License-Identifier: MIT
       <v-icon color="medium-emphasis" icon="mdi-identifier" size="small" />
     </template>
 
-    <v-list-item-title class="text-body-2">User ID</v-list-item-title>
+    <v-list-item-title class="text-body-2">{{ t('navigation.userId.title') }}</v-list-item-title>
 
     <template #append>
       <v-btn
         :aria-expanded="shown"
-        :aria-label="shown ? 'Hide user ID' : 'Show user ID'"
+        :aria-label="shown ? t('navigation.userId.hide') : t('navigation.userId.show')"
         :icon="shown ? 'mdi-eye-off-outline' : 'mdi-eye-outline'"
         size="x-small"
-        :title="shown ? 'Hide user ID' : 'Show user ID'"
+        :title="shown ? t('navigation.userId.hide') : t('navigation.userId.show')"
         variant="text"
         @click="shown = !shown"
       />
 
       <v-btn
-        aria-label="Copy user ID"
+        :aria-label="t('navigation.userId.copy')"
         :icon="copied ? 'mdi-check' : 'mdi-content-copy'"
         :loading="copying"
         size="x-small"
-        title="Copy user ID"
+        :title="t('navigation.userId.copy')"
         variant="text"
         @click="copy"
       />
@@ -42,6 +42,9 @@ SPDX-License-Identifier: MIT
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
+
+  const { t } = useI18n({ useScope: 'global' })
   const props = defineProps<{ userId: string }>()
   const shown = ref(false)
   const copied = ref(false)
@@ -62,10 +65,10 @@ SPDX-License-Identifier: MIT
       await navigator.clipboard.writeText(id)
       if (props.userId === id) {
         copied.value = true
-        message.value = 'User ID copied.'
+        message.value = t('navigation.userId.copied')
       }
     } catch {
-      if (props.userId === id) message.value = 'Could not copy. Show the user ID to copy it manually.'
+      if (props.userId === id) message.value = t('navigation.userId.copyFailed')
     } finally {
       copying.value = false
     }

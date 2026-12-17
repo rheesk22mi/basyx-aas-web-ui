@@ -10,18 +10,18 @@ SPDX-License-Identifier: MIT
       <v-btn
         v-if="isAuthEnabled"
         v-bind="menuProps"
-        aria-label="User menu"
+        :aria-label="t('navigation.user.menu')"
         :icon="hasAuthenticationCredentials ? 'mdi-account-lock' : 'mdi-lock-remove'"
         size="small"
         variant="tonal"
       />
 
-      <v-tooltip v-else location="bottom" text="Authorization Status">
+      <v-tooltip v-else location="bottom" :text="t('navigation.user.authorizationStatus')">
         <template #activator="{ props: tooltipProps }">
           <v-icon v-bind="tooltipProps" class="mx-3">mdi-lock-off</v-icon>
         </template>
 
-        <span>Authentication disabled</span>
+        <span>{{ t('navigation.user.status.disabled') }}</span>
       </v-tooltip>
     </template>
 
@@ -66,7 +66,7 @@ SPDX-License-Identifier: MIT
             append-icon="mdi-logout"
 
             color="primary"
-            text="Logout"
+            :text="t('navigation.user.action.logout')"
             @click="logout"
           />
 
@@ -75,7 +75,7 @@ SPDX-License-Identifier: MIT
             append-icon="mdi-login"
 
             color="primary"
-            text="Login"
+            :text="t('navigation.user.action.login')"
             @click="login"
           />
         </template>
@@ -85,6 +85,7 @@ SPDX-License-Identifier: MIT
 </template>
 
 <script lang="ts" setup>
+  import { useI18n } from 'vue-i18n'
   import { useRouter } from 'vue-router'
   import { useCurrentPrincipal } from '@/composables/Auth/CurrentPrincipal'
   import { useAuth } from '@/composables/Auth/useAuth'
@@ -96,6 +97,7 @@ SPDX-License-Identifier: MIT
   const envStore = useEnvStore()
   const infrastructureStore = useInfrastructureStore()
   const router = useRouter()
+  const { t } = useI18n({ useScope: 'global' })
 
   const { login: performLogin, logout: performLogout } = useAuth(router)
   const { currentPrincipal } = useCurrentPrincipal()
@@ -115,25 +117,25 @@ SPDX-License-Identifier: MIT
 
   const authStatus = computed(() => {
     const infra = currentInfrastructure.value
-    if (!infra) return 'Not Authenticated'
+    if (!infra) return t('navigation.user.status.notAuthenticated')
 
     if (!infra.auth || infra.auth.securityType === 'No Authentication') {
-      return 'Authentication disabled'
+      return t('navigation.user.status.disabled')
     }
 
     if (!hasAuthenticationCredentials.value) {
-      return 'Not Authenticated'
+      return t('navigation.user.status.notAuthenticated')
     }
 
     if (infra.auth.securityType === 'Basic Authentication') {
-      return 'Basic Authentication active'
+      return t('navigation.user.status.basicActive')
     }
 
     if (infra.auth.securityType === 'Bearer Token') {
-      return 'Bearer Token active'
+      return t('navigation.user.status.bearerActive')
     }
 
-    return 'Authenticated'
+    return t('navigation.user.status.authenticated')
   })
 
   const authStatusIcon = computed(() => {

@@ -94,6 +94,17 @@ describe('global i18n', () => {
       .toBe('OAuth2 제공자로 로그인')
   })
 
+  it('provides Korean messages for general navigation', () => {
+    setLocale('ko')
+
+    expect(i18n.global.t('navigation.mainMenu.aasViewer.title')).toBe('AAS 뷰어')
+    expect(i18n.global.t('navigation.autoSync.title')).toBe('자동 동기화')
+    expect(i18n.global.t('navigation.theme.system')).toBe('시스템')
+    expect(i18n.global.t('navigation.user.status.notAuthenticated')).toBe('인증되지 않음')
+    expect(i18n.global.t('navigation.userId.copyFailed'))
+      .toBe('복사하지 못했습니다. 사용자 ID를 표시한 후 직접 복사하세요.')
+  })
+
   it('provides Korean messages for the AAS editor form', () => {
     setLocale('ko')
 

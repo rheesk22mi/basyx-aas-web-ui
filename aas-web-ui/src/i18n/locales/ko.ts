@@ -465,6 +465,13 @@ export const ko: GlobalMessageSchema = {
       privacyPolicy: '개인정보 처리방침',
       settings: '설정',
     },
+    autoSync: {
+      intervalWarning: '동기화 간격을 줄일 때 주의하세요!',
+      requestWarning: '간격이 짧을수록 요청이 더 많이 발생합니다.',
+      selectedDataHint: '선택한 AAS와 SM/SME(CD 포함)를 동기화합니다',
+      title: '자동 동기화',
+      unsyncedHint: 'SM 목록/트리와 시각화는 동기화되지 않습니다!',
+    },
     commandPalette: {
       closeHint: '닫기',
       search: '검색...',
@@ -687,6 +694,38 @@ export const ko: GlobalMessageSchema = {
         trustedOrigin: '경로, 쿼리 또는 프래그먼트 없이 한 줄에 HTTP(S) 출처 하나를 입력하세요.',
       },
     },
+    mainMenu: {
+      aasEditor: {
+        subtitle: 'Asset Administration Shell 편집',
+        title: 'AAS 편집기',
+      },
+      aasViewer: {
+        subtitle: 'Asset Administration Shell 조회',
+        title: 'AAS 뷰어',
+      },
+      aasVisualizations: {
+        subtitle: 'Asset Administration Shell의 Submodel 시각화 조회',
+        title: 'AAS SM 시각화',
+      },
+      getStarted: '시작하기',
+      submodelEditor: {
+        subtitle: 'Submodel 편집',
+        title: 'SM 편집기',
+      },
+      submodelViewer: {
+        subtitle: 'Submodel 조회',
+        title: 'SM 뷰어',
+      },
+      tab: {
+        aas: 'AAS',
+        modules: '모듈',
+        submodel: 'Submodel',
+      },
+      visualization: {
+        subtitle: 'Submodel/Submodel Element 시각화',
+        title: '시각화',
+      },
+    },
     qrScanner: {
       action: {
         flashlightOff: '플래시 끄기',
@@ -716,6 +755,41 @@ export const ko: GlobalMessageSchema = {
         lookingUpAas: 'AAS 조회 중...',
       },
       title: 'QR 코드 스캔',
+    },
+    settingsMenu: {
+      version: '버전',
+    },
+    statusCheck: {
+      title: 'AAS 상태 확인',
+    },
+    theme: {
+      dark: '다크',
+      light: '라이트',
+      system: '시스템',
+      title: '테마',
+    },
+    user: {
+      action: {
+        login: '로그인',
+        logout: '로그아웃',
+      },
+      authorizationStatus: '인증 상태',
+      menu: '사용자 메뉴',
+      status: {
+        authenticated: '인증됨',
+        basicActive: '기본 인증 활성화',
+        bearerActive: 'Bearer 토큰 활성화',
+        disabled: '인증 비활성화',
+        notAuthenticated: '인증되지 않음',
+      },
+    },
+    userId: {
+      copied: '사용자 ID를 복사했습니다.',
+      copy: '사용자 ID 복사',
+      copyFailed: '복사하지 못했습니다. 사용자 ID를 표시한 후 직접 복사하세요.',
+      hide: '사용자 ID 숨기기',
+      show: '사용자 ID 표시',
+      title: '사용자 ID',
     },
   },
   settings: {

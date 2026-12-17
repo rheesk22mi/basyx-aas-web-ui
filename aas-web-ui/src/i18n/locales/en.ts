@@ -463,6 +463,13 @@ export const en = {
       privacyPolicy: 'Privacy policy',
       settings: 'Settings',
     },
+    autoSync: {
+      intervalWarning: 'Be careful decreasing the time!',
+      requestWarning: 'A smaller time means more requests.',
+      selectedDataHint: 'Selected AAS & SM/SME (incl. CDs) are synced',
+      title: 'Auto Sync',
+      unsyncedHint: 'SM list/tree & Visualization are not synced!',
+    },
     commandPalette: {
       closeHint: 'to close',
       search: 'Search...',
@@ -685,6 +692,38 @@ export const en = {
         trustedOrigin: 'Enter one HTTP(S) origin per line, without a path, query, or fragment.',
       },
     },
+    mainMenu: {
+      aasEditor: {
+        subtitle: 'Edit Asset Administration Shells',
+        title: 'AAS Editor',
+      },
+      aasViewer: {
+        subtitle: 'View Asset Administration Shells',
+        title: 'AAS Viewer',
+      },
+      aasVisualizations: {
+        subtitle: 'View Submodel Visualizations of Asset Administration Shells',
+        title: 'AAS SM Visualizations',
+      },
+      getStarted: 'Get Started',
+      submodelEditor: {
+        subtitle: 'Edit Submodels',
+        title: 'SM Editor',
+      },
+      submodelViewer: {
+        subtitle: 'View Submodels',
+        title: 'SM Viewer',
+      },
+      tab: {
+        aas: 'AAS',
+        modules: 'Modules',
+        submodel: 'Submodel',
+      },
+      visualization: {
+        subtitle: 'Visualize Submodels/Submodel Elements',
+        title: 'Visualization',
+      },
+    },
     qrScanner: {
       action: {
         flashlightOff: 'Turn Off Flashlight',
@@ -714,6 +753,41 @@ export const en = {
         lookingUpAas: 'Looking up AAS...',
       },
       title: 'Scan QR Code',
+    },
+    settingsMenu: {
+      version: 'Version',
+    },
+    statusCheck: {
+      title: 'AAS Status Checks',
+    },
+    theme: {
+      dark: 'Dark',
+      light: 'Light',
+      system: 'System',
+      title: 'Theme',
+    },
+    user: {
+      action: {
+        login: 'Login',
+        logout: 'Logout',
+      },
+      authorizationStatus: 'Authorization Status',
+      menu: 'User menu',
+      status: {
+        authenticated: 'Authenticated',
+        basicActive: 'Basic Authentication active',
+        bearerActive: 'Bearer Token active',
+        disabled: 'Authentication disabled',
+        notAuthenticated: 'Not Authenticated',
+      },
+    },
+    userId: {
+      copied: 'User ID copied.',
+      copy: 'Copy user ID',
+      copyFailed: 'Could not copy. Show the user ID to copy it manually.',
+      hide: 'Hide user ID',
+      show: 'Show user ID',
+      title: 'User ID',
     },
   },
   settings: {

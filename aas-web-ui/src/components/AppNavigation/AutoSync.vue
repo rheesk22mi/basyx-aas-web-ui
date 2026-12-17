@@ -36,7 +36,7 @@ SPDX-License-Identifier: MIT
             class="mx-3"
             color="primary"
             hide-details
-            label="Auto Sync"
+            :label="t('navigation.autoSync.title')"
             @change="updateAutoSync()"
           >
             <template #append>
@@ -47,14 +47,14 @@ SPDX-License-Identifier: MIT
         <!-- Hint -->
         <v-list-item class="py-0 mt-n5">
           <v-list-item-subtitle class="ml-1">
-            {{ 'Selected AAS & SM/SME (incl. CDs) are synced' }}
+            {{ t('navigation.autoSync.selectedDataHint') }}
           </v-list-item-subtitle>
 
           <v-list-item-subtitle class="ml-1">
             <!-- TODO Auto-Sync feature for ComponentVisualization -->
             <!-- TODO Auto-Sync feature for Submodel list/tree -->
             <!-- TODO Add checkboxes for AAS, SM/SME, CD to control which data should be auto-synced -->
-            {{ 'SM list/tree & Visualization are not synced!' }}
+            {{ t('navigation.autoSync.unsyncedHint') }}
           </v-list-item-subtitle>
         </v-list-item>
         <!-- Input Field to set the sync-interval -->
@@ -78,10 +78,10 @@ SPDX-License-Identifier: MIT
         </v-list-item>
         <!-- Hint -->
         <v-list-item class="py-0 mt-n2">
-          <v-list-item-subtitle class="ml-1">{{ 'Be careful decreasing the time!' }}</v-list-item-subtitle>
+          <v-list-item-subtitle class="ml-1">{{ t('navigation.autoSync.intervalWarning') }}</v-list-item-subtitle>
 
           <v-list-item-subtitle class="ml-1">{{
-            'A smaller time means more requests.'
+            t('navigation.autoSync.requestWarning')
           }}</v-list-item-subtitle>
         </v-list-item>
 
@@ -96,10 +96,12 @@ SPDX-License-Identifier: MIT
 </template>
 
 <script lang="ts" setup>
+  import { useI18n } from 'vue-i18n'
   import { useNavigationStore } from '@/store/NavigationStore'
 
   // Stores
   const navigationStore = useNavigationStore()
+  const { t } = useI18n({ useScope: 'global' })
 
   // Computed properties
   const isMobile = computed(() => navigationStore.getIsMobile)

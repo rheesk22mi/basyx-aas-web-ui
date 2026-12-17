@@ -22,18 +22,18 @@ SPDX-License-Identifier: MIT
         >
           <template v-if="smViewerEditor || filteredAndOrderedModuleRoutes.length > 0">
             <v-tabs v-model="currentTab" color="primary" grow>
-              <v-tab text="AAS" value="aas" />
+              <v-tab :text="t('navigation.mainMenu.tab.aas')" value="aas" />
 
               <v-divider vertical />
 
-              <v-tab v-if="smViewerEditor" text="Submodel" value="submodel" />
+              <v-tab v-if="smViewerEditor" :text="t('navigation.mainMenu.tab.submodel')" value="submodel" />
 
               <v-divider vertical />
 
               <v-tab
                 v-if="filteredAndOrderedModuleRoutes.length > 0"
 
-                text="Modules"
+                :text="t('navigation.mainMenu.tab.modules')"
                 value="modules"
               />
             </v-tabs>
@@ -48,8 +48,8 @@ SPDX-License-Identifier: MIT
               :border="isActiveRoutePath('/aasviewer')"
               class="py-2"
               nav
-              subtitle="View Asset Administration Shells"
-              title="AAS Viewer"
+              :subtitle="t('navigation.mainMenu.aasViewer.subtitle')"
+              :title="t('navigation.mainMenu.aasViewer.title')"
               :to="isActiveRoutePath('/aasviewer') ? '' : { path: '/aasviewer', query: route.query }"
               @click="closeMenu"
             >
@@ -66,8 +66,8 @@ SPDX-License-Identifier: MIT
               :border="isActiveRoutePath('/aaseditor')"
               class="mt-3 py-2"
               nav
-              subtitle="Edit Asset Administration Shells"
-              title="AAS Editor"
+              :subtitle="t('navigation.mainMenu.aasEditor.subtitle')"
+              :title="t('navigation.mainMenu.aasEditor.title')"
               :to="isActiveRoutePath('/aaseditor') ? '' : { path: '/aaseditor', query: route.query }"
               @click="closeMenu"
             >
@@ -84,8 +84,8 @@ SPDX-License-Identifier: MIT
               :border="isActiveRoutePath('/aassmviewer')"
               class="mt-3 py-2"
               nav
-              subtitle="View Submodel Visualizations of Asset Administration Shells"
-              title="AAS SM Visualizations"
+              :subtitle="t('navigation.mainMenu.aasVisualizations.subtitle')"
+              :title="t('navigation.mainMenu.aasVisualizations.title')"
               :to="isActiveRoutePath('/aassmviewer') ? '' : { path: '/aassmviewer', query: route.query }"
               @click="closeMenu"
             >
@@ -102,8 +102,8 @@ SPDX-License-Identifier: MIT
               :border="isActiveRoutePath('/smviewer')"
               class="py-2"
               nav
-              subtitle="View Submodels"
-              title="SM Viewer"
+              :subtitle="t('navigation.mainMenu.submodelViewer.subtitle')"
+              :title="t('navigation.mainMenu.submodelViewer.title')"
               :to="isActiveRoutePath('/smviewer') ? '' : { path: '/smviewer', query: route.query }"
               @click="closeMenu"
             >
@@ -120,8 +120,8 @@ SPDX-License-Identifier: MIT
               :border="isActiveRoutePath('/smeditor')"
               class="mt-3 py-2"
               nav
-              subtitle="Edit Submodels"
-              title="SM Editor"
+              :subtitle="t('navigation.mainMenu.submodelEditor.subtitle')"
+              :title="t('navigation.mainMenu.submodelEditor.title')"
               :to="isActiveRoutePath('/smeditor') ? '' : { path: '/smeditor', query: route.query }"
               @click="closeMenu"
             >
@@ -138,8 +138,8 @@ SPDX-License-Identifier: MIT
               :border="isActiveRoutePath('/visu')"
               class="mt-3 py-2"
               nav
-              subtitle="Visualize Submodels/Submodel Elements"
-              title="Visualization"
+              :subtitle="t('navigation.mainMenu.visualization.subtitle')"
+              :title="t('navigation.mainMenu.visualization.title')"
               :to="isActiveRoutePath('/visu') ? '' : { path: '/visu', query: route.query }"
               @click="closeMenu"
             >
@@ -192,7 +192,7 @@ SPDX-License-Identifier: MIT
         <v-btn
 
           color="primary"
-          text="About"
+          :text="t('navigation.app.about')"
           :to="isActiveRoutePath('/about') ? '' : '/about'"
           @click="closeMenu"
         />
@@ -204,7 +204,7 @@ SPDX-License-Identifier: MIT
           color="primary"
           href="https://basyx.org"
           target="_blank"
-          text="Get Started"
+          :text="t('navigation.mainMenu.getStarted')"
         />
 
         <v-spacer />
@@ -218,6 +218,7 @@ SPDX-License-Identifier: MIT
 <script lang="ts" setup>
   import type { ModuleNavigationRoute } from '@/types/Application'
   import type { ComponentPublicInstance, Ref } from 'vue'
+  import { useI18n } from 'vue-i18n'
   import { useRoute } from 'vue-router'
   import { useModuleHandling } from '@/composables/ModuleHandling'
   import { useAASStore } from '@/store/AASDataStore'
@@ -230,6 +231,7 @@ SPDX-License-Identifier: MIT
 
   // Vue Router
   const route = useRoute()
+  const { t } = useI18n({ useScope: 'global' })
 
   // Stores
   const aasStore = useAASStore()

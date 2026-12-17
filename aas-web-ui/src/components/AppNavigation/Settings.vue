@@ -9,7 +9,7 @@ SPDX-License-Identifier: MIT
     <template #activator="{ props }">
       <v-btn
         v-bind="props"
-        aria-label="Settings"
+        :aria-label="t('navigation.app.settings')"
         icon
         size="small"
         style="padding-right: 28px; padding-left: 28px"
@@ -39,7 +39,7 @@ SPDX-License-Identifier: MIT
 
         <v-list-item class="py-0" density="compact" nav>
           <v-list-item-title class="text-body-small opacity-60 pb-0">
-            <span>Version: </span>
+            <span>{{ t('navigation.settingsMenu.version') }}: </span>
 
             <span v-if="versionDisplay.showVersion" class="font-weight-medium">
               {{ versionDisplay.versionText }}
@@ -58,10 +58,12 @@ SPDX-License-Identifier: MIT
 </template>
 
 <script lang="ts" setup>
+  import { useI18n } from 'vue-i18n'
   import { useNavigationStore } from '@/store/NavigationStore'
   import { getVersionDisplay } from '@/version'
 
   const navigationStore = useNavigationStore()
+  const { t } = useI18n({ useScope: 'global' })
 
   const infrastructureMenu = ref(false) // Variable to show the Infrastructure Menu
   const infrastructureManagementDialog = ref(false) // Variable to show the Infrastructure Management Dialog

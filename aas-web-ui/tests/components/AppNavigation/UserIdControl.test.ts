@@ -5,14 +5,18 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import UserIdControl from '@/components/AppNavigation/UserIdControl.vue'
+import { i18n } from '@/i18n'
 
 const writeText = vi.fn()
-const global = { stubs: {
-  VBtn: { template: '<button><slot /></button>' },
-  VListItem: { template: '<div><slot name="prepend" /><slot /><slot name="append" /></div>' },
-  VListItemTitle: { template: '<span><slot /></span>' },
-  VIcon: true,
-} }
+const global = {
+  plugins: [i18n],
+  stubs: {
+    VBtn: { template: '<button><slot /></button>' },
+    VListItem: { template: '<div><slot name="prepend" /><slot /><slot name="append" /></div>' },
+    VListItemTitle: { template: '<span><slot /></span>' },
+    VIcon: true,
+  },
+}
 
 describe('User ID control', () => {
   beforeEach(() => {

@@ -15,7 +15,7 @@ SPDX-License-Identifier: MIT
       class="mx-3"
       color="primary"
       hide-details
-      label="AAS Status Checks"
+      :label="t('navigation.statusCheck.title')"
       @change="updateStatusCheck()"
     >
       <template #append>
@@ -45,10 +45,12 @@ SPDX-License-Identifier: MIT
 </template>
 
 <script lang="ts" setup>
+  import { useI18n } from 'vue-i18n'
   import { useNavigationStore } from '@/store/NavigationStore'
 
   // Stores
   const navigationStore = useNavigationStore()
+  const { t } = useI18n({ useScope: 'global' })
 
   // Computed Properties
   const statusCheck = computed(() => navigationStore.getStatusCheck)
