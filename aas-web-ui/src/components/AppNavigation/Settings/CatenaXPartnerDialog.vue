@@ -7,7 +7,7 @@ SPDX-License-Identifier: MIT
 <template>
   <v-dialog v-model="dialogOpen" max-width="640" persistent>
     <v-card rounded="lg">
-      <v-card-title>{{ title }}</v-card-title>
+      <v-card-title>{{ dialogTitle }}</v-card-title>
       <v-divider />
 
       <v-card-text class="pt-4">
@@ -17,8 +17,8 @@ SPDX-License-Identifier: MIT
             autocomplete="organization"
             bg-color="surface-light"
             density="compact"
-            label="Display name (optional)"
-            placeholder="Defaults to the counterparty ID"
+            :label="t('navigation.infrastructureManagement.catenaX.partnerDialog.field.displayName')"
+            :placeholder="t('navigation.infrastructureManagement.catenaX.partnerDialog.placeholder.displayName')"
             variant="outlined"
           />
 
@@ -27,7 +27,7 @@ SPDX-License-Identifier: MIT
             autocomplete="off"
             bg-color="surface-light"
             density="compact"
-            label="Counterparty ID"
+            :label="t('navigation.infrastructureManagement.catenaX.partnerDialog.field.counterPartyId')"
             :rules="[requiredRule]"
             variant="outlined"
           />
@@ -38,8 +38,8 @@ SPDX-License-Identifier: MIT
             bg-color="surface-light"
             density="compact"
             :error-messages="duplicateError"
-            hint="HTTP addresses require the server-side insecure-address option."
-            label="Counterparty DSP Address"
+            :hint="t('navigation.infrastructureManagement.catenaX.partnerDialog.hint.address')"
+            :label="t('navigation.infrastructureManagement.catenaX.partnerDialog.field.dspAddress')"
             persistent-hint
             placeholder="https://partner.example/api/v1/dsp"
             :rules="[requiredRule, addressRule]"
@@ -51,7 +51,7 @@ SPDX-License-Identifier: MIT
             v-model="useAsDefault"
             color="primary"
             hide-details
-            label="Use as default partner"
+            :label="t('navigation.infrastructureManagement.catenaX.partnerDialog.field.useAsDefault')"
           />
         </v-form>
       </v-card-text>
@@ -60,12 +60,12 @@ SPDX-License-Identifier: MIT
 
       <v-card-actions>
         <v-spacer />
-        <v-btn text="Cancel" @click="close" />
+        <v-btn :text="t('common.action.cancel')" @click="close" />
 
         <v-btn
           class="text-buttonText"
           color="primary"
-          text="Save partner"
+          :text="t('navigation.infrastructureManagement.catenaX.partnerDialog.action.save')"
           variant="flat"
           @click="savePartner"
         />
@@ -76,6 +76,7 @@ SPDX-License-Identifier: MIT
 
 <script lang="ts" setup>
   import type { CatenaXPartner } from '@/types/Infrastructure'
+  import { useI18n } from 'vue-i18n'
   import {
     createCatenaXPartnerId,
     getCatenaXPartnerKey,
@@ -94,8 +95,9 @@ SPDX-License-Identifier: MIT
     defaultPartnerId: '',
     existingPartners: () => [],
     partner: null,
-    title: 'Add business partner',
   })
+
+  const { t } = useI18n({ useScope: 'global' })
 
   const emit = defineEmits<{
     'save': [partner: CatenaXPartner, useAsDefault: boolean]
@@ -110,6 +112,7 @@ SPDX-License-Identifier: MIT
   const useAsDefault = ref(false)
 
   const dialogOpen = ref(false)
+  const dialogTitle = computed(() => props.title || t('navigation.infrastructureManagement.catenaX.partnerDialog.title'))
 
   watch(
     () => props.modelValue,
@@ -134,9 +137,14 @@ SPDX-License-Identifier: MIT
     }
   })
 
-  const requiredRule = (value: string): boolean | string => value.trim() !== '' || 'This field is required.'
+  function requiredRule (value: string): boolean | string {
+    return value.trim() !== ''
+      || t('navigation.infrastructureManagement.catenaX.partnerDialog.validation.required')
+  }
+
   function addressRule (value: string): boolean | string {
-    return isValidCatenaXPartnerAddress(value) || 'Enter an absolute HTTP or HTTPS URL.'
+    return isValidCatenaXPartnerAddress(value)
+      || t('navigation.infrastructureManagement.catenaX.partnerDialog.validation.address')
   }
 
   function close (): void {
@@ -160,7 +168,7 @@ SPDX-License-Identifier: MIT
       partner.id !== props.partner?.id && getCatenaXPartnerKey(partner) === candidateKey,
     )
     if (duplicate) {
-      duplicateError.value = 'This counterparty and DSP address are already configured.'
+      duplicateError.value = t('navigation.infrastructureManagement.catenaX.partnerDialog.validation.duplicate')
       return
     }
 

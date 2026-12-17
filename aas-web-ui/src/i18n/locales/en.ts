@@ -546,6 +546,29 @@ export const en = {
           proxyId: 'EDC Proxy ID',
           storageNotice: 'Partner details are stored in this browser. Management API credentials and the allowed DSP address list remain server-side.',
         },
+        partnerDialog: {
+          action: {
+            save: 'Save partner',
+          },
+          field: {
+            counterPartyId: 'Counterparty ID',
+            displayName: 'Display name (optional)',
+            dspAddress: 'Counterparty DSP Address',
+            useAsDefault: 'Use as default partner',
+          },
+          hint: {
+            address: 'HTTP addresses require the server-side insecure-address option.',
+          },
+          placeholder: {
+            displayName: 'Defaults to the counterparty ID',
+          },
+          title: 'Add business partner',
+          validation: {
+            address: 'Enter an absolute HTTP or HTTPS URL.',
+            duplicate: 'This counterparty and DSP address are already configured.',
+            required: 'This field is required.',
+          },
+        },
       },
       delete: {
         confirmation: 'Are you sure you want to delete the infrastructure "{name}"?',

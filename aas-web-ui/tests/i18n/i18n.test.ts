@@ -68,6 +68,19 @@ describe('global i18n', () => {
     expect(i18n.global.t('navigation.infrastructureManagement.validation.required')).toBe('필수 입력 항목입니다')
   })
 
+  it('provides Korean messages for Catena-X partner settings', () => {
+    setLocale('ko')
+
+    expect(i18n.global.t('navigation.infrastructureManagement.catenaX.edcConfig.partnersTitle'))
+      .toBe('비즈니스 파트너')
+    expect(i18n.global.t('navigation.infrastructureManagement.catenaX.edcConfig.action.addPartner'))
+      .toBe('비즈니스 파트너 추가')
+    expect(i18n.global.t('navigation.infrastructureManagement.catenaX.partnerDialog.field.dspAddress'))
+      .toBe('Counterparty DSP 주소')
+    expect(i18n.global.t('navigation.infrastructureManagement.catenaX.partnerDialog.validation.duplicate'))
+      .toBe('이 Counterparty와 DSP 주소는 이미 설정되어 있습니다.')
+  })
+
   it('provides Korean messages for the AAS editor form', () => {
     setLocale('ko')
 

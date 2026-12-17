@@ -548,6 +548,29 @@ export const ko: GlobalMessageSchema = {
           proxyId: 'EDC 프록시 ID',
           storageNotice: '파트너 상세 정보는 이 브라우저에 저장됩니다. Management API 자격 증명과 허용된 DSP 주소 목록은 서버에 유지됩니다.',
         },
+        partnerDialog: {
+          action: {
+            save: '파트너 저장',
+          },
+          field: {
+            counterPartyId: 'Counterparty ID',
+            displayName: '표시 이름(선택 사항)',
+            dspAddress: 'Counterparty DSP 주소',
+            useAsDefault: '기본 파트너로 사용',
+          },
+          hint: {
+            address: 'HTTP 주소를 사용하려면 서버 측 insecure-address 옵션이 필요합니다.',
+          },
+          placeholder: {
+            displayName: '입력하지 않으면 Counterparty ID를 사용합니다',
+          },
+          title: '비즈니스 파트너 추가',
+          validation: {
+            address: '절대 경로 형식의 HTTP 또는 HTTPS URL을 입력하세요.',
+            duplicate: '이 Counterparty와 DSP 주소는 이미 설정되어 있습니다.',
+            required: '필수 입력 항목입니다.',
+          },
+        },
       },
       delete: {
         confirmation: '인프라 "{name}"을(를) 삭제하시겠습니까?',
