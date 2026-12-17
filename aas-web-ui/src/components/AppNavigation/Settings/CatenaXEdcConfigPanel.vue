@@ -10,7 +10,7 @@ SPDX-License-Identifier: MIT
       class="mb-3"
       density="compact"
       icon="mdi-shield-key-outline"
-      text="Partner details are stored in this browser. Management API credentials and the allowed DSP address list remain server-side."
+      :text="t('navigation.infrastructureManagement.catenaX.edcConfig.storageNotice')"
       type="info"
       variant="tonal"
     />
@@ -21,17 +21,19 @@ SPDX-License-Identifier: MIT
       bg-color="surface-light"
       density="compact"
       flat
-      label="EDC Proxy ID"
+      :label="t('navigation.infrastructureManagement.catenaX.edcConfig.proxyId')"
       placeholder="default"
       variant="outlined"
     />
 
     <div class="d-flex align-center mt-2 mb-2">
       <div>
-        <div class="text-subtitle-1 font-weight-medium">Business partners</div>
+        <div class="text-subtitle-1 font-weight-medium">
+          {{ t('navigation.infrastructureManagement.catenaX.edcConfig.partnersTitle') }}
+        </div>
 
         <div class="text-body-small text-medium-emphasis">
-          Choose the default provider used when CatenaXplorer opens.
+          {{ t('navigation.infrastructureManagement.catenaX.edcConfig.defaultProviderHint') }}
         </div>
       </div>
     </div>
@@ -40,7 +42,7 @@ SPDX-License-Identifier: MIT
       v-if="partners.length === 0"
       class="mb-3"
       density="compact"
-      text="No partners configured. Add one here or use another partner directly in CatenaXplorer."
+      :text="t('navigation.infrastructureManagement.catenaX.edcConfig.noPartners')"
       type="info"
       variant="outlined"
     />
@@ -54,13 +56,13 @@ SPDX-License-Identifier: MIT
       <v-list border class="rounded-lg pa-0" lines="three">
         <template v-for="(partner, index) in partners" :key="partner.id">
           <v-list-item
-            :aria-label="`Use ${partner.name || partner.counterPartyId} as default partner`"
+            :aria-label="t('navigation.infrastructureManagement.catenaX.edcConfig.aria.useAsDefaultPartner', { name: partner.name || partner.counterPartyId })"
             class="py-2"
             @click="defaultPartnerIdModel = partner.id"
           >
             <template #prepend>
               <v-radio
-                :aria-label="`Use ${partner.name || partner.counterPartyId} as default`"
+                :aria-label="t('navigation.infrastructureManagement.catenaX.edcConfig.aria.useAsDefault', { name: partner.name || partner.counterPartyId })"
                 :value="partner.id"
                 @click.stop
               />
@@ -74,7 +76,7 @@ SPDX-License-Identifier: MIT
                 color="primary"
                 size="x-small"
               >
-                Default
+                {{ t('navigation.infrastructure.default') }}
               </v-chip>
             </v-list-item-title>
 
@@ -87,11 +89,11 @@ SPDX-License-Identifier: MIT
             </v-list-item-subtitle>
 
             <template #append>
-              <v-tooltip text="Edit partner">
+              <v-tooltip :text="t('navigation.infrastructureManagement.catenaX.edcConfig.action.editPartner')">
                 <template #activator="{ props: tooltipProps }">
                   <v-btn
                     v-bind="tooltipProps"
-                    :aria-label="`Edit ${partner.name || partner.counterPartyId}`"
+                    :aria-label="t('navigation.infrastructureManagement.catenaX.edcConfig.aria.editPartner', { name: partner.name || partner.counterPartyId })"
                     icon="mdi-pencil-outline"
                     size="small"
                     variant="text"
@@ -100,11 +102,11 @@ SPDX-License-Identifier: MIT
                 </template>
               </v-tooltip>
 
-              <v-tooltip text="Delete partner">
+              <v-tooltip :text="t('navigation.infrastructureManagement.catenaX.edcConfig.action.deletePartner')">
                 <template #activator="{ props: tooltipProps }">
                   <v-btn
                     v-bind="tooltipProps"
-                    :aria-label="`Delete ${partner.name || partner.counterPartyId}`"
+                    :aria-label="t('navigation.infrastructureManagement.catenaX.edcConfig.aria.deletePartner', { name: partner.name || partner.counterPartyId })"
                     icon="mdi-delete-outline"
                     size="small"
                     variant="text"
@@ -125,7 +127,7 @@ SPDX-License-Identifier: MIT
       class="mt-3 text-buttonText"
       color="primary"
       prepend-icon="mdi-plus"
-      text="Add business partner"
+      :text="t('navigation.infrastructureManagement.catenaX.edcConfig.action.addPartner')"
       variant="flat"
       @click="openAddPartner"
     />
@@ -136,32 +138,38 @@ SPDX-License-Identifier: MIT
       :default-partner-id="defaultPartnerIdModel"
       :existing-partners="partners"
       :partner="partnerToEdit"
-      :title="partnerToEdit ? 'Edit business partner' : 'Add business partner'"
+      :title="partnerToEdit
+        ? t('navigation.infrastructureManagement.catenaX.edcConfig.editTitle')
+        : t('navigation.infrastructureManagement.catenaX.edcConfig.addTitle')"
       @save="savePartner"
     />
 
     <v-dialog v-model="deleteDialogOpen" max-width="480">
       <v-card rounded="lg">
-        <v-card-title>Delete business partner?</v-card-title>
+        <v-card-title>{{ t('navigation.infrastructureManagement.catenaX.edcConfig.delete.title') }}</v-card-title>
 
         <v-card-text>
           <div>
-            Remove “{{ partnerToDelete?.name || partnerToDelete?.counterPartyId }}” from this infrastructure?
+            {{ t('navigation.infrastructureManagement.catenaX.edcConfig.delete.confirmation', {
+              name: partnerToDelete?.name || partnerToDelete?.counterPartyId,
+            }) }}
           </div>
 
           <div v-if="replacementDefaultPartner" class="mt-2 text-medium-emphasis">
-            “{{ replacementDefaultPartner.name || replacementDefaultPartner.counterPartyId }}” will become the default partner.
+            {{ t('navigation.infrastructureManagement.catenaX.edcConfig.delete.replacementDefault', {
+              name: replacementDefaultPartner.name || replacementDefaultPartner.counterPartyId,
+            }) }}
           </div>
 
           <div v-else-if="deletingFinalDefaultPartner" class="mt-2 text-medium-emphasis">
-            No default partner will remain.
+            {{ t('navigation.infrastructureManagement.catenaX.edcConfig.delete.noDefaultRemaining') }}
           </div>
         </v-card-text>
 
         <v-card-actions>
           <v-spacer />
-          <v-btn text="Cancel" @click="deleteDialogOpen = false" />
-          <v-btn color="error" text="Delete" variant="flat" @click="deletePartner" />
+          <v-btn :text="t('common.action.cancel')" @click="deleteDialogOpen = false" />
+          <v-btn color="error" :text="t('common.action.delete')" variant="flat" @click="deletePartner" />
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -170,7 +178,10 @@ SPDX-License-Identifier: MIT
 
 <script lang="ts" setup>
   import type { CatenaXConfig, CatenaXPartner } from '@/types/Infrastructure'
+  import { useI18n } from 'vue-i18n'
   import { normalizeCatenaXPartners } from '@/utils/CatenaXPartnerUtils'
+
+  const { t } = useI18n({ useScope: 'global' })
 
   const props = defineProps<{
     modelValue?: CatenaXConfig

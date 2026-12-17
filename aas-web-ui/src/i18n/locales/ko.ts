@@ -521,6 +521,34 @@ export const ko: GlobalMessageSchema = {
         authorizationCode: '사용자 로그인(Authorization Code Flow)',
         clientCredentials: '서비스 계정(Client Credentials)',
       },
+      catenaX: {
+        edcConfig: {
+          action: {
+            addPartner: '비즈니스 파트너 추가',
+            deletePartner: '파트너 삭제',
+            editPartner: '파트너 편집',
+          },
+          addTitle: '비즈니스 파트너 추가',
+          aria: {
+            deletePartner: '{name} 삭제',
+            editPartner: '{name} 편집',
+            useAsDefault: '{name}을(를) 기본값으로 사용',
+            useAsDefaultPartner: '{name}을(를) 기본 파트너로 사용',
+          },
+          defaultProviderHint: 'CatenaXplorer를 열 때 사용할 기본 제공자를 선택하세요.',
+          delete: {
+            confirmation: '이 인프라에서 “{name}”을(를) 제거하시겠습니까?',
+            noDefaultRemaining: '기본 파트너가 남지 않습니다.',
+            replacementDefault: '“{name}”이(가) 기본 파트너가 됩니다.',
+            title: '비즈니스 파트너를 삭제하시겠습니까?',
+          },
+          editTitle: '비즈니스 파트너 편집',
+          noPartners: '설정된 파트너가 없습니다. 여기서 추가하거나 CatenaXplorer에서 다른 파트너를 직접 사용하세요.',
+          partnersTitle: '비즈니스 파트너',
+          proxyId: 'EDC 프록시 ID',
+          storageNotice: '파트너 상세 정보는 이 브라우저에 저장됩니다. Management API 자격 증명과 허용된 DSP 주소 목록은 서버에 유지됩니다.',
+        },
+      },
       delete: {
         confirmation: '인프라 "{name}"을(를) 삭제하시겠습니까?',
         title: '삭제 확인',

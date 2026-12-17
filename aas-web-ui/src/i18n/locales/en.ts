@@ -519,6 +519,34 @@ export const en = {
         authorizationCode: 'User Login (Authorization Code Flow)',
         clientCredentials: 'Service Account (Client Credentials)',
       },
+      catenaX: {
+        edcConfig: {
+          action: {
+            addPartner: 'Add business partner',
+            deletePartner: 'Delete partner',
+            editPartner: 'Edit partner',
+          },
+          addTitle: 'Add business partner',
+          aria: {
+            deletePartner: 'Delete {name}',
+            editPartner: 'Edit {name}',
+            useAsDefault: 'Use {name} as default',
+            useAsDefaultPartner: 'Use {name} as default partner',
+          },
+          defaultProviderHint: 'Choose the default provider used when CatenaXplorer opens.',
+          delete: {
+            confirmation: 'Remove “{name}” from this infrastructure?',
+            noDefaultRemaining: 'No default partner will remain.',
+            replacementDefault: '“{name}” will become the default partner.',
+            title: 'Delete business partner?',
+          },
+          editTitle: 'Edit business partner',
+          noPartners: 'No partners configured. Add one here or use another partner directly in CatenaXplorer.',
+          partnersTitle: 'Business partners',
+          proxyId: 'EDC Proxy ID',
+          storageNotice: 'Partner details are stored in this browser. Management API credentials and the allowed DSP address list remain server-side.',
+        },
+      },
       delete: {
         confirmation: 'Are you sure you want to delete the infrastructure "{name}"?',
         title: 'Confirm Delete',

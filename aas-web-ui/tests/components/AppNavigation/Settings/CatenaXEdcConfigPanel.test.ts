@@ -7,6 +7,7 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { defineComponent } from 'vue'
 import CatenaXEdcConfigPanel from '@/components/AppNavigation/Settings/CatenaXEdcConfigPanel.vue'
+import { i18n } from '@/i18n'
 
 const VBtnStub = defineComponent({
   props: {
@@ -78,6 +79,7 @@ function createWrapper (configuredPartners = partners) {
       },
     },
     global: {
+      plugins: [i18n],
       stubs: {
         CatenaXPartnerDialog: PartnerDialogStub,
         VAlert: SlotStub,
