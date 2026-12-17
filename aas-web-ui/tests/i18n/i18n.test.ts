@@ -81,6 +81,21 @@ describe('global i18n', () => {
     expect(i18n.global.t('editor.help.idShort')).toContain('Kurzname des Elements')
   })
 
+  it('provides German messages for infrastructure and Catena-X settings', () => {
+    setLocale('de')
+
+    expect(i18n.global.t('navigation.infrastructureManagement.editor.addTitle'))
+      .toBe('Infrastruktur hinzufügen')
+    expect(i18n.global.t('navigation.infrastructureManagement.component.testConnection'))
+      .toBe('Verbindung testen')
+    expect(i18n.global.t('navigation.infrastructureManagement.security.securityType.none'))
+      .toBe('Keine Authentifizierung')
+    expect(i18n.global.t('navigation.infrastructureManagement.catenaX.edcConfig.partnersTitle'))
+      .toBe('Geschäftspartner')
+    expect(i18n.global.t('navigation.infrastructureManagement.catenaX.partnerDialog.field.dspAddress'))
+      .toBe('DSP-Adresse der Gegenpartei')
+  })
+
   it('updates translations and the document language together', () => {
     setLocale('ko')
 

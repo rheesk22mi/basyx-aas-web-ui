@@ -518,6 +518,186 @@ export const de = mergeMessages(en, {
       select: 'Infrastruktur auswählen',
       title: 'Infrastrukturen',
     },
+    infrastructureManagement: {
+      accessMode: {
+        direct: 'Direkt',
+      },
+      action: {
+        close: 'Schließen',
+        reset: 'Zurücksetzen',
+        resetDefaults: 'Auf Standardwerte zurücksetzen',
+        testAllConnections: 'Alle Verbindungen testen',
+      },
+      authFlow: {
+        authorizationCode: 'Benutzeranmeldung (Authorization-Code-Flow)',
+        clientCredentials: 'Dienstkonto (Client-Credentials-Flow)',
+      },
+      catenaX: {
+        edcConfig: {
+          action: {
+            addPartner: 'Geschäftspartner hinzufügen',
+            deletePartner: 'Partner löschen',
+            editPartner: 'Partner bearbeiten',
+          },
+          addTitle: 'Geschäftspartner hinzufügen',
+          aria: {
+            deletePartner: '{name} löschen',
+            editPartner: '{name} bearbeiten',
+            useAsDefault: '{name} als Standard verwenden',
+            useAsDefaultPartner: '{name} als Standardpartner verwenden',
+          },
+          defaultProviderHint: 'Wählen Sie den Standardanbieter aus, der beim Öffnen von CatenaXplorer verwendet wird.',
+          delete: {
+            confirmation: '„{name}“ aus dieser Infrastruktur entfernen?',
+            noDefaultRemaining: 'Es bleibt kein Standardpartner übrig.',
+            replacementDefault: '„{name}“ wird zum Standardpartner.',
+            title: 'Geschäftspartner löschen?',
+          },
+          editTitle: 'Geschäftspartner bearbeiten',
+          noPartners: 'Keine Partner konfiguriert. Fügen Sie hier einen hinzu oder verwenden Sie direkt einen anderen Partner in CatenaXplorer.',
+          partnersTitle: 'Geschäftspartner',
+          proxyId: 'EDC-Proxy-ID',
+          storageNotice: 'Partnerdetails werden in diesem Browser gespeichert. Zugangsdaten der Management-API und die Liste zulässiger DSP-Adressen verbleiben auf dem Server.',
+        },
+        partnerDialog: {
+          action: {
+            save: 'Partner speichern',
+          },
+          field: {
+            counterPartyId: 'Gegenpartei-ID',
+            displayName: 'Anzeigename (optional)',
+            dspAddress: 'DSP-Adresse der Gegenpartei',
+            useAsDefault: 'Als Standardpartner verwenden',
+          },
+          hint: {
+            address: 'HTTP-Adressen erfordern die serverseitige Option für unsichere Adressen.',
+          },
+          placeholder: {
+            displayName: 'Standardmäßig wird die Gegenpartei-ID verwendet',
+          },
+          title: 'Geschäftspartner hinzufügen',
+          validation: {
+            address: 'Geben Sie eine absolute HTTP- oder HTTPS-URL ein.',
+            duplicate: 'Diese Gegenpartei und DSP-Adresse sind bereits konfiguriert.',
+            required: 'Dieses Feld ist erforderlich.',
+          },
+        },
+      },
+      component: {
+        aasRegistryIntegration: 'Das Backend erstellt AAS-Deskriptoren automatisch',
+        discoveryIntegration: 'Das Backend erstellt AAS-Discovery-Asset-Verknüpfungen automatisch',
+        endpointUrl: '{label}-Endpunkt-URL',
+        submodelRegistryIntegration: 'Das Backend erstellt Submodell-Deskriptoren automatisch',
+        testConnection: 'Verbindung testen',
+      },
+      delete: {
+        confirmation: 'Möchten Sie die Infrastruktur „{name}“ wirklich löschen?',
+        title: 'Löschen bestätigen',
+      },
+      editor: {
+        addTitle: 'Infrastruktur hinzufügen',
+        editTitle: 'Infrastruktur bearbeiten',
+      },
+      field: {
+        name: 'Infrastrukturname',
+        template: 'Vorlage',
+        templateSection: 'Infrastrukturvorlage',
+      },
+      list: {
+        actions: 'Aktionen',
+        add: 'Infrastruktur hinzufügen',
+        aria: {
+          delete: '{name} löschen',
+          edit: '{name} bearbeiten',
+        },
+        configuration: 'Konfiguration',
+        configuredEndpoints: '{configured} von {total} Endpunkten konfiguriert',
+        default: 'Standard',
+        name: 'Infrastrukturname',
+      },
+      reset: {
+        confirmation: 'Möchten Sie wirklich alle Infrastrukturen auf ihre Standardeinstellungen zurücksetzen? Diese Aktion kann nicht rückgängig gemacht werden.',
+        title: 'Zurücksetzen auf Standardwerte bestätigen',
+      },
+      section: {
+        catenaXAccessMode: 'Catena-X-Zugriffsmodus',
+        catenaXEdcProxy: 'Catena-X-EDC-Proxy',
+        componentEndpoints: 'Komponentenendpunkte',
+        security: 'Sicherheitskonfiguration',
+      },
+      security: {
+        action: {
+          authenticate: 'Authentifizieren',
+          authenticated: 'Authentifiziert',
+          loginWithProvider: 'Mit OAuth2-Anbieter anmelden',
+        },
+        appliesToAll: 'Gilt für alle Komponenten',
+        authFlow: 'Authentifizierungsablauf',
+        authenticationType: 'Authentifizierungstyp',
+        bearerToken: 'Bearer-Token',
+        clientId: 'Client-ID',
+        clientSecret: 'Client-Secret',
+        customHeaderName: 'Name des benutzerdefinierten Headers',
+        customHeaderValue: 'Wert des benutzerdefinierten Headers',
+        oauth2Host: 'OAuth2-Host',
+        password: 'Passwort',
+        scopeOptional: 'Scope (optional)',
+        securityType: {
+          basic: 'Basisauthentifizierung',
+          bearer: 'Bearer-Token',
+          customHeader: 'Benutzerdefinierter Header',
+          none: 'Keine Authentifizierung',
+          oauth2: 'OAuth2',
+        },
+        title: 'Sicherheitskonfiguration',
+        type: 'Typ',
+        username: 'Benutzername',
+        validation: {
+          headerNameInvalid: 'Geben Sie einen gültigen HTTP-Headernamen ohne Leerzeichen oder abschließenden Doppelpunkt ein.',
+          headerNameRequired: 'Geben Sie einen benutzerdefinierten Headernamen ein.',
+          headerValueInvalid: 'Geben Sie einen gültigen HTTP-Headerwert ohne Zeilenumbrüche oder nicht unterstützte Zeichen ein.',
+          headerValueRequired: 'Geben Sie einen nicht leeren benutzerdefinierten Headerwert als Text ein.',
+        },
+        warning: {
+          clientCredentials: 'Beim Client-Credentials-Flow wird das Client-Secret im localStorage des Browsers gespeichert. Dadurch ist das Secret im Browserkontext sichtbar; verwenden Sie diesen Ablauf nur für Entwicklung und Tests. Verwenden Sie in der Produktion den Authorization-Code-Flow oder einen Backend-Dienst.',
+          customHeader: 'Der Headerwert wird als statisches Secret im localStorage des Browsers gespeichert. Dadurch ist er im Browserkontext sichtbar; verwenden Sie diese Option nur für Entwicklung und Tests. Verwenden Sie in der Produktion einen Backend-Dienst, der den Header einfügt.',
+          title: 'Sicherheitswarnung',
+        },
+      },
+      template: {
+        'catena-x': {
+          description: 'Digital Twin Registry mit Submodel Service.',
+          label: 'Catena-X',
+        },
+        'full': {
+          description: 'Separate Discovery-, Registry- und Repository-Dienste sowie ein Concept-Description-Repository.',
+          label: 'Vollständig',
+        },
+        'identifiable': {
+          description: 'Nur AAS-Repository; der Zugriff auf Submodelle erfolgt über Shell-Superpfade.',
+          label: 'Identifiable',
+        },
+        'mono-all': {
+          description: 'Eine AAS-Umgebung stellt alle Komponenten-APIs der vollständigen Vorlage bereit.',
+          label: 'Mono All',
+        },
+        'mono-repo': {
+          description: 'Separate Discovery- und Registry-Dienste mit einer AAS-Umgebung für alle Repositories.',
+          label: 'Mono Repo',
+        },
+      },
+      title: 'Infrastrukturen verwalten',
+      trustedOrigins: {
+        hint: 'Ein HTTP(S)-Origin pro Zeile. Anfragen an andere Origins werden blockiert.',
+        label: 'Zusätzliche vertrauenswürdige Origins',
+      },
+      validation: {
+        edcProxyId: 'Geben Sie eine EDC-Proxy-ID für diese Catena-X-Infrastruktur ein.',
+        endpointUrl: 'Geben Sie eine {label}-Endpunkt-URL für diese Catena-X-Infrastruktur ein.',
+        required: 'Dieses Feld ist erforderlich',
+        trustedOrigin: 'Geben Sie einen HTTP(S)-Origin pro Zeile ohne Pfad, Abfrage oder Fragment ein.',
+      },
+    },
     mainMenu: {
       aasEditor: {
         subtitle: 'Asset Administration Shells bearbeiten',
