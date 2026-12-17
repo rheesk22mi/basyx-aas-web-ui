@@ -793,6 +793,7 @@ export const en = {
   settings: {
     language: {
       english: 'English',
+      german: 'German',
       korean: 'Korean',
       label: 'Select Language',
       title: 'Language',

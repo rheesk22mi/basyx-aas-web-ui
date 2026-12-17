@@ -30,6 +30,7 @@ SPDX-License-Identifier: MIT
 
   const localeOptions = computed(() => [
     { title: t('settings.language.english'), value: 'en' },
+    { title: t('settings.language.german'), value: 'de' },
     { title: t('settings.language.korean'), value: 'ko' },
   ])
 

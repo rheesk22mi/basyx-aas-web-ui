@@ -4,11 +4,12 @@
 
 import type { App } from 'vue'
 import { createI18n } from 'vue-i18n'
+import { de } from './locales/de'
 import { en } from './locales/en'
 import { ko } from './locales/ko'
 
 export const DEFAULT_LOCALE = 'en'
-export const SUPPORTED_LOCALES = ['en', 'ko'] as const
+export const SUPPORTED_LOCALES = ['en', 'de', 'ko'] as const
 export const LOCALE_STORAGE_KEY = 'basyx.ui.locale'
 
 export type SupportedLocale = typeof SUPPORTED_LOCALES[number]
@@ -23,6 +24,7 @@ export const i18n = createI18n({
   legacy: false,
   locale: initialLocale,
   messages: {
+    de,
     en,
     ko,
   },

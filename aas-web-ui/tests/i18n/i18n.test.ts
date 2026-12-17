@@ -11,6 +11,9 @@ import {
   resolveSupportedLocale,
   setLocale,
 } from '@/i18n'
+import { de } from '@/i18n/locales/de'
+import { en } from '@/i18n/locales/en'
+import { ko } from '@/i18n/locales/ko'
 
 describe('global i18n', () => {
   afterEach(() => {
@@ -21,14 +24,29 @@ describe('global i18n', () => {
   it('resolves supported language tags and falls back to English', () => {
     expect(resolveSupportedLocale('ko-KR')).toBe('ko')
     expect(resolveSupportedLocale('en-US')).toBe('en')
-    expect(resolveSupportedLocale('de-DE')).toBe('en')
+    expect(resolveSupportedLocale('de-DE')).toBe('de')
+    expect(resolveSupportedLocale('fr-FR')).toBe('en')
     expect(resolveSupportedLocale(null)).toBe('en')
   })
 
   it('prefers a stored locale over the browser language', () => {
     expect(resolveInitialLocale('en', 'ko-KR')).toBe('en')
     expect(resolveInitialLocale(null, 'ko-KR')).toBe('ko')
-    expect(resolveInitialLocale('unsupported', 'de-DE')).toBe('en')
+    expect(resolveInitialLocale('unsupported', 'de-DE')).toBe('de')
+  })
+
+  it('keeps English, German, and Korean message keys aligned', () => {
+    expect(messageKeys(de)).toEqual(messageKeys(en))
+    expect(messageKeys(ko)).toEqual(messageKeys(en))
+  })
+
+  it('provides German language selection messages', () => {
+    setLocale('de')
+
+    expect(i18n.global.t('settings.language.label')).toBe('Sprache auswählen')
+    expect(i18n.global.t('settings.language.german')).toBe('Deutsch')
+    expect(document.documentElement.lang).toBe('de')
+    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('de')
   })
 
   it('updates translations and the document language together', () => {
@@ -189,3 +207,14 @@ describe('global i18n', () => {
       .toBe('지정한 경로에서 이미지를 찾을 수 없습니다.')
   })
 })
+
+function messageKeys (messages: object, prefix = ''): string[] {
+  return Object.entries(messages)
+    .flatMap(([key, value]) => {
+      const path = prefix ? `${prefix}.${key}` : key
+      return typeof value === 'object' && value !== null
+        ? messageKeys(value, path)
+        : [path]
+    })
+    .toSorted()
+}

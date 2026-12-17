@@ -795,6 +795,7 @@ export const ko: GlobalMessageSchema = {
   settings: {
     language: {
       english: '영어',
+      german: '독일어',
       korean: '한국어',
       label: '언어 선택',
       title: '언어',
