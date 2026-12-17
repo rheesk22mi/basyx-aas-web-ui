@@ -70,6 +70,17 @@ describe('global i18n', () => {
     expect(i18n.global.t('uploadShells.dropzone.title')).toBe('Dateien hierher ziehen und ablegen')
   })
 
+  it('provides German messages for editor forms and help', () => {
+    setLocale('de')
+
+    expect(i18n.global.t('editor.aas.title.create')).toBe('Neue AAS erstellen')
+    expect(i18n.global.t('editor.submodel.title.create')).toBe('Neues Submodell erstellen')
+    expect(i18n.global.t('editor.submodelElement.form.field.displayName')).toBe('Anzeigename')
+    expect(i18n.global.t('editor.input.reference.action.removeReference')).toBe('Referenz entfernen')
+    expect(i18n.global.t('editor.jsonInsert.feedback.invalidJson')).toBe('Ungültige JSON-Eingabe')
+    expect(i18n.global.t('editor.help.idShort')).toContain('Kurzname des Elements')
+  })
+
   it('updates translations and the document language together', () => {
     setLocale('ko')
 
