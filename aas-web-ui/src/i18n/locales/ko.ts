@@ -455,6 +455,20 @@ export const ko: GlobalMessageSchema = {
         idSuffixRequired: 'ID 접미사는 필수입니다',
       },
     },
+    app: {
+      aasViewer: 'AAS 뷰어',
+      about: '정보',
+      commandPalette: '명령 팔레트',
+      home: '홈',
+      homeHint: '현재 쿼리 매개변수를 지웁니다',
+      legalNotice: '법적 고지',
+      privacyPolicy: '개인정보 처리방침',
+      settings: '설정',
+    },
+    commandPalette: {
+      closeHint: '닫기',
+      search: '검색...',
+    },
     deleteAas: {
       alsoDeleteSubmodels: 'Submodel도 함께 삭제',
       confirmation: 'ID가 {id}인 AAS를 삭제하시겠습니까?',
@@ -492,6 +506,77 @@ export const ko: GlobalMessageSchema = {
       manage: '인프라 관리',
       select: '인프라 선택',
       title: '인프라',
+    },
+    infrastructureManagement: {
+      accessMode: {
+        direct: '직접 연결',
+      },
+      action: {
+        close: '닫기',
+        reset: '초기화',
+        resetDefaults: '기본값으로 초기화',
+        testAllConnections: '모든 연결 테스트',
+      },
+      authFlow: {
+        authorizationCode: '사용자 로그인(Authorization Code Flow)',
+        clientCredentials: '서비스 계정(Client Credentials)',
+      },
+      delete: {
+        confirmation: '인프라 "{name}"을(를) 삭제하시겠습니까?',
+        title: '삭제 확인',
+      },
+      editor: {
+        addTitle: '인프라 추가',
+        editTitle: '인프라 편집',
+      },
+      field: {
+        name: '인프라 이름',
+        template: '템플릿',
+        templateSection: '인프라 템플릿',
+      },
+      reset: {
+        confirmation: '모든 인프라를 기본 설정으로 초기화하시겠습니까? 이 작업은 되돌릴 수 없습니다.',
+        title: '기본값 초기화 확인',
+      },
+      section: {
+        catenaXAccessMode: 'Catena-X 접근 방식',
+        catenaXEdcProxy: 'Catena-X EDC 프록시',
+        componentEndpoints: '컴포넌트 엔드포인트',
+        security: '보안 설정',
+      },
+      template: {
+        'catena-x': {
+          description: 'Digital Twin Registry와 Submodel Service를 사용합니다.',
+          label: 'Catena-X',
+        },
+        'full': {
+          description: 'Discovery, Registry, Repository 및 Concept Description Repository를 각각 사용합니다.',
+          label: '전체 구성',
+        },
+        'identifiable': {
+          description: 'AAS Repository만 사용하며 Submodel은 Shell 상위 경로를 통해 접근합니다.',
+          label: 'Identifiable',
+        },
+        'mono-all': {
+          description: '하나의 AAS Environment가 전체 템플릿의 모든 컴포넌트 API를 제공합니다.',
+          label: 'Mono All',
+        },
+        'mono-repo': {
+          description: 'Discovery와 Registry는 분리하고 모든 Repository에는 하나의 AAS Environment를 사용합니다.',
+          label: 'Mono Repo',
+        },
+      },
+      title: '인프라 관리',
+      trustedOrigins: {
+        hint: '한 줄에 HTTP(S) 출처 하나를 입력하세요. 다른 출처로 보내는 요청은 차단됩니다.',
+        label: '추가 신뢰 출처',
+      },
+      validation: {
+        edcProxyId: '이 Catena-X 인프라의 EDC 프록시 ID를 입력하세요.',
+        endpointUrl: '이 Catena-X 인프라의 {label} 엔드포인트 URL을 입력하세요.',
+        required: '필수 입력 항목입니다',
+        trustedOrigin: '경로, 쿼리 또는 프래그먼트 없이 한 줄에 HTTP(S) 출처 하나를 입력하세요.',
+      },
     },
     qrScanner: {
       action: {

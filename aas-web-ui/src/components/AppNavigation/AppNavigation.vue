@@ -32,10 +32,10 @@ SPDX-License-Identifier: MIT
             <div class="d-flex flex-column align-center">
               <div class="d-flex align-center mb-1">
                 <v-hotkey class="mr-2" :keys="homeCombo" variant="elevated" />
-                <span>Home</span>
+                <span>{{ t('navigation.app.home') }}</span>
               </div>
 
-              <span>Clears the current query parameters</span>
+              <span>{{ t('navigation.app.homeHint') }}</span>
             </div>
           </v-tooltip>
 
@@ -73,7 +73,7 @@ SPDX-License-Identifier: MIT
 
             <span>
               <v-hotkey class="mr-2" :keys="commandPaletteCombo" variant="elevated" />
-              Command Palette
+              {{ t('navigation.app.commandPalette') }}
             </span>
           </v-tooltip>
         </v-btn-group>
@@ -103,7 +103,7 @@ SPDX-License-Identifier: MIT
 
           <v-card color="card">
             <v-toolbar class="mb-3" color="appBar" elevation="3">
-              <v-toolbar-title>Settings</v-toolbar-title>
+              <v-toolbar-title>{{ t('navigation.app.settings') }}</v-toolbar-title>
               <v-spacer />
 
               <v-toolbar-items>
@@ -173,7 +173,7 @@ SPDX-License-Identifier: MIT
                 size="x-small"
                 target="_blank"
                 variant="text"
-              >Legal notice</v-btn>
+              >{{ t('navigation.app.legalNotice') }}</v-btn>
 
               <v-btn
                 v-if="privacyPolicyUrl"
@@ -186,7 +186,7 @@ SPDX-License-Identifier: MIT
                 size="x-small"
                 target="_blank"
                 variant="text"
-              >Privacy policy</v-btn>
+              >{{ t('navigation.app.privacyPolicy') }}</v-btn>
             </div>
           </div>
         </v-col>
@@ -283,7 +283,7 @@ SPDX-License-Identifier: MIT
               :color="route.path === '/aaslist' ? 'primarySurface' : 'primary'"
               :disabled="route.path === '/aaslist'"
               to="/aaslist"
-            >AAS Viewer</v-card>
+            >{{ t('navigation.app.aasViewer') }}</v-card>
           </v-col>
 
           <v-col class="py-1" cols="auto">
@@ -307,7 +307,7 @@ SPDX-License-Identifier: MIT
               :color="route.path === '/about' ? 'primarySurface' : 'primary'"
               :disabled="route.path === '/about'"
               to="/about"
-            >About</v-card>
+            >{{ t('navigation.app.about') }}</v-card>
           </v-col>
 
           <v-col class="py-1" cols="auto">
@@ -332,6 +332,7 @@ SPDX-License-Identifier: MIT
 
 <script lang="ts" setup>
   import type { AutoSyncType, StatusCheckType } from '@/types/Application'
+  import { useI18n } from 'vue-i18n'
   import { useRoute } from 'vue-router'
   import { useTheme } from 'vuetify'
   import { useModuleHandling } from '@/composables/ModuleHandling'
@@ -341,6 +342,7 @@ SPDX-License-Identifier: MIT
 
   // Vue Router
   const route = useRoute()
+  const { t } = useI18n({ useScope: 'global' })
 
   // Stores
   const navigationStore = useNavigationStore()

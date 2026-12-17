@@ -58,6 +58,16 @@ describe('global i18n', () => {
     expect(i18n.global.t('navigation.qrScanner.action.switchCamera')).toBe('카메라 전환')
   })
 
+  it('provides Korean messages for core application navigation', () => {
+    setLocale('ko')
+
+    expect(i18n.global.t('navigation.app.commandPalette')).toBe('명령 팔레트')
+    expect(i18n.global.t('navigation.commandPalette.search')).toBe('검색...')
+    expect(i18n.global.t('navigation.infrastructureManagement.editor.addTitle')).toBe('인프라 추가')
+    expect(i18n.global.t('navigation.infrastructureManagement.action.testAllConnections')).toBe('모든 연결 테스트')
+    expect(i18n.global.t('navigation.infrastructureManagement.validation.required')).toBe('필수 입력 항목입니다')
+  })
+
   it('provides Korean messages for the AAS editor form', () => {
     setLocale('ko')
 

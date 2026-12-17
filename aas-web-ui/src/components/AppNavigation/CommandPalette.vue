@@ -13,7 +13,7 @@ SPDX-License-Identifier: MIT
         autofocus
         density="comfortable"
         hide-details
-        placeholder="Search..."
+        :placeholder="t('navigation.commandPalette.search')"
         prepend-inner-icon="mdi-magnify"
         @keydown="handleSearchKeydown"
       />
@@ -78,7 +78,7 @@ SPDX-License-Identifier: MIT
 
         <div class="pe-4 text-body-small">
           <v-kbd>Esc</v-kbd>
-          to close
+          {{ t('navigation.commandPalette.closeHint') }}
         </div>
       </v-card-actions>
     </v-sheet>
@@ -87,6 +87,7 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
   import type { RouteRecordRaw } from 'vue-router'
+  import { useI18n } from 'vue-i18n'
   import { useRoute, useRouter } from 'vue-router'
   import { useRouteShortcuts } from '@/composables/Shortcuts/useRouteShortcuts'
   import { useShortcutDefinitions } from '@/composables/Shortcuts/useShortcutDefinitions'
@@ -103,6 +104,7 @@ SPDX-License-Identifier: MIT
 
   const route = useRoute()
   const router = useRouter()
+  const { t } = useI18n({ useScope: 'global' })
   const aasStore = useAASStore()
   const navigationStore = useNavigationStore()
 

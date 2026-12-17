@@ -18,7 +18,7 @@ SPDX-License-Identifier: MIT
       :rounded="isMobile ? undefined : 'lg'"
       :style="isMobile ? { height: '100vh' } : undefined"
     >
-      <v-card-title class="bg-cardHeader">Manage Infrastructures</v-card-title>
+      <v-card-title class="bg-cardHeader">{{ t('navigation.infrastructureManagement.title') }}</v-card-title>
       <v-divider />
 
       <v-card-text
@@ -43,13 +43,13 @@ SPDX-License-Identifier: MIT
           color="surface-light"
           prepend-icon="mdi-arrow-u-left-top"
           rounded="lg"
-          text="Reset to defaults"
+          :text="t('navigation.infrastructureManagement.action.resetDefaults')"
           variant="flat"
           @click="resetDialogOpen = true"
         />
 
         <v-spacer />
-        <v-btn rounded="lg" text="close" @click="close" />
+        <v-btn rounded="lg" :text="t('navigation.infrastructureManagement.action.close')" @click="close" />
       </v-card-actions>
     </v-sheet>
 
@@ -66,7 +66,7 @@ SPDX-License-Identifier: MIT
         :rounded="isMobile ? undefined : 'lg'"
         :style="isMobile ? { height: '100vh' } : undefined"
       >
-        <v-card-title class="bg-cardHeader">{{ editMode === 'add' ? 'Add' : 'Edit' }} Infrastructure</v-card-title>
+        <v-card-title class="bg-cardHeader">{{ t(`navigation.infrastructureManagement.editor.${editMode}Title`) }}</v-card-title>
         <v-divider />
 
         <v-card-text
@@ -75,7 +75,7 @@ SPDX-License-Identifier: MIT
         >
           <v-form ref="formRef">
             <!-- Infrastructure Name -->
-            <v-list-subheader class="mb-1">Infrastructure Name</v-list-subheader>
+            <v-list-subheader class="mb-1">{{ t('navigation.infrastructureManagement.field.name') }}</v-list-subheader>
 
             <v-text-field
               v-model="editingInfrastructure.name"
@@ -83,15 +83,15 @@ SPDX-License-Identifier: MIT
               class="mb-2"
               density="compact"
               flat
-              label="Infrastructure Name"
-              :rules="[requiredRule]"
+              :label="t('navigation.infrastructureManagement.field.name')"
+              :rules="[requiredFieldRule]"
               single-line
               variant="outlined"
             />
 
             <v-divider />
 
-            <v-list-subheader class="mb-1">Infrastructure Template</v-list-subheader>
+            <v-list-subheader class="mb-1">{{ t('navigation.infrastructureManagement.field.templateSection') }}</v-list-subheader>
 
             <v-select
               v-model="editingInfrastructure.template"
@@ -102,8 +102,8 @@ SPDX-License-Identifier: MIT
               item-title="label"
               item-value="value"
               :items="infrastructureTemplateOptions"
-              label="Template"
-              :rules="[requiredRule]"
+              :label="t('navigation.infrastructureManagement.field.template')"
+              :rules="[requiredFieldRule]"
               variant="outlined"
               @update:model-value="handleTemplateUpdate"
             />
@@ -119,7 +119,7 @@ SPDX-License-Identifier: MIT
 
             <template v-if="editingInfrastructure.template === 'catena-x'">
               <v-divider />
-              <v-list-subheader class="mb-3">Catena-X Access Mode</v-list-subheader>
+              <v-list-subheader class="mb-3">{{ t('navigation.infrastructureManagement.section.catenaXAccessMode') }}</v-list-subheader>
 
               <v-btn-toggle
                 v-model="catenaXAccessMode"
@@ -132,7 +132,7 @@ SPDX-License-Identifier: MIT
               >
                 <v-btn value="direct">
                   <v-icon class="me-2" icon="mdi-server-network" size="small" />
-                  Direct
+                  {{ t('navigation.infrastructureManagement.accessMode.direct') }}
                 </v-btn>
 
                 <v-btn value="edc">
@@ -144,7 +144,7 @@ SPDX-License-Identifier: MIT
 
             <template v-if="!isEditingCatenaXEdcMode">
               <v-divider />
-              <v-list-subheader class="mb-3">Component Endpoints</v-list-subheader>
+              <v-list-subheader class="mb-3">{{ t('navigation.infrastructureManagement.section.componentEndpoints') }}</v-list-subheader>
               <!-- Component Configurations -->
               <ComponentConfigPanel
                 :component-connection-status="componentConnectionStatus"
@@ -161,22 +161,22 @@ SPDX-License-Identifier: MIT
 
             <template v-if="isEditingCatenaXEdcMode">
               <v-divider />
-              <v-list-subheader class="mb-3">Catena-X EDC Proxy</v-list-subheader>
+              <v-list-subheader class="mb-3">{{ t('navigation.infrastructureManagement.section.catenaXEdcProxy') }}</v-list-subheader>
 
               <CatenaXEdcConfigPanel v-model="editingInfrastructure.catenaX" />
             </template>
 
             <!-- Security Configuration -->
             <v-divider />
-            <v-list-subheader class="mb-3">Security Configuration</v-list-subheader>
+            <v-list-subheader class="mb-3">{{ t('navigation.infrastructureManagement.section.security') }}</v-list-subheader>
 
             <v-textarea
               v-model="trustedOriginsText"
               bg-color="surface-light"
               class="mb-3"
               density="compact"
-              hint="One HTTP(S) origin per line. Requests to other origins are blocked."
-              label="Additional Trusted Origins"
+              :hint="t('navigation.infrastructureManagement.trustedOrigins.hint')"
+              :label="t('navigation.infrastructureManagement.trustedOrigins.label')"
               persistent-hint
               :rules="[trustedOriginsRule]"
               variant="outlined"
@@ -225,19 +225,19 @@ SPDX-License-Identifier: MIT
             :loading="testingAllConnections"
             prepend-icon="mdi-connection"
             rounded="lg"
-            text="Test all connections"
+            :text="t('navigation.infrastructureManagement.action.testAllConnections')"
             variant="flat"
             @click="testAllConnections"
           />
 
           <v-spacer />
-          <v-btn rounded="lg" text="Cancel" @click="cancelEdit" />
+          <v-btn rounded="lg" :text="t('common.action.cancel')" @click="cancelEdit" />
 
           <v-btn
             class="text-buttonText"
             color="primary"
             rounded="lg"
-            text="Save"
+            :text="t('common.action.save')"
             variant="flat"
             @click="saveInfrastructure"
           />
@@ -248,24 +248,24 @@ SPDX-License-Identifier: MIT
     <!-- Delete Confirmation Dialog -->
     <v-dialog v-model="deleteDialogOpen" max-width="400px">
       <v-sheet border :rounded="isMobile ? undefined : 'lg'">
-        <v-card-title class="bg-cardHeader">Confirm Delete</v-card-title>
+        <v-card-title class="bg-cardHeader">{{ t('navigation.infrastructureManagement.delete.title') }}</v-card-title>
         <v-divider />
 
         <v-card-text>
-          Are you sure you want to delete the infrastructure "{{ infrastructureToDelete?.name }}"?
+          {{ t('navigation.infrastructureManagement.delete.confirmation', { name: infrastructureToDelete?.name ?? '' }) }}
         </v-card-text>
 
         <v-divider />
 
         <v-card-actions>
           <v-spacer />
-          <v-btn rounded="lg" text="Cancel" @click="deleteDialogOpen = false" />
+          <v-btn rounded="lg" :text="t('common.action.cancel')" @click="deleteDialogOpen = false" />
 
           <v-btn
             class="text-buttonText"
             color="error"
             rounded="lg"
-            text="Delete"
+            :text="t('common.action.delete')"
             variant="flat"
             @click="confirmDelete"
           />
@@ -276,25 +276,24 @@ SPDX-License-Identifier: MIT
     <!-- Reset Confirmation Dialog -->
     <v-dialog v-model="resetDialogOpen" max-width="400px">
       <v-sheet border :rounded="isMobile ? undefined : 'lg'">
-        <v-card-title class="bg-cardHeader">Confirm Reset to Defaults</v-card-title>
+        <v-card-title class="bg-cardHeader">{{ t('navigation.infrastructureManagement.reset.title') }}</v-card-title>
         <v-divider />
 
         <v-card-text>
-          Are you sure you want to reset all infrastructures to their default settings? This action cannot be
-          undone.
+          {{ t('navigation.infrastructureManagement.reset.confirmation') }}
         </v-card-text>
 
         <v-divider />
 
         <v-card-actions>
           <v-spacer />
-          <v-btn rounded="lg" text="Cancel" @click="resetDialogOpen = false" />
+          <v-btn rounded="lg" :text="t('common.action.cancel')" @click="resetDialogOpen = false" />
 
           <v-btn
             class="text-buttonText"
             color="error"
             rounded="lg"
-            text="Reset"
+            :text="t('navigation.infrastructureManagement.action.reset')"
             variant="flat"
             @click="confirmReset"
           />
@@ -314,6 +313,7 @@ SPDX-License-Identifier: MIT
     SecurityType,
   } from '@/types/Infrastructure'
   import type { InfrastructureEndpointFieldKey } from '@/utils/InfrastructureUtils'
+  import { useI18n } from 'vue-i18n'
   import { useRouter } from 'vue-router'
   import { useAuth } from '@/composables/Auth/useAuth'
   import { useBasicAuthForm } from '@/composables/Auth/useBasicAuthForm'
@@ -326,10 +326,8 @@ SPDX-License-Identifier: MIT
     getCatenaXAccessMode,
     getEndpointFieldsForTemplate,
     getEndpointFieldValue,
-    getInfrastructureTemplateDefinition,
     INFRASTRUCTURE_TEMPLATE_OPTIONS,
     normalizeInfrastructureTemplate,
-    requiredRule,
     setEndpointFieldValue,
   } from '@/utils/InfrastructureUtils'
   import { parseTrustedOrigin } from '@/utils/TrustedOriginUtils'
@@ -349,6 +347,7 @@ SPDX-License-Identifier: MIT
   // Stores
   const infrastructureStore = useInfrastructureStore()
   const navigationStore = useNavigationStore()
+  const { t } = useI18n({ useScope: 'global' })
 
   // Computed Properties
   const isMobile = computed(() => navigationStore.getIsMobile)
@@ -387,10 +386,10 @@ SPDX-License-Identifier: MIT
     'OAuth2',
     'Custom Header',
   ]
-  const authFlowOptions: AuthFlowOption[] = [
-    { text: 'User Login (Authorization Code Flow)', value: 'auth-code' },
-    { text: 'Service Account (Client Credentials)', value: 'client-credentials' },
-  ]
+  const authFlowOptions = computed<AuthFlowOption[]>(() => [
+    { text: t('navigation.infrastructureManagement.authFlow.authorizationCode'), value: 'auth-code' },
+    { text: t('navigation.infrastructureManagement.authFlow.clientCredentials'), value: 'client-credentials' },
+  ])
 
   // Initialize composables for auth forms
   const basicAuthForm = useBasicAuthForm()
@@ -414,9 +413,12 @@ SPDX-License-Identifier: MIT
   const componentConnectionStatus = connectionTesting.componentConnectionStatus
   const componentTestingLoading = connectionTesting.componentTestingLoading
   const testingAllConnections = connectionTesting.testingAllConnections
-  const infrastructureTemplateOptions = INFRASTRUCTURE_TEMPLATE_OPTIONS
+  const infrastructureTemplateOptions = computed(() => INFRASTRUCTURE_TEMPLATE_OPTIONS.map(option => ({
+    ...option,
+    label: t(`navigation.infrastructureManagement.template.${option.value}.label`),
+  })))
   const selectedTemplateDescription = computed(
-    () => getInfrastructureTemplateDefinition(editingInfrastructure.value.template).description,
+    () => t(`navigation.infrastructureManagement.template.${editingInfrastructure.value.template}.description`),
   )
   const catenaXAccessMode = computed({
     get: () => getCatenaXAccessMode(editingInfrastructure.value),
@@ -547,7 +549,11 @@ SPDX-License-Identifier: MIT
   function trustedOriginsRule (value: string): true | string {
     return value.split('\n').every(line => !line.trim() || parseTrustedOrigin(line) !== null)
       ? true
-      : 'Enter one HTTP(S) origin per line, without a path, query, or fragment.'
+      : t('navigation.infrastructureManagement.validation.trustedOrigin')
+  }
+
+  function requiredFieldRule (value: string): true | string {
+    return !!value || t('navigation.infrastructureManagement.validation.required')
   }
 
   function cancelEdit (): void {
@@ -671,7 +677,7 @@ SPDX-License-Identifier: MIT
           timeout: 8000,
           color: 'warning',
           btnColor: 'buttonText',
-          text: 'Enter an EDC proxy ID for this Catena-X infrastructure.',
+          text: t('navigation.infrastructureManagement.validation.edcProxyId'),
         })
         return false
       }
@@ -686,7 +692,7 @@ SPDX-License-Identifier: MIT
         timeout: 8000,
         color: 'warning',
         btnColor: 'buttonText',
-        text: `Enter a ${missingEndpoint.label} endpoint URL for this Catena-X infrastructure.`,
+        text: t('navigation.infrastructureManagement.validation.endpointUrl', { label: missingEndpoint.label }),
       })
       return false
     }

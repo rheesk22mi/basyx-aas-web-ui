@@ -453,6 +453,20 @@ export const en = {
         idSuffixRequired: 'ID Suffix is required',
       },
     },
+    app: {
+      aasViewer: 'AAS Viewer',
+      about: 'About',
+      commandPalette: 'Command Palette',
+      home: 'Home',
+      homeHint: 'Clears the current query parameters',
+      legalNotice: 'Legal notice',
+      privacyPolicy: 'Privacy policy',
+      settings: 'Settings',
+    },
+    commandPalette: {
+      closeHint: 'to close',
+      search: 'Search...',
+    },
     deleteAas: {
       alsoDeleteSubmodels: 'Also delete Submodels',
       confirmation: 'Are you sure you want to delete the AAS with the ID {id}?',
@@ -490,6 +504,77 @@ export const en = {
       manage: 'Manage Infrastructures',
       select: 'Select Infrastructure',
       title: 'Infrastructures',
+    },
+    infrastructureManagement: {
+      accessMode: {
+        direct: 'Direct',
+      },
+      action: {
+        close: 'Close',
+        reset: 'Reset',
+        resetDefaults: 'Reset to defaults',
+        testAllConnections: 'Test all connections',
+      },
+      authFlow: {
+        authorizationCode: 'User Login (Authorization Code Flow)',
+        clientCredentials: 'Service Account (Client Credentials)',
+      },
+      delete: {
+        confirmation: 'Are you sure you want to delete the infrastructure "{name}"?',
+        title: 'Confirm Delete',
+      },
+      editor: {
+        addTitle: 'Add Infrastructure',
+        editTitle: 'Edit Infrastructure',
+      },
+      field: {
+        name: 'Infrastructure Name',
+        template: 'Template',
+        templateSection: 'Infrastructure Template',
+      },
+      reset: {
+        confirmation: 'Are you sure you want to reset all infrastructures to their default settings? This action cannot be undone.',
+        title: 'Confirm Reset to Defaults',
+      },
+      section: {
+        catenaXAccessMode: 'Catena-X Access Mode',
+        catenaXEdcProxy: 'Catena-X EDC Proxy',
+        componentEndpoints: 'Component Endpoints',
+        security: 'Security Configuration',
+      },
+      template: {
+        'catena-x': {
+          description: 'Digital Twin Registry plus Submodel Service.',
+          label: 'Catena-X',
+        },
+        'full': {
+          description: 'Separate discovery, registries, repositories, and concept description repository.',
+          label: 'Full',
+        },
+        'identifiable': {
+          description: 'AAS Repository only; submodels are accessed through shell superpaths.',
+          label: 'Identifiable',
+        },
+        'mono-all': {
+          description: 'One AAS Environment exposes all full-template component APIs.',
+          label: 'Mono All',
+        },
+        'mono-repo': {
+          description: 'Separate discovery and registries with one AAS Environment for all repositories.',
+          label: 'Mono Repo',
+        },
+      },
+      title: 'Manage Infrastructures',
+      trustedOrigins: {
+        hint: 'One HTTP(S) origin per line. Requests to other origins are blocked.',
+        label: 'Additional Trusted Origins',
+      },
+      validation: {
+        edcProxyId: 'Enter an EDC proxy ID for this Catena-X infrastructure.',
+        endpointUrl: 'Enter a {label} endpoint URL for this Catena-X infrastructure.',
+        required: 'This field is required',
+        trustedOrigin: 'Enter one HTTP(S) origin per line, without a path, query, or fragment.',
+      },
     },
     qrScanner: {
       action: {
