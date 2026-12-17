@@ -49,6 +49,17 @@ describe('global i18n', () => {
     expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('de')
   })
 
+  it('provides German messages for common navigation', () => {
+    setLocale('de')
+
+    expect(i18n.global.t('navigation.aas.create')).toBe('AAS erstellen')
+    expect(i18n.global.t('navigation.app.settings')).toBe('Einstellungen')
+    expect(i18n.global.t('navigation.mainMenu.aasViewer.title')).toBe('AAS-Viewer')
+    expect(i18n.global.t('submodel.tree.create')).toBe('Submodell erstellen')
+    expect(i18n.global.t('backend.cannotReach', { name: 'Shared Repo' }))
+      .toBe('Shared Repo ist nicht erreichbar')
+  })
+
   it('updates translations and the document language together', () => {
     setLocale('ko')
 
