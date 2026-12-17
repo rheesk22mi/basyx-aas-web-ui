@@ -572,6 +572,13 @@ export const ko: GlobalMessageSchema = {
           },
         },
       },
+      component: {
+        aasRegistryIntegration: '백엔드에서 AAS Descriptor를 자동으로 생성',
+        discoveryIntegration: '백엔드에서 AAS Discovery Asset 링크를 자동으로 생성',
+        endpointUrl: '{label} 엔드포인트 URL',
+        submodelRegistryIntegration: '백엔드에서 Submodel Descriptor를 자동으로 생성',
+        testConnection: '연결 테스트',
+      },
       delete: {
         confirmation: '인프라 "{name}"을(를) 삭제하시겠습니까?',
         title: '삭제 확인',
@@ -585,6 +592,18 @@ export const ko: GlobalMessageSchema = {
         template: '템플릿',
         templateSection: '인프라 템플릿',
       },
+      list: {
+        actions: '작업',
+        add: '인프라 추가',
+        aria: {
+          delete: '{name} 삭제',
+          edit: '{name} 편집',
+        },
+        configuration: '설정',
+        configuredEndpoints: '엔드포인트 {total}개 중 {configured}개 설정됨',
+        default: '기본값',
+        name: '인프라 이름',
+      },
       reset: {
         confirmation: '모든 인프라를 기본 설정으로 초기화하시겠습니까? 이 작업은 되돌릴 수 없습니다.',
         title: '기본값 초기화 확인',
@@ -594,6 +613,45 @@ export const ko: GlobalMessageSchema = {
         catenaXEdcProxy: 'Catena-X EDC 프록시',
         componentEndpoints: '컴포넌트 엔드포인트',
         security: '보안 설정',
+      },
+      security: {
+        action: {
+          authenticate: '인증',
+          authenticated: '인증됨',
+          loginWithProvider: 'OAuth2 제공자로 로그인',
+        },
+        appliesToAll: '모든 컴포넌트에 적용됩니다',
+        authFlow: '인증 흐름',
+        authenticationType: '인증 유형',
+        bearerToken: 'Bearer 토큰',
+        clientId: '클라이언트 ID',
+        clientSecret: '클라이언트 Secret',
+        customHeaderName: '사용자 지정 헤더 이름',
+        customHeaderValue: '사용자 지정 헤더 값',
+        oauth2Host: 'OAuth2 호스트',
+        password: '비밀번호',
+        scopeOptional: 'Scope(선택 사항)',
+        securityType: {
+          basic: '기본 인증',
+          bearer: 'Bearer 토큰',
+          customHeader: '사용자 지정 헤더',
+          none: '인증 없음',
+          oauth2: 'OAuth2',
+        },
+        title: '보안 설정',
+        type: '유형',
+        username: '사용자 이름',
+        validation: {
+          headerNameInvalid: '공백이나 끝 콜론 없이 올바른 HTTP 헤더 이름을 입력하세요.',
+          headerNameRequired: '사용자 지정 헤더 이름을 입력하세요.',
+          headerValueInvalid: '줄 바꿈이나 지원하지 않는 문자 없이 올바른 HTTP 헤더 값을 입력하세요.',
+          headerValueRequired: '비어 있지 않은 사용자 지정 헤더 값을 텍스트로 입력하세요.',
+        },
+        warning: {
+          clientCredentials: 'Client Credentials 흐름은 클라이언트 Secret을 브라우저 localStorage에 저장합니다. 브라우저 컨텍스트에 Secret이 노출되므로 개발 및 테스트 용도로만 사용하세요. 운영 환경에서는 Authorization Code 흐름이나 백엔드 서비스를 사용하세요.',
+          customHeader: '헤더 값은 브라우저 localStorage에 정적 Secret으로 저장됩니다. 브라우저 컨텍스트에 값이 노출되므로 개발 및 테스트 용도로만 사용하세요. 운영 환경에서는 헤더를 주입하는 백엔드 서비스를 사용하세요.',
+          title: '보안 경고',
+        },
       },
       template: {
         'catena-x': {

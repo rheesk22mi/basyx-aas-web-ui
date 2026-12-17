@@ -10,7 +10,7 @@ SPDX-License-Identifier: MIT
       <v-text-field
         autocomplete="url"
         density="compact"
-        :label="endpointField.label + ' Endpoint URL'"
+        :label="t('navigation.infrastructureManagement.component.endpointUrl', { label: endpointField.label })"
         :model-value="getEndpointFieldValue(components, endpointField)"
         :name="`basyx-${endpointField.key}-endpoint`"
         :placeholder="endpointPlaceholder"
@@ -51,7 +51,10 @@ SPDX-License-Identifier: MIT
             @click.stop="$emit('test-connection', endpointField.key)"
           >
             <v-icon>mdi-connection</v-icon>
-            <v-tooltip activator="parent" location="bottom"> Test Connection </v-tooltip>
+
+            <v-tooltip activator="parent" location="bottom">
+              {{ t('navigation.infrastructureManagement.component.testConnection') }}
+            </v-tooltip>
           </v-btn>
         </template>
       </v-text-field>
@@ -72,7 +75,7 @@ SPDX-License-Identifier: MIT
           class="mt-n1 mb-1"
           density="compact"
           hide-details
-          label="Backend creates AAS discovery asset links automatically"
+          :label="t('navigation.infrastructureManagement.component.discoveryIntegration')"
           :model-value="components[componentKey].hasDiscoveryIntegration ?? true"
           @update:model-value="handleDiscoveryIntegrationUpdate(componentKey, $event)"
         />
@@ -93,11 +96,14 @@ SPDX-License-Identifier: MIT
     InfrastructureEndpointField,
     InfrastructureEndpointFieldKey,
   } from '@/utils/InfrastructureUtils'
+  import { useI18n } from 'vue-i18n'
   import {
     getEndpointFieldsForTemplate,
     getEndpointFieldValue,
     isComponentActiveForTemplate,
   } from '@/utils/InfrastructureUtils'
+
+  const { t } = useI18n({ useScope: 'global' })
 
   // Props
   const props = defineProps<{
@@ -156,8 +162,8 @@ SPDX-License-Identifier: MIT
 
   function getRegistryIntegrationLabel (componentKey: BaSyxComponentKey): string {
     return componentKey === 'AASRepo'
-      ? 'Backend creates AAS descriptors automatically'
-      : 'Backend creates Submodel descriptors automatically'
+      ? t('navigation.infrastructureManagement.component.aasRegistryIntegration')
+      : t('navigation.infrastructureManagement.component.submodelRegistryIntegration')
   }
 
   function handleRegistryIntegrationUpdate (componentKey: BaSyxComponentKey, value: boolean | null): void {

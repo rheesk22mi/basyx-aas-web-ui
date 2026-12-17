@@ -81,6 +81,19 @@ describe('global i18n', () => {
       .toBe('이 Counterparty와 DSP 주소는 이미 설정되어 있습니다.')
   })
 
+  it('provides Korean messages for infrastructure subcomponents', () => {
+    setLocale('ko')
+
+    expect(i18n.global.t('navigation.infrastructureManagement.list.configuredEndpoints', {
+      configured: 2,
+      total: 3,
+    })).toBe('엔드포인트 3개 중 2개 설정됨')
+    expect(i18n.global.t('navigation.infrastructureManagement.component.testConnection')).toBe('연결 테스트')
+    expect(i18n.global.t('navigation.infrastructureManagement.security.securityType.none')).toBe('인증 없음')
+    expect(i18n.global.t('navigation.infrastructureManagement.security.action.loginWithProvider'))
+      .toBe('OAuth2 제공자로 로그인')
+  })
+
   it('provides Korean messages for the AAS editor form', () => {
     setLocale('ko')
 

@@ -570,6 +570,13 @@ export const en = {
           },
         },
       },
+      component: {
+        aasRegistryIntegration: 'Backend creates AAS descriptors automatically',
+        discoveryIntegration: 'Backend creates AAS discovery asset links automatically',
+        endpointUrl: '{label} Endpoint URL',
+        submodelRegistryIntegration: 'Backend creates Submodel descriptors automatically',
+        testConnection: 'Test Connection',
+      },
       delete: {
         confirmation: 'Are you sure you want to delete the infrastructure "{name}"?',
         title: 'Confirm Delete',
@@ -583,6 +590,18 @@ export const en = {
         template: 'Template',
         templateSection: 'Infrastructure Template',
       },
+      list: {
+        actions: 'Actions',
+        add: 'Add Infrastructure',
+        aria: {
+          delete: 'Delete {name}',
+          edit: 'Edit {name}',
+        },
+        configuration: 'Configuration',
+        configuredEndpoints: '{configured} of {total} endpoints configured',
+        default: 'Default',
+        name: 'Infrastructure Name',
+      },
       reset: {
         confirmation: 'Are you sure you want to reset all infrastructures to their default settings? This action cannot be undone.',
         title: 'Confirm Reset to Defaults',
@@ -592,6 +611,45 @@ export const en = {
         catenaXEdcProxy: 'Catena-X EDC Proxy',
         componentEndpoints: 'Component Endpoints',
         security: 'Security Configuration',
+      },
+      security: {
+        action: {
+          authenticate: 'Authenticate',
+          authenticated: 'Authenticated',
+          loginWithProvider: 'Login with OAuth2 Provider',
+        },
+        appliesToAll: 'Applies to all components',
+        authFlow: 'Auth Flow',
+        authenticationType: 'Authentication Type',
+        bearerToken: 'Bearer Token',
+        clientId: 'Client ID',
+        clientSecret: 'Client Secret',
+        customHeaderName: 'Custom Header Name',
+        customHeaderValue: 'Custom Header Value',
+        oauth2Host: 'OAuth2 Host',
+        password: 'Password',
+        scopeOptional: 'Scope (optional)',
+        securityType: {
+          basic: 'Basic Authentication',
+          bearer: 'Bearer Token',
+          customHeader: 'Custom Header',
+          none: 'No Authentication',
+          oauth2: 'OAuth2',
+        },
+        title: 'Security Configuration',
+        type: 'Type',
+        username: 'Username',
+        validation: {
+          headerNameInvalid: 'Enter a valid HTTP header name without spaces or a trailing colon.',
+          headerNameRequired: 'Enter a custom header name.',
+          headerValueInvalid: 'Enter a valid HTTP header value without line breaks or unsupported characters.',
+          headerValueRequired: 'Enter a non-empty custom header value as text.',
+        },
+        warning: {
+          clientCredentials: 'Client credentials flow stores the client secret in the browser\'s localStorage. This exposes the secret in the browser context and should only be used for development/testing. For production, use Authorization Code flow or implement a backend service.',
+          customHeader: 'The header value is stored as a static secret in the browser\'s localStorage. This exposes it in the browser context and should only be used for development/testing. For production, use a backend service that injects the header.',
+          title: 'Security Warning',
+        },
       },
       template: {
         'catena-x': {

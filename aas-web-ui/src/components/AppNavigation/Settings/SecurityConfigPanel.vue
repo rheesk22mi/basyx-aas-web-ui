@@ -11,16 +11,16 @@ SPDX-License-Identifier: MIT
         <v-row no-gutters>
           <v-col class="d-flex justify-start align-center" cols="4">
             <v-icon class="mr-2" size="small">mdi-lock</v-icon>
-            Security Configuration
+            {{ t('navigation.infrastructureManagement.security.title') }}
           </v-col>
 
           <v-col class="text-grey" cols="8">
             <v-fade-transition leave-absolute>
-              <span v-if="expanded">Applies to all components</span>
+              <span v-if="expanded">{{ t('navigation.infrastructureManagement.security.appliesToAll') }}</span>
 
               <span v-else class="d-flex flex-row align-center">
                 <div class="d-flex flex-row align-center">
-                  <span class="mr-2">Type:</span>
+                  <span class="mr-2">{{ t('navigation.infrastructureManagement.security.type') }}:</span>
 
                   <v-chip
                     border
@@ -29,7 +29,7 @@ SPDX-License-Identifier: MIT
                     size="small"
                     variant="tonal"
                   >{{
-                    auth.securityType || 'No Authentication'
+                    getSecurityTypeLabel(auth.securityType || 'No Authentication')
                   }}</v-chip>
                 </div>
 
@@ -51,8 +51,10 @@ SPDX-License-Identifier: MIT
         <v-select
           class="mb-2"
           density="compact"
-          :items="securityTypes"
-          label="Authentication Type"
+          item-title="title"
+          item-value="value"
+          :items="securityTypeOptions"
+          :label="t('navigation.infrastructureManagement.security.authenticationType')"
           :model-value="auth.securityType"
           variant="outlined"
           @update:model-value="handleSecurityTypeChange"
@@ -63,7 +65,7 @@ SPDX-License-Identifier: MIT
           <v-text-field
             class="mb-2"
             density="compact"
-            label="Username"
+            :label="t('navigation.infrastructureManagement.security.username')"
             :model-value="basicAuthUsername"
             variant="outlined"
             @update:model-value="$emit('update:basic-auth-username', $event)"
@@ -72,7 +74,7 @@ SPDX-License-Identifier: MIT
           <v-text-field
             class="mb-2"
             density="compact"
-            label="Password"
+            :label="t('navigation.infrastructureManagement.security.password')"
             :model-value="basicAuthPassword"
             type="password"
             variant="outlined"
@@ -85,7 +87,7 @@ SPDX-License-Identifier: MIT
           <v-textarea
             class="mb-2"
             density="compact"
-            label="Bearer Token"
+            :label="t('navigation.infrastructureManagement.security.bearerToken')"
             :model-value="bearerToken"
             rows="3"
             variant="outlined"
@@ -103,19 +105,17 @@ SPDX-License-Identifier: MIT
             type="warning"
             variant="tonal"
           >
-            <strong>Security Warning:</strong> The header value is stored as a static secret in the
-            browser's localStorage. This exposes it in the browser context and should
-            <strong>only be used for development/testing</strong>. For production, use a backend
-            service that injects the header.
+            <strong>{{ t('navigation.infrastructureManagement.security.warning.title') }}:</strong>
+            {{ t('navigation.infrastructureManagement.security.warning.customHeader') }}
           </v-alert>
 
           <v-text-field
             class="mb-2"
             density="compact"
-            label="Custom Header Name"
+            :label="t('navigation.infrastructureManagement.security.customHeaderName')"
             :model-value="customHeaderName"
             placeholder="X-API-KEY"
-            :rules="[validateCustomHeaderName]"
+            :rules="[customHeaderNameRule]"
             variant="outlined"
             @update:model-value="$emit('update:custom-header-name', $event)"
           />
@@ -123,9 +123,9 @@ SPDX-License-Identifier: MIT
           <v-text-field
             class="mb-2"
             density="compact"
-            label="Custom Header Value"
+            :label="t('navigation.infrastructureManagement.security.customHeaderValue')"
             :model-value="customHeaderValue"
-            :rules="[validateCustomHeaderValue]"
+            :rules="[customHeaderValueRule]"
             type="password"
             variant="outlined"
             @update:model-value="$emit('update:custom-header-value', $event)"
@@ -140,7 +140,7 @@ SPDX-License-Identifier: MIT
             item-title="text"
             item-value="value"
             :items="authFlowOptions"
-            label="Auth Flow"
+            :label="t('navigation.infrastructureManagement.security.authFlow')"
             :model-value="oAuth2AuthFlow"
             variant="outlined"
             @update:model-value="$emit('update:o-auth2-auth-flow', $event)"
@@ -155,16 +155,14 @@ SPDX-License-Identifier: MIT
             type="warning"
             variant="tonal"
           >
-            <strong>Security Warning:</strong> Client credentials flow stores the client secret in the
-            browser's localStorage. This exposes the secret in the browser context and should
-            <strong>only be used for development/testing</strong>. For production, use Authorization Code
-            flow or implement a backend service.
+            <strong>{{ t('navigation.infrastructureManagement.security.warning.title') }}:</strong>
+            {{ t('navigation.infrastructureManagement.security.warning.clientCredentials') }}
           </v-alert>
 
           <v-text-field
             class="mb-2"
             density="compact"
-            label="OAuth2 Host"
+            :label="t('navigation.infrastructureManagement.security.oauth2Host')"
             :model-value="oauth2Data.host"
             placeholder="https://oauth.example.com"
             variant="outlined"
@@ -174,7 +172,7 @@ SPDX-License-Identifier: MIT
           <v-text-field
             class="mb-2"
             density="compact"
-            label="Client ID"
+            :label="t('navigation.infrastructureManagement.security.clientId')"
             :model-value="oauth2Data.clientId"
             variant="outlined"
             @update:model-value="$emit('update:oauth2-client-id', $event)"
@@ -184,7 +182,7 @@ SPDX-License-Identifier: MIT
             v-if="oAuth2AuthFlow === 'client-credentials'"
             class="mb-2"
             density="compact"
-            label="Client Secret"
+            :label="t('navigation.infrastructureManagement.security.clientSecret')"
             :model-value="oauth2Data.clientSecret"
             type="password"
             variant="outlined"
@@ -195,7 +193,7 @@ SPDX-License-Identifier: MIT
             v-if="oAuth2AuthFlow === 'password'"
             class="mb-2"
             density="compact"
-            label="Username"
+            :label="t('navigation.infrastructureManagement.security.username')"
             :model-value="oauth2Data.username"
             variant="outlined"
             @update:model-value="$emit('update:oauth2-username', $event)"
@@ -205,7 +203,7 @@ SPDX-License-Identifier: MIT
             v-if="oAuth2AuthFlow === 'password'"
             class="mb-2"
             density="compact"
-            label="Password"
+            :label="t('navigation.infrastructureManagement.security.password')"
             :model-value="oauth2Data.password"
             type="password"
             variant="outlined"
@@ -215,7 +213,7 @@ SPDX-License-Identifier: MIT
           <v-text-field
             class="mb-2"
             density="compact"
-            label="Scope (optional)"
+            :label="t('navigation.infrastructureManagement.security.scopeOptional')"
             :model-value="oauth2Data.scope"
             variant="outlined"
             @update:model-value="$emit('update:oauth2-scope', $event)"
@@ -231,7 +229,7 @@ SPDX-License-Identifier: MIT
                 variant="tonal"
                 @click="$emit('authenticate-oauth2')"
               >
-                Authenticate
+                {{ t('navigation.infrastructureManagement.security.action.authenticate') }}
               </v-btn>
 
               <v-btn
@@ -242,7 +240,7 @@ SPDX-License-Identifier: MIT
                 variant="tonal"
                 @click="$emit('authenticate-oauth2')"
               >
-                Authenticated
+                {{ t('navigation.infrastructureManagement.security.action.authenticated') }}
               </v-btn>
             </v-col>
           </v-row>
@@ -256,7 +254,7 @@ SPDX-License-Identifier: MIT
                 variant="tonal"
                 @click="$emit('authenticate-oauth2')"
               >
-                Login with OAuth2 Provider
+                {{ t('navigation.infrastructureManagement.security.action.loginWithProvider') }}
               </v-btn>
             </v-col>
           </v-row>
@@ -268,10 +266,13 @@ SPDX-License-Identifier: MIT
 
 <script lang="ts" setup>
   import type { AuthTokenState, InfrastructureAuth } from '@/types/Infrastructure'
+  import { useI18n } from 'vue-i18n'
   import { validateCustomHeaderName, validateCustomHeaderValue } from '@/utils/CustomHeaderUtils'
 
+  const { t } = useI18n({ useScope: 'global' })
+
   // Props
-  defineProps<{
+  const props = defineProps<{
     auth: InfrastructureAuth
     securityTypes: string[]
     authFlowOptions: Array<{ text: string, value: string }>
@@ -297,6 +298,11 @@ SPDX-License-Identifier: MIT
     oauth2Loading: boolean
   }>()
 
+  const securityTypeOptions = computed(() => props.securityTypes.map(value => ({
+    title: getSecurityTypeLabel(value),
+    value,
+  })))
+
   // Emits
   const emit = defineEmits<{
     'update:security-type': [value: string]
@@ -317,5 +323,33 @@ SPDX-License-Identifier: MIT
 
   function handleSecurityTypeChange (value: string): void {
     emit('update:security-type', value)
+  }
+
+  function getSecurityTypeLabel (securityType: string): string {
+    const keys: Record<string, string> = {
+      'No Authentication': 'none',
+      'Basic Authentication': 'basic',
+      'Bearer Token': 'bearer',
+      'OAuth2': 'oauth2',
+      'Custom Header': 'customHeader',
+    }
+    const key = keys[securityType]
+    return key ? t(`navigation.infrastructureManagement.security.securityType.${key}`) : securityType
+  }
+
+  function customHeaderNameRule (value: unknown): true | string {
+    const result = validateCustomHeaderName(value)
+    if (result === true) return true
+    return result === 'Enter a custom header name.'
+      ? t('navigation.infrastructureManagement.security.validation.headerNameRequired')
+      : t('navigation.infrastructureManagement.security.validation.headerNameInvalid')
+  }
+
+  function customHeaderValueRule (value: unknown): true | string {
+    const result = validateCustomHeaderValue(value)
+    if (result === true) return true
+    return result === 'Enter a non-empty custom header value as text.'
+      ? t('navigation.infrastructureManagement.security.validation.headerValueRequired')
+      : t('navigation.infrastructureManagement.security.validation.headerValueInvalid')
   }
 </script>

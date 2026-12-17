@@ -10,10 +10,10 @@ SPDX-License-Identifier: MIT
       <v-table class="border rounded" density="compact">
         <thead>
           <tr>
-            <th class="text-left">Default</th>
-            <th class="text-left">Infrastructure Name</th>
-            <th class="text-left">Configuration</th>
-            <th class="text-right">Actions</th>
+            <th class="text-left">{{ t('navigation.infrastructureManagement.list.default') }}</th>
+            <th class="text-left">{{ t('navigation.infrastructureManagement.list.name') }}</th>
+            <th class="text-left">{{ t('navigation.infrastructureManagement.list.configuration') }}</th>
+            <th class="text-right">{{ t('navigation.infrastructureManagement.list.actions') }}</th>
           </tr>
         </thead>
 
@@ -35,21 +35,21 @@ SPDX-License-Identifier: MIT
                   class="ml-2"
                   color="primary"
                   size="x-small"
-                >Default</v-chip>
+                >{{ t('navigation.infrastructure.default') }}</v-chip>
               </div>
             </td>
 
             <td>
               <div class="d-flex flex-column">
-                <span class="text-body-small">{{ getInfrastructureTemplateDefinition(infra).label }}</span>
-                <span class="text-body-small opacity-60">{{ getInfrastructureSummary(infra) }}</span>
+                <span class="text-body-small">{{ getTemplateLabel(infra) }}</span>
+                <span class="text-body-small opacity-60">{{ getLocalizedInfrastructureSummary(infra) }}</span>
               </div>
             </td>
 
             <td style="width: 120px">
               <div class="d-flex justify-end">
                 <v-btn
-                  :aria-label="`Edit ${infra.name}`"
+                  :aria-label="t('navigation.infrastructureManagement.list.aria.edit', { name: infra.name })"
                   icon="mdi-pencil"
                   size="x-small"
                   variant="plain"
@@ -57,7 +57,7 @@ SPDX-License-Identifier: MIT
                 />
 
                 <v-btn
-                  :aria-label="`Delete ${infra.name}`"
+                  :aria-label="t('navigation.infrastructureManagement.list.aria.delete', { name: infra.name })"
                   class="ml-n2 mr-n2"
                   :disabled="infrastructures.length === 1 || infra.isDefault"
                   icon="mdi-delete"
@@ -77,7 +77,7 @@ SPDX-License-Identifier: MIT
       class="mt-4 text-buttonText"
       color="primary"
       prepend-icon="mdi-plus"
-      text="Add Infrastructure"
+      :text="t('navigation.infrastructureManagement.list.add')"
       @click="$emit('add')"
     />
   </div>
@@ -85,7 +85,14 @@ SPDX-License-Identifier: MIT
 
 <script lang="ts" setup>
   import type { InfrastructureConfig } from '@/types/Infrastructure'
-  import { getInfrastructureSummary, getInfrastructureTemplateDefinition } from '@/utils/InfrastructureUtils'
+  import { useI18n } from 'vue-i18n'
+  import {
+    getEndpointFieldsForTemplate,
+    getEndpointFieldValue,
+    getInfrastructureTemplateDefinition,
+  } from '@/utils/InfrastructureUtils'
+
+  const { t } = useI18n({ useScope: 'global' })
 
   // Props
   const props = defineProps<{
@@ -112,5 +119,21 @@ SPDX-License-Identifier: MIT
     if (newDefaultId) {
       emit('update:default-infrastructure-id', newDefaultId)
     }
+  }
+
+  function getTemplateLabel (infra: InfrastructureConfig): string {
+    const template = getInfrastructureTemplateDefinition(infra).value
+    return t(`navigation.infrastructureManagement.template.${template}.label`)
+  }
+
+  function getLocalizedInfrastructureSummary (infra: InfrastructureConfig): string {
+    const endpointFields = getEndpointFieldsForTemplate(infra)
+    const configured = endpointFields.filter(
+      field => getEndpointFieldValue(infra.components, field).trim() !== '',
+    ).length
+    return t('navigation.infrastructureManagement.list.configuredEndpoints', {
+      configured,
+      total: endpointFields.length,
+    })
   }
 </script>
