@@ -6,6 +6,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent } from 'vue'
 import DownloadAAS from '@/components/AppNavigation/DownloadAAS.vue'
+import { i18n } from '@/i18n'
 
 const { getSubmodelRefsById, fetchSmById } = vi.hoisted(() => ({
   getSubmodelRefsById: vi.fn(),
@@ -54,6 +55,7 @@ async function mountOpenDialog (aas: { id: string } | null = null) {
   const wrapper = mount(DownloadAAS, {
     props: { modelValue: false, aas },
     global: {
+      plugins: [i18n],
       stubs: {
         VDialog: SlotStub,
         VSheet: SlotStub,

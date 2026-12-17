@@ -7,17 +7,19 @@ SPDX-License-Identifier: MIT
 <template>
   <v-dialog v-model="downloadDialog" :width="800">
     <v-sheet border rounded="lg">
-      <v-card-title class="bg-cardHeader">Download AAS File</v-card-title>
+      <v-card-title class="bg-cardHeader">{{ t('navigation.downloadAas.title') }}</v-card-title>
       <v-divider />
 
       <v-card-text class="pb-0">
         <v-alert border="start" variant="tonal">
-          <span>You selected the AAS with the ID </span>
-          <span class="text-primary font-weight-bold">{{ aas?.id }}</span>
-          <span> for download.</span>
+          <i18n-t keypath="navigation.downloadAas.selected" tag="span">
+            <template #id>
+              <span class="text-primary font-weight-bold">{{ aas?.id }}</span>
+            </template>
+          </i18n-t>
         </v-alert>
         <!-- Submodel Selection -->
-        <v-label class="mt-5">Submodel Selection</v-label>
+        <v-label class="mt-5">{{ t('navigation.downloadAas.submodelSelection') }}</v-label>
 
         <SubmodelSelection
           :loading="submodelsLoading"
@@ -26,7 +28,7 @@ SPDX-License-Identifier: MIT
           @update:selected="updateSelectedSubmodels"
         />
         <!-- Download Options -->
-        <v-label class="mt-5">Options</v-label>
+        <v-label class="mt-5">{{ t('navigation.downloadAas.options') }}</v-label>
 
         <v-radio-group v-model="downloadMode" class="mt-4" density="compact" hide-details>
           <v-radio
@@ -55,7 +57,7 @@ SPDX-License-Identifier: MIT
           color="warning"
           variant="tonal"
         >
-          Plain downloads do not include attached files.
+          {{ t('navigation.downloadAas.feedback.plainAttachmentsExcluded') }}
         </v-alert>
 
         <v-alert
@@ -68,14 +70,14 @@ SPDX-License-Identifier: MIT
           {{ backendCompatibilityHint }}
         </v-alert>
 
-        <v-checkbox v-model="downloadCDs" class="ml-0" hide-details label="Include Concept Descriptions" />
+        <v-checkbox v-model="downloadCDs" class="ml-0" hide-details :label="t('navigation.downloadAas.includeConceptDescriptions')" />
       </v-card-text>
 
       <v-divider />
 
       <v-card-actions>
         <v-spacer />
-        <v-btn rounded="lg" text="Cancel" @click="downloadDialog = false" />
+        <v-btn rounded="lg" :text="t('common.action.cancel')" @click="downloadDialog = false" />
 
         <v-btn
           class="text-buttonText"
@@ -83,7 +85,7 @@ SPDX-License-Identifier: MIT
           :disabled="submodelsLoading"
           :loading="downloadLoading"
           rounded="lg"
-          text="Download"
+          :text="t('navigation.downloadAas.action.download')"
           variant="flat"
           @click="download"
         />
@@ -93,6 +95,7 @@ SPDX-License-Identifier: MIT
 </template>
 
 <script lang="ts" setup>
+  import { useI18n } from 'vue-i18n'
   import { useAASXPackaging } from '@/composables/AAS/AASXPackaging'
   import {
     defaultSerializationFormat,
@@ -113,6 +116,7 @@ SPDX-License-Identifier: MIT
   }
 
   const navigationStore = useNavigationStore()
+  const { t } = useI18n({ useScope: 'global' })
 
   const { createClientSerialization, downloadViaBackendSerialization } = useAASXPackaging()
   const { generateUUIDFromString } = useIDUtils()
@@ -131,10 +135,10 @@ SPDX-License-Identifier: MIT
   const downloadLoading = ref(false)
 
   const downloadMode = ref<'client' | 'backend'>('client')
-  const downloadModes = [
-    { title: 'Client Packaging', value: 'client' },
-    { title: 'Backend Serialization', value: 'backend' },
-  ]
+  const downloadModes = computed(() => [
+    { title: t('navigation.downloadAas.mode.client'), value: 'client' },
+    { title: t('navigation.downloadAas.mode.backend'), value: 'backend' },
+  ])
   const downloadFormats = serializationFormatOptions
   const downloadFormat = ref<SerializationFormat>(defaultSerializationFormat)
   const isPlainFormatSelected = computed(() => isPlainSerializationFormat(downloadFormat.value))
@@ -205,7 +209,7 @@ SPDX-License-Identifier: MIT
       }
 
       if (isPlainSerializationFormat(downloadFormat.value)) {
-        warnings.push('Plain downloads do not include attached files.')
+        warnings.push(t('navigation.downloadAas.feedback.plainAttachmentsExcluded'))
       }
 
       const aasIdShort = props.aas.idShort
@@ -222,7 +226,10 @@ SPDX-License-Identifier: MIT
           timeout: 8000,
           color: 'warning',
           btnColor: 'buttonText',
-          text: `Download completed with ${warnings.length} warning(s): ${warningPreview}`,
+          text: t('navigation.downloadAas.feedback.completedWithWarnings', {
+            count: warnings.length,
+            warnings: warningPreview,
+          }),
         })
       }
 
@@ -233,7 +240,7 @@ SPDX-License-Identifier: MIT
         timeout: 12_000,
         color: 'error',
         btnColor: 'buttonText',
-        baseError: 'AAS download failed.',
+        baseError: t('navigation.downloadAas.feedback.failed'),
         extendedError: stringifyUnknown(error),
       })
     } finally {

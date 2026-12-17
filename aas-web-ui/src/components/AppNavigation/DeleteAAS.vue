@@ -7,17 +7,19 @@ SPDX-License-Identifier: MIT
 <template>
   <v-dialog v-model="deleteDialog" :width="800">
     <v-sheet border rounded="lg">
-      <v-card-title class="bg-cardHeader">Confirm Delete</v-card-title>
+      <v-card-title class="bg-cardHeader">{{ t('navigation.deleteAas.title') }}</v-card-title>
       <v-divider />
 
       <v-card-text class="overflow-y-auto" style="max-height: calc(100vh - 296px)">
         <v-alert border="start" variant="tonal">
-          <span>Are you sure you want to delete the AAS with the id </span>
-          <span class="text-primary font-weight-bold">{{ aas?.id }}</span>
-          <span>?</span>
+          <i18n-t keypath="navigation.deleteAas.confirmation" tag="span">
+            <template #id>
+              <span class="text-primary font-weight-bold">{{ aas?.id }}</span>
+            </template>
+          </i18n-t>
         </v-alert>
 
-        <v-checkbox v-model="deleteSubmodels" hide-details label="Also delete Submodels" />
+        <v-checkbox v-model="deleteSubmodels" hide-details :label="t('navigation.deleteAas.alsoDeleteSubmodels')" />
 
         <v-alert
           v-if="deleteSubmodels"
@@ -26,7 +28,7 @@ SPDX-License-Identifier: MIT
           color="warning"
           variant="tonal"
         >
-          Warning: If other shells refer to the same submodels, those references are not deleted!
+          {{ t('navigation.deleteAas.sharedReferenceWarning') }}
         </v-alert>
 
         <SubmodelSelection
@@ -42,7 +44,7 @@ SPDX-License-Identifier: MIT
 
       <v-card-actions>
         <v-spacer />
-        <v-btn rounded="lg" text="Cancel" @click="deleteDialog = false" />
+        <v-btn rounded="lg" :text="t('common.action.cancel')" @click="deleteDialog = false" />
 
         <v-btn
           class="text-buttonText"
@@ -50,7 +52,7 @@ SPDX-License-Identifier: MIT
           :disabled="deleteSubmodels && submodelsLoading"
           :loading="deleteLoading"
           rounded="lg"
-          text="Delete"
+          :text="t('common.action.delete')"
           variant="flat"
           @click="confirmDelete"
         />
@@ -60,6 +62,7 @@ SPDX-License-Identifier: MIT
 </template>
 
 <script lang="ts" setup>
+  import { useI18n } from 'vue-i18n'
   import { useRoute, useRouter } from 'vue-router'
   import { useAASHandling } from '@/composables/AAS/AASHandling'
   import { useSMHandling } from '@/composables/AAS/SMHandling'
@@ -80,6 +83,7 @@ SPDX-License-Identifier: MIT
   const aasStore = useAASStore()
   const infrastructureStore = useInfrastructureStore()
   const navigationStore = useNavigationStore()
+  const { t } = useI18n({ useScope: 'global' })
 
   // Composables
   const { deleteAasById } = useAASHandling()
@@ -166,7 +170,7 @@ SPDX-License-Identifier: MIT
           if (!error && !submodelRepoHasRegistryIntegration.value) {
             const descriptorDeleted = await deleteSubmodelDescriptor(submodelId)
             if (!descriptorDeleted) {
-              warnings.push(`Failed to delete Submodel descriptor '${submodelId}'.`)
+              warnings.push(t('navigation.deleteAas.feedback.submodelDescriptorFailed', { id: submodelId }))
             }
           }
         }
@@ -177,14 +181,14 @@ SPDX-License-Identifier: MIT
       if (!error && !aasRepoHasRegistryIntegration.value) {
         const descriptorDeleted = await deleteAasDescriptor(props.aas.id)
         if (!descriptorDeleted) {
-          warnings.push(`Failed to delete AAS descriptor '${props.aas.id}'.`)
+          warnings.push(t('navigation.deleteAas.feedback.aasDescriptorFailed', { id: props.aas.id }))
         }
       }
 
       if (!error && !aasRegistryHasDiscoveryIntegration.value) {
         const assetLinksDeleted = await deleteAssetLinksForAas(props.aas.id)
         if (!assetLinksDeleted) {
-          warnings.push(`Failed to delete discovery asset links for '${props.aas.id}'.`)
+          warnings.push(t('navigation.deleteAas.feedback.discoveryLinksFailed', { id: props.aas.id }))
         }
       }
     } finally {
@@ -210,7 +214,7 @@ SPDX-License-Identifier: MIT
           timeout: 9000,
           color: 'warning',
           btnColor: 'buttonText',
-          baseError: 'Delete completed with synchronization warnings.',
+          baseError: t('navigation.deleteAas.feedback.synchronizationWarning'),
           extendedError: warnings.join('\n'),
         })
       }
@@ -226,7 +230,7 @@ SPDX-License-Identifier: MIT
         timeout: 4000,
         color: 'error',
         btnColor: 'buttonText',
-        text: 'Please wait for the current Request to finish.',
+        text: t('navigation.deleteAas.feedback.waitForRequest'),
       })
       return false
     }

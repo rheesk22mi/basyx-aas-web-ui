@@ -49,6 +49,15 @@ describe('global i18n', () => {
       .toBe('Shared Repo에 연결할 수 없습니다')
   })
 
+  it('provides Korean messages for core AAS navigation dialogs', () => {
+    setLocale('ko')
+
+    expect(i18n.global.t('navigation.aasInstance.title')).toBe('유형에서 인스턴스 생성')
+    expect(i18n.global.t('navigation.deleteAas.alsoDeleteSubmodels')).toBe('Submodel도 함께 삭제')
+    expect(i18n.global.t('navigation.downloadAas.title')).toBe('AAS 파일 다운로드')
+    expect(i18n.global.t('navigation.qrScanner.action.switchCamera')).toBe('카메라 전환')
+  })
+
   it('provides Korean messages for the AAS editor form', () => {
     setLocale('ko')
 

@@ -9,7 +9,7 @@ SPDX-License-Identifier: MIT
   <v-dialog v-model="showSelectionDialog" :max-width="400" persistent>
     <v-sheet border rounded="lg">
       <v-card-title class="d-flex align-center bg-cardHeader">
-        <span>Select AAS</span>
+        <span>{{ t('navigation.qrScanner.selection.title') }}</span>
         <v-spacer />
 
         <v-btn icon size="small" variant="text" @click="closeSelectionDialog">
@@ -45,14 +45,14 @@ SPDX-License-Identifier: MIT
 
       <v-card-actions>
         <v-spacer />
-        <v-btn rounded="lg" text="Cancel" @click="closeSelectionDialog" />
+        <v-btn rounded="lg" :text="t('common.action.cancel')" @click="closeSelectionDialog" />
 
         <v-btn
           class="text-buttonText"
           color="primary"
           :disabled="!selectedAasId"
           rounded="lg"
-          text="Select"
+          :text="t('navigation.qrScanner.action.select')"
           variant="flat"
           @click="submitAasSelection"
         />
@@ -63,7 +63,7 @@ SPDX-License-Identifier: MIT
   <v-dialog v-model="dialogModel" :max-width="400" persistent>
     <v-sheet border rounded="lg">
       <v-card-title class="d-flex align-center bg-cardHeader">
-        <span>Scan QR Code</span>
+        <span>{{ t('navigation.qrScanner.title') }}</span>
         <v-spacer />
 
         <v-btn icon size="small" variant="text" @click="closeDialog">
@@ -97,7 +97,9 @@ SPDX-License-Identifier: MIT
             <v-progress-circular color="primary" indeterminate />
 
             <p class="mt-4 text-caption">
-              {{ isDiscovering ? 'Looking up AAS...' : 'Initializing camera...' }}
+              {{ isDiscovering
+                ? t('navigation.qrScanner.status.lookingUpAas')
+                : t('navigation.qrScanner.status.initializingCamera') }}
             </p>
           </div>
           <!-- QR reader element -->
@@ -116,7 +118,9 @@ SPDX-License-Identifier: MIT
             @click="toggleTorch"
           >
             <v-icon start>{{ isTorchOn ? 'mdi-flashlight-off' : 'mdi-flashlight' }}</v-icon>
-            {{ isTorchOn ? 'Turn Off Flashlight' : 'Turn On Flashlight' }}
+            {{ isTorchOn
+              ? t('navigation.qrScanner.action.flashlightOff')
+              : t('navigation.qrScanner.action.flashlightOn') }}
           </v-btn>
 
           <!-- Camera switch button (only show when camera is active) -->
@@ -128,13 +132,13 @@ SPDX-License-Identifier: MIT
             @click="switchCamera"
           >
             <v-icon start>mdi-camera-flip</v-icon>
-            Switch Camera
+            {{ t('navigation.qrScanner.action.switchCamera') }}
           </v-btn>
 
           <!-- File upload button -->
           <v-btn block variant="outlined" @click="triggerFileInput">
             <v-icon start>mdi-upload</v-icon>
-            Upload QR Image
+            {{ t('navigation.qrScanner.action.uploadImage') }}
           </v-btn>
 
           <input
@@ -152,6 +156,7 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
   import { Html5Qrcode } from 'html5-qrcode'
+  import { useI18n } from 'vue-i18n'
   import { useAASDiscoveryClient } from '@/composables/Client/AASDiscoveryClient'
   import { useInfrastructureStore } from '@/store/InfrastructureStore'
 
@@ -172,6 +177,7 @@ SPDX-License-Identifier: MIT
 
   const { getAasIds } = useAASDiscoveryClient()
   const infrastructureStore = useInfrastructureStore()
+  const { t } = useI18n({ useScope: 'global' })
 
   const dialogModel = computed({
     get: () => props.modelValue,
@@ -288,7 +294,7 @@ SPDX-License-Identifier: MIT
 
       if (!cameras || cameras.length === 0) {
         console.warn('[QRScanner] No cameras found')
-        errorMessage.value = 'No camera found. Please use the upload option.'
+        errorMessage.value = t('navigation.qrScanner.feedback.noCameraUseUpload')
         isInitializing.value = false
         hasCameraToggle.value = false
         return
@@ -321,7 +327,7 @@ SPDX-License-Identifier: MIT
       console.error('[QRScanner] Error starting QR scanner:', error)
 
       // Provide more helpful error messages
-      let message = 'Unknown error'
+      let message = t('navigation.qrScanner.feedback.unknownError')
       if (error instanceof Error) {
         message = error.message
       } else if (typeof error === 'string') {
@@ -332,15 +338,15 @@ SPDX-License-Identifier: MIT
 
       // Check for common issues
       if (message.includes('NotAllowedError') || message.includes('Permission')) {
-        errorMessage.value = 'Camera permission denied. Please allow camera access and try again.'
+        errorMessage.value = t('navigation.qrScanner.feedback.permissionDenied')
       } else if (message.includes('NotFoundError') || message.includes('not found')) {
-        errorMessage.value = 'No camera found on this device.'
+        errorMessage.value = t('navigation.qrScanner.feedback.noCamera')
       } else if (message.includes('NotReadableError') || message.includes('in use')) {
-        errorMessage.value = 'Camera is in use by another app. Please close other apps using the camera.'
+        errorMessage.value = t('navigation.qrScanner.feedback.cameraInUse')
       } else if (message.includes('secure context') || message.includes('HTTPS')) {
-        errorMessage.value = 'Camera requires HTTPS. Please access this page via HTTPS.'
+        errorMessage.value = t('navigation.qrScanner.feedback.httpsRequired')
       } else {
-        errorMessage.value = `Failed to start camera: ${message}. Try using "Upload QR Image" instead.`
+        errorMessage.value = t('navigation.qrScanner.feedback.startFailed', { error: message })
       }
 
       console.error('[QRScanner] Full error object:', error)
@@ -447,7 +453,7 @@ SPDX-License-Identifier: MIT
     const discoveryUrl = infrastructureStore.getAASDiscoveryURL.trim()
     if (discoveryUrl === '') {
       dialogModel.value = false
-      discoveryError.value = 'AAS Discovery service is not configured. Please configure it and try again.'
+      discoveryError.value = t('navigation.qrScanner.feedback.discoveryNotConfigured')
       showSelectionDialog.value = true
       isDiscovering.value = false
       return
@@ -458,7 +464,7 @@ SPDX-License-Identifier: MIT
       dialogModel.value = false
 
       if (aasIds.length === 0) {
-        discoveryError.value = `No AAS found for asset ID: ${decodedText}`
+        discoveryError.value = t('navigation.qrScanner.feedback.noAasFound', { id: decodedText })
       } else {
         discoveredAasIds.value = aasIds
         selectedAasId.value = aasIds[0]
@@ -466,7 +472,7 @@ SPDX-License-Identifier: MIT
       showSelectionDialog.value = true
     } catch {
       dialogModel.value = false
-      discoveryError.value = 'Failed to look up AAS. Please try again.'
+      discoveryError.value = t('navigation.qrScanner.feedback.lookupFailed')
       showSelectionDialog.value = true
     } finally {
       isDiscovering.value = false
@@ -521,7 +527,7 @@ SPDX-License-Identifier: MIT
       await onScanSuccess(decodedText)
     } catch (error) {
       console.error('Error scanning file:', error)
-      errorMessage.value = 'Failed to scan QR code from image. Please try again.'
+      errorMessage.value = t('navigation.qrScanner.feedback.imageScanFailed')
     } finally {
       // Reset file input
       if (target) {

@@ -7,13 +7,15 @@ SPDX-License-Identifier: MIT
 <template>
   <v-dialog v-model="instanceDialog" max-width="800px">
     <v-card>
-      <v-card-title>Create Instance from Type</v-card-title>
+      <v-card-title>{{ t('navigation.aasInstance.title') }}</v-card-title>
       <v-divider />
 
       <v-card-text>
-        <div>You selected the AAS with the ID</div>
-        <span class="text-primary font-weight-bold">{{ aas.id }}</span>
-        <span> for instantiation.</span><br>
+        <i18n-t keypath="navigation.aasInstance.selected" tag="div">
+          <template #id>
+            <span class="text-primary font-weight-bold">{{ aas.id }}</span>
+          </template>
+        </i18n-t>
 
         <SubmodelSelection
           :loading="submodelsLoading"
@@ -26,7 +28,7 @@ SPDX-License-Identifier: MIT
           v-model="idSuffix"
           class="mt-6"
           density="compact"
-          label="ID Suffix"
+          :label="t('navigation.aasInstance.idSuffix')"
           :rules="[rules.required]"
           variant="outlined"
         />
@@ -36,7 +38,7 @@ SPDX-License-Identifier: MIT
 
       <v-card-actions>
         <v-spacer />
-        <v-btn @click="instanceDialog = false">Cancel</v-btn>
+        <v-btn @click="instanceDialog = false">{{ t('common.action.cancel') }}</v-btn>
 
         <v-btn
           color="primary"
@@ -44,7 +46,7 @@ SPDX-License-Identifier: MIT
           :loading="instantiationLoading"
           variant="tonal"
           @click="instantiate"
-        >Instantiate AAS</v-btn>
+        >{{ t('navigation.aasInstance.action.instantiate') }}</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
@@ -52,6 +54,7 @@ SPDX-License-Identifier: MIT
 
 <script lang="ts" setup>
   import { types as aasTypes, jsonization } from '@aas-core-works/aas-core3.1-typescript'
+  import { useI18n } from 'vue-i18n'
   import { useAASHandling } from '@/composables/AAS/AASHandling'
   import { useSMHandling } from '@/composables/AAS/SMHandling'
   import { useSubmodelSelectionLoader } from '@/composables/AAS/SubmodelSelectionLoader'
@@ -68,6 +71,7 @@ SPDX-License-Identifier: MIT
   const { submodelIds, selected, submodelsLoading, loadSubmodels, resetSubmodels } = useSubmodelSelectionLoader()
 
   const navigationStore = useNavigationStore()
+  const { t } = useI18n({ useScope: 'global' })
 
   const props = defineProps<{
     modelValue: boolean
@@ -84,7 +88,7 @@ SPDX-License-Identifier: MIT
   const idSuffix = ref<string>('')
 
   const rules = {
-    required: (value: string) => !!value?.trim() || 'ID Suffix is required',
+    required: (value: string) => !!value?.trim() || t('navigation.aasInstance.validation.idSuffixRequired'),
   }
 
   onMounted(() => {
@@ -128,7 +132,7 @@ SPDX-License-Identifier: MIT
           timeout: 4000,
           color: 'error',
           btnColor: 'buttonText',
-          text: 'ID Suffix cannot be empty.',
+          text: t('navigation.aasInstance.validation.idSuffixEmpty'),
         })
         return
       }
@@ -136,7 +140,7 @@ SPDX-License-Identifier: MIT
       // Fetch the AAS
       const fetchedAAS = await fetchAasById(props.aas.id)
       if (!fetchedAAS) {
-        throw new Error('Failed to fetch AAS.')
+        throw new Error(t('navigation.aasInstance.feedback.fetchAasFailed'))
       }
 
       // Check if AAS with new ID already exists
@@ -149,7 +153,7 @@ SPDX-License-Identifier: MIT
           timeout: 4000,
           color: 'error',
           btnColor: 'buttonText',
-          text: 'Instantiation Failed: An AAS with the ID "' + newAASId + '" already exists.',
+          text: t('navigation.aasInstance.feedback.aasExists', { id: newAASId }),
         })
         return
       }
@@ -159,13 +163,13 @@ SPDX-License-Identifier: MIT
       // create AAS Core Works AAS
       const instanceOrError = jsonization.assetAdministrationShellFromJsonable(fetchedAAS)
       if (instanceOrError.error !== null) {
-        throw new Error('Converting AAS Failed during Instantiation: ' + instanceOrError.error)
+        throw new Error(t('navigation.aasInstance.feedback.convertAasFailed', { error: instanceOrError.error }))
       }
       const coreworksAAS = instanceOrError.mustValue()
 
       // Change the asset kind of the AAS to "Instance"
       if (!coreworksAAS.assetInformation) {
-        throw new Error('AAS assetInformation is missing.')
+        throw new Error(t('navigation.aasInstance.feedback.assetInformationMissing'))
       }
       coreworksAAS.assetInformation.assetKind = aasTypes.AssetKind.Instance
       // Clear existing submodel references for rebuilding
@@ -194,7 +198,7 @@ SPDX-License-Identifier: MIT
           const submodelId = submodelRef.keys[0].value
           const fetchedSubmodel = await fetchSmById(submodelId)
           if (!fetchedSubmodel) {
-            throw new Error(`Failed to fetch Submodel with ID "${submodelId}".`)
+            throw new Error(t('navigation.aasInstance.feedback.fetchSubmodelFailed', { id: submodelId }))
           }
           return { originalId: submodelId, submodel: fetchedSubmodel }
         }),
@@ -216,10 +220,7 @@ SPDX-License-Identifier: MIT
           timeout: 4000,
           color: 'error',
           btnColor: 'buttonText',
-          text:
-            'Instantiation Failed: A Submodel with the ID "'
-            + existingSubmodel.newSubmodelId
-            + '" already exists.',
+          text: t('navigation.aasInstance.feedback.submodelExists', { id: existingSubmodel.newSubmodelId }),
         })
         return
       }
@@ -234,7 +235,7 @@ SPDX-License-Identifier: MIT
         // Create Core Works Submodel
         const submodelOrError = jsonization.submodelFromJsonable(submodel)
         if (submodelOrError.error !== null) {
-          throw new Error('Converting Submodel Failed during Instantiation: ' + submodelOrError.error)
+          throw new Error(t('navigation.aasInstance.feedback.convertSubmodelFailed', { error: submodelOrError.error }))
         }
         const coreworksSubmodel = submodelOrError.mustValue()
 
@@ -268,7 +269,7 @@ SPDX-License-Identifier: MIT
         timeout: 3000,
         color: 'success',
         btnColor: 'buttonText',
-        text: 'AAS instantiated successfully.',
+        text: t('navigation.aasInstance.feedback.success'),
       })
     } catch (error) {
       navigationStore.dispatchSnackbar({
@@ -276,7 +277,9 @@ SPDX-License-Identifier: MIT
         timeout: 4000,
         color: 'error',
         btnColor: 'buttonText',
-        text: 'Instantiation Failed: ' + (error instanceof Error ? error.message : String(error)),
+        text: t('navigation.aasInstance.feedback.failed', {
+          error: error instanceof Error ? error.message : String(error),
+        }),
       })
     } finally {
       instantiationLoading.value = false
