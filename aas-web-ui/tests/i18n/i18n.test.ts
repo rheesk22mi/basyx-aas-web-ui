@@ -60,6 +60,16 @@ describe('global i18n', () => {
       .toBe('Shared Repo ist nicht erreichbar')
   })
 
+  it('provides German messages for core navigation dialogs', () => {
+    setLocale('de')
+
+    expect(i18n.global.t('navigation.aasInstance.title')).toBe('Instanz aus Typ erstellen')
+    expect(i18n.global.t('navigation.deleteAas.title')).toBe('Löschen bestätigen')
+    expect(i18n.global.t('navigation.downloadAas.title')).toBe('AAS-Datei herunterladen')
+    expect(i18n.global.t('navigation.qrScanner.action.switchCamera')).toBe('Kamera wechseln')
+    expect(i18n.global.t('uploadShells.dropzone.title')).toBe('Dateien hierher ziehen und ablegen')
+  })
+
   it('updates translations and the document language together', () => {
     setLocale('ko')
 
